@@ -50,9 +50,31 @@ def verify_tactile(replay_path):
     assert sum(int(x["有效尝试次数"]) for x in data) == 1369
     models = list(grouped(data, "模型"))
     assert len(models) == 4 and all(x.startswith(n) for x, n in zip(models, MODELS))
+    clips = {}
+    for step in steps:
+        if not step["回放视频路径"]:
+            continue
+        task = step["层级或条件"] + "/" + step["题号"]
+        key = (step["模型"], task, int(step["轮次"]), int(step["步骤"]))
+        assert key not in clips
+        clips[key] = step
+    assert len(clips) == 1764
     for row, case in zip(data, cases):
         assert (row["工单"],row["模型"],int(row["首次通过数"]),int(row["最终通过数"])) == (
             case["code"],models[case["m"]],case["first"],case["last"])
+        for action in case["steps"]:
+            if "clip" not in action:
+                continue
+            step = clips.pop((row["模型"], case["code"], action["tr"], action["n"]))
+            assert action["tool"] == step["工具"]
+            assert json.loads(action["arg"]) == json.loads(step["参数与公开依据"])
+            assert action["clip"] == Path(step["回放视频路径"]).stem
+    assert not clips
+    media = ROOT / "docs/motion"
+    expected = {Path(name).name: sha for name, sha in refs.items() if name.endswith(".mp4")}
+    assert len(expected) == len(list(media.glob("*/*.mp4"))) == 1255
+    for name, sha in expected.items():
+        assert hashlib.sha256((media / name[:2] / name).read_bytes()).hexdigest() == sha, name
     assert all(len(g)==4 and len({x["模型"] for x in g})==4 for g in grouped(data, "工单").values())
     d5 = [x for x in data if x["任务"]=="D5新版"]
     m1 = "D5首轮·首测方法正确"
@@ -162,7 +184,16 @@ if __name__=="__main__":
     args=p.parse_args()
     if not __debug__:
         raise SystemExit("Run Python without -O to enable checks.")
-    result={"agents":verify_tactile(args.replays),"video":verify_video()}
+    # Downloads of individual studies carry only that study's metrics and inputs.
+    result={}
+    if M.is_dir():
+        result["agents"]=verify_tactile(args.replays)
+    elif args.replays:
+        p.error("--replays requires the MaterialSense package")
+    if V.is_dir():
+        result["video"]=verify_video()
+    if not result or (args.write and len(result)!=2):
+        p.error("Missing project data. Rebuilding requires the complete repository.")
     code="window.metrics = "+json.dumps(result,ensure_ascii=False,indent=2)+";\n"
     if args.write:
         OUT.parent.mkdir(exist_ok=True,parents=True)

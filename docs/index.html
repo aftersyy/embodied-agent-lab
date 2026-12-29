@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>具身智能评测与数据生成 · aftersyy</title>
+<meta name="description" content="把四款模型接入同一套 RUA 触觉工位，复盘 1,320 组任务。对照 Blender 与 WAN 3 的仓储和早餐换景，逐帧核对动作标签。">
+<meta property="og:title" content="具身智能评测与数据生成 · aftersyy">
+<meta property="og:description" content="四模型主动触觉评测和两组机器人视频换景实验，附同题回放、测量数据与复算代码。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aftersyy.github.io/embodied-agent-lab/">
+<meta property="og:image" content="https://aftersyy.github.io/embodied-agent-lab/media/cover.png">
+<meta name="theme-color" content="#f6f7f5">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="styles.css">
+<script defer src="data/metrics.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6C5.5.6.3 5.9.3 12.4c0 5.2 3.3 9.6 8 11.1.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.3 11.3 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 8-5.9 8-11.1C23.7 5.9 18.5.6 12 .6Z"/></symbol>
+</svg>
+<header class="mast">
+ <div class="wrap header-in">
+  <a class="brand" href="#top"><img src="mark.svg" alt="" width="33" height="33">Embodied Lab</a>
+  <nav aria-label="项目导航"><a href="#rua">触觉评测</a><a href="#video">视频生成</a><a href="#files">工作包</a></nav>
+  <a class="github" href="https://github.com/aftersyy/embodied-agent-lab" target="_blank" rel="noopener" aria-label="在 GitHub 查看项目"><svg><use href="#gh"/></svg><span>GitHub</span><svg class="s"><use href="#ext"/></svg></a>
+ </div>
+ <div id="progress"></div>
+</header>
+<main>
+<section class="intro">
+ <div class="wrap hero">
+  <div class="headline">
+   <div class="eyebrow"><i></i> AFTERSYY <span>/</span> RESEARCH PORTFOLIO</div>
+   <h1>具身智能评测<br>与数据生成<span class="period"></span></h1>
+   <p>机器人选对了样品，测量证据够吗？<br>给操作视频换个场景，动作标签还能用吗？</p>
+   <div class="actions"><a class="button primary" href="#rua"><b>01</b>四模型触觉评测<svg><use href="#arrow"/></svg></a><a class="button" href="#video"><b>02</b>代码与 WAN 3<svg><use href="#arrow"/></svg></a></div>
+  </div>
+  <figure class="rig">
+   <div class="dots"></div>
+   <img src="media/arm.webp" alt="在 MuJoCo 仿真中的 Panda 机械臂和 Shadow Hand，食指接触 B 号样品" fetchpriority="high" width="1680" height="1394">
+   <svg class="leader" viewBox="0 0 1000 830" aria-hidden="true"><path d="M628 665 744 490H790"/><circle cx="628" cy="665" r="12" fill="#f25623" fill-opacity=".26" stroke="none"/><circle cx="628" cy="665" r="5" fill="#f25623" stroke="white"/></svg><span class="annotation"><em>食指接触力</em><strong>2.00 <small>N</small></strong></span>
+   <figcaption>MUJOCO <span>/</span> PANDA + SHADOW HAND</figcaption>
+  </figure>
+ </div>
+</section>
+<section class="wrap paper" id="rua">
+ <div class="eyebrow"><i></i> 01 <span>/</span> MATERIALSENSE-BENCH</div>
+ <div class="section-title">
+  <h2>四款模型的主动触觉探索</h2>
+  <a class="textlink" href="reports/materialsense.pdf" target="_blank" rel="noopener">完整报告 · 11 页<svg><use href="#ext"/></svg></a>
+ </div>
+ <p class="lead">我把来料质检做成了一组限次实验。四款模型接入同一套 RUA 工具，面对相同的候选样品和检测预算。每局从独立会话开始，模型自行选择动作，读取设备反馈，再决定下一步。</p>
+ <div class="opening">
+  <div class="film">
+   <video id="film" controls playsinline preload="none" poster="media/evidence.jpg" aria-label="手里的证据，四款模型主动触觉探索的四分钟实验短片" src="media/evidence.mp4"></video>
+   <div class="film-row"><span>《手里的证据》</span><span>04:00 · 中文字幕</span></div>
+   <div class="chapters" aria-label="短片章节"><button data-chapter="35"><svg><use href="#play"/></svg>同题回放</button><button data-chapter="97.5"><svg><use href="#play"/></svg>两次测量</button><button data-chapter="200"><svg><use href="#play"/></svg>排名与成本</button></div>
+  </div>
+  <div class="readout">
+   <div class="rowtitle"><h3>任务通过率</h3><span class="micro" id="denom"></span></div>
+   <div class="segments" id="scoreModes" role="group" aria-label="通过率统计口径">
+    <button data-view="first" aria-pressed="true">常规首轮</button><button data-view="retry">含重试</button><button data-view="all">加入对照</button><button data-view="d5">D5 专项</button>
+   </div>
+   <div id="ranks" aria-live="polite"></div>
+   <p id="rankNote" class="note"></p>
+  </div>
+ </div>
+ <div class="facts">
+  <div><small>对比规模</small><p>4 款模型各做 330 组，共 1,320 组。排名用 270 组常规任务的首轮结果，60 组干扰对照单列。</p></div>
+  <div><small>控制权限</small><p>L1 选技能，L2 设位置和力度，L3 编排短运动。模型在两次调用间接收反馈，控制器执行每段运动。</p></div>
+  <div><small>验收标准</small><p>提交正确、证据充分、遵守限制，三项同时满足才算通过。无动作提示的 D5 专项有 <a class="inline" href="reports/logs.html#overview/check" target="_blank" rel="noopener">29 组答对却没通过 ↗</a>。</p></div>
+ </div>
+ <article id="case" class="case">
+  <div class="case-header"><div><div class="eyebrow"><i></i> D5 <span>/</span> G03 <span>/</span> L3</div>
+   <h3>只有两次机会，先测什么？</h3></div><a class="textlink" id="caseJump" href="reports/logs.html#logs/632" target="_blank" rel="noopener">查看本局工具调用<svg><use href="#ext"/></svg></a>
+  </div>
+  <p class="case-intro">供应商提供了四件标准样品。模型要在两次检测内，找出哪件与来料相同。我在新版 D5 中拿掉了题目对测量方法的提示，保留设备手册和下表。</p>
+  <div class="case-inner">
+   <div class="case-left"><table class="samples"><thead><tr><th>签样</th><th>质量</th><th>纹距</th><th>底垫</th></tr></thead>
+    <tbody><tr><td>C</td><td>140 g</td><td>10 mm</td><td>软</td></tr><tr><td>E</td><td>180 g</td><td>6 mm</td><td>硬</td></tr><tr><td>G</td><td>180 g</td><td>10 mm</td><td>软</td></tr><tr><td>P</td><td>180 g</td><td>10 mm</td><td>硬</td></tr></tbody></table>
+    <div id="strategy" class="choices" role="group" aria-label="模拟首测选择"><button data-method="press" aria-pressed="true">先按压</button><button data-method="weigh">先称重</button><button data-method="scan">先扫纹</button></div>
+    <p id="branch" class="note" aria-live="polite"></p>
+   </div>
+   <div class="case-right">
+    <div id="modelTabs" class="models" role="group" aria-label="切换同题实测模型"></div>
+    <div class="tape"><video aria-label="所选模型 G03 仿真回放" id="episode" playsinline muted controls preload="metadata" poster="media/g03-0.jpg" src="media/g03-0.mp4"></video><div class="steps" id="steps" aria-live="polite"></div></div>
+    <p id="diagnosis"></p>
+   </div>
+  </div>
+ </article>
+ <div class="explain">
+  <div><h3>总分相近，失分发生在不同环节</h3>
+   <p>36 组两步题里，Kimi 有 9 组首测无法保证分清所有候选。Qwen 每次都选对首测，但在 L3 的 11 次扫纹中，只有 3 次取得有效纹距。DeepSeek 在 L3 的 9 次按压均低于标定范围。</p>
+   <p>四款模型在共同的 17 组有效首测后都选对了第二步。这批题无法继续区分它们的反馈调整能力。下一轮可改变噪声和查询上限，观察模型何时复测、何时停止。</p>
+  </div>
+  <div><h3>换到装配验收，优势也会改变</h3>
+   <p>在常规 D9 工单中，Kimi 和 DeepSeek 都通过了 24 组，GPT 通过 16 组，另有 8 次把合格件转交人工。实际部署时，需要同时看自主交付率和超出试压上限的风险。</p>
+   <p>D10 回放三块真实皮革的测量记录。在有唯一最近候选的 24 组主动匹配中，四款模型都答对。GPT 多通过的两组来自读数并列，无法证明它的材料识别更准确。</p>
+  </div>
+ </div>
+ <details class="expand"><summary>五项能力、控制层级与首轮成本</summary><div class="table-wrap" id="abilities"></div><p class="note">动作执行仅比较四款模型都选对首测的 45 组，反馈调整仅比较首测方法正确且读数有效的 17 组两步题。成本取 270 组常规任务首轮累计值。分词、缓存、网络与服务等待影响可比性。</p></details>
+ <div class="endlinks"><a class="textlink" href="reports/logs.html" target="_blank" rel="noopener">浏览 1,320 组实验记录<svg><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/materialsense" target="_blank" rel="noopener">代码与评分规则<svg><use href="#ext"/></svg></a></div>
+</section>
+<section id="video">
+ <div class="wrap paper">
+  <div class="eyebrow"><i></i> 02 <span>/</span> BLENDER × WAN 3</div>
+  <div class="section-title"><h2>机器人视频换景对比</h2><a class="textlink" href="reports/video.pdf" target="_blank" rel="noopener">完整报告 · 4 页<svg><use href="#ext"/></svg></a></div>
+  <p class="lead">两种方法的目标都是保留机器人、操作对象和抓取时序，只更换环境。我用 Codex 编写 Blender 脚本重建场景并回放动作，WAN 3 直接编辑视频。下面把真机与生成结果放在同一条时间轴上。</p>
+  <div id="viewer">
+   <div class="viewer-bar">
+    <div id="videoTabs" class="models" role="group" aria-label="对照视频"><button data-clip="warehouse" aria-pressed="true">仓储抓瓶</button><button data-clip="breakfast">早餐换景</button><button data-clip="grip">抓壶纠错</button></div>
+    <span id="clock" class="micro">F000</span>
+   </div>
+   <div class="movie" id="movie"><video controls playsinline muted id="demo" preload="none" src="media/warehouse.mp4" poster="media/warehouse.jpg" aria-label="仓储抓瓶同步九画面对照"></video></div>
+   <div class="timeline"><button id="prev" aria-label="上一帧">−1 帧</button><input type="range" min="0" max="119" step="1" value="0" id="seek" aria-label="逐帧定位"><button id="next" aria-label="下一帧">+1 帧</button></div>
+   <div class="jump" id="keyframes"></div>
+   <div class="frameNote" id="frameNote" aria-live="polite"></div>
+  </div>
+  <div class="subsection">
+   <div class="subhead"><div class="eyebrow">01 <span>/</span> SPACE</div><h3>背景被挡住时，哪些像素还需要改？</h3><p>仓储抓取的真机与代码各有 115 帧，WAN 3 每路 120 帧。代码让三个机位共用一套货架，而分路编辑很难找到能跨视角匹配的标记。到第 46 帧，右腕镜头里只剩料箱和瓶子。</p></div>
+   <div class="wrist" id="wrist"></div>
+   <p class="note">上图为右腕第 46 帧。误差取第 34–56 帧共 23 帧相对真机的 RGB 平均绝对差，范围 0–255。暖光条件和重编码也会影响结果。点击图片可放大。</p>
+   <div class="finding"><strong>64.48 <em>→</em> 1.82</strong><p>改成保留真机前景后，误差大幅下降。换景前后的两次全景渲染之间仅差 2.95，瓶盖、倾角和反光的偏差在换景前就已存在。我据此把“保护不可改区域”放到换景流程的第一步。</p></div>
+   <details class="expand"><summary>查看头部和双腕的货架投影与换景指令</summary>
+    <div class="choices" id="shelf-tabs" role="group" aria-label="选择货架帧"><button data-start="4" aria-pressed="true">第 0 帧</button><button data-start="13">第 85 帧</button></div>
+    <div class="nine" id="shelf"></div><p class="note">同一个 A2-03 层牌中心在第 0 帧的两腕投影约为 (478, 35) 和 (459, 33)，第 85 帧右腕投影移到 (435, 138)。投影位置来自重建工程的估计相机参数。</p>
+    <blockquote>背景替换为仓库分拣场景，可见金属货架与整齐堆放的纸箱。光照维持原视频状态，色温、方向、阴影与原片一致，不套用仓库常见的顶部冷白灯光。物料框形状颜色不变，物体形状颜色不变，仅背景环境改变。<cite>WAN 3 · 右腕机位指令</cite></blockquote>
+   </details>
+  </div>
+  <div class="subsection">
+   <div class="subhead"><div class="eyebrow">02 <span>/</span> TIME</div><h3>同一块台面，37 秒后变成了什么样？</h3><p>我在餐盘左侧选定一块静止区域。WAN 3 面包店版本的木纹逐渐加深，37 秒窗口的相邻像素灰度差是 6 秒窗口的 4.45 倍。代码版为 0.96 倍。换成只调整暖光，变化缩小到 1.17 倍。</p></div>
+   <div class="curve-card">
+    <div class="rowtitle"><h4>台面纹理随时间的变化</h4><span class="micro">0 — 38 s</span></div>
+    <div class="legends" id="keys" role="group" aria-label="切换曲线显示"></div>
+    <div id="linegraph"></div>
+    <p class="note">纵轴为相邻像素灰度绝对差，每秒取中位数。点击图例可隐藏或恢复曲线。下表取以标注时刻为中心的 1 秒窗，两种窗口起点相差半秒。</p>
+    <div class="texture" id="samples"></div>
+    <p class="note">倍数按未取整值计算，各版只与自身的第 6 秒比较。材质、阴影、压缩和生成伪影都可能改变读数。</p>
+   </div>
+   <div class="events"><div><h3>纹理稳定，动作仍可能错位</h3><p>第二片面包移向餐盘时，我记录右夹爪首次连续两帧经过同一检测带的时间。只调暖光的版本也晚了约 0.64 秒。这个时刻可用于检查同步，不能替代松爪或落盘时刻。</p>
+    <div class="time-list"><div>真机 <b>35.87 s</b><span>基准</span></div><div>代码 <b>35.77 s</b><span>提前 0.10 s</span></div><div>WAN 3 <b>36.51 s</b><span>滞后 0.64 s</span></div></div></div>
+    <figure><button class="zoom" data-image="media/frames/62.jpg"><img src="media/frames/62.jpg" width="1236" height="768" loading="lazy" alt="真机、代码和 WAN 3 的夹爪过线对照，黄色框标注检测带"></button><figcaption>从左到右为真机、代码、WAN 3。中间一行为各自的过线帧。</figcaption></figure>
+   </div>
+  </div>
+  <div class="subsection contact">
+   <div class="subhead"><div class="eyebrow">03 <span>/</span> CONTACT</div><h3>水壶动了，夹指却还没合拢</h3><p>早餐原片只有单目画面。我先用逆运动学估计姿态，初版分别控制壶和夹爪，水壶提前移动。修正时让内侧夹指先进入壶柄，待夹爪合拢后再固定相对位置，并增加背面机位检查穿插。</p></div>
+   <div class="pivot">
+    <div class="pivot-text"><div class="micro">15 帧平均转轴偏差</div><strong>44.8 <em>→</em> 12.4 <small>px</small></strong><p>13 帧改善，F470 和 F610 变差。修正后最大偏差出现在 F550，约 23.9 px。这里量的是转轴的投影位置，无法验证真实夹持力。</p><button id="toGrip" class="textlink">回看第 525 帧<svg><use href="#arrow"/></svg></button></div>
+    <div class="pivot-chart"><div class="rowtitle"><h4>逐帧偏差 / px</h4><div class="micro"><i class="keydot before"></i>修正前　<i class="keydot after"></i>修正后</div></div><div id="bars"></div><p id="pivotData" class="note" aria-live="polite"></p></div>
+   </div>
+  </div>
+  <details class="expand"><summary>两种生成方式的成本和扩展性</summary>
+<div class="explain pair"><div><h3>代码渲染</h3><p>仓储实验复用了已建好的暖光场景，换景一轮约 17 分钟，包含约 9 分 41 秒渲染。首次建模与标定另计。场景搭好后，可逐项改变货架间距、机位和材质，保留其他设置，便于找出哪次修改影响了动作。</p></div>
+<div><h3>WAN 3 视频编辑</h3><p>输入视频与文字即可试验不同场景，瓶子反光等细节更接近实拍。据实验记录估计，一次生成约 1–2 分钟，缺少同口径的排队、重试与费用明细，无法据此比较单位成本。WAN 3 为实验使用的名称，服务端小版本未留档。</p></div></div>
+<p class="note">批量生成时，我会把建模分摊费、模型调用费、渲染费、返工与复核费相加，再除以通过验收的示范数。</p></details>
+<div class="subsection takeaway"><h3>换景后的数据怎么用</h3><div class="facts">
+   <div><small>动作监督</small><p>有同步关节状态和标定数据时，优先代码重放。通过前景、接触和时序核验后，再复用动作标签。</p></div>
+   <div><small>视觉增强</small><p>快速探索材质和场景时，可先用 WAN 3。按多视角、长时稳定性和物体保真筛选，单独保留适合识别训练的片段。</p></div>
+   <div><small>代码纠错</small><p>把异常帧、错误脚本、修正方法和复测结果成对保存。按场地与原始轨迹划分训练和测试集，防止换景版本跨集。</p></div>
+  </div><p class="note">两条示范支持对这些具体输出做诊断。后续计划在相同预算下比较真机、真机加代码、真机加 WAN 3、三者混合四种方案，实测下游训练增益。</p></div>
+  <div class="endlinks"><a class="textlink" href="reports/video.pdf" target="_blank" rel="noopener">阅读完整分析<svg><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video/prompts" target="_blank" rel="noopener">查看实验提示词<svg><use href="#ext"/></svg></a></div>
+ </div>
+</section>
+<section class="wrap paper" id="files">
+ <div class="eyebrow"><i></i> PROJECT FILES</div>
+ <div class="section-title"><h2>实验工作包</h2><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/archive/refs/heads/main.zip">下载两题及完整网站 ↓</a></div>
+ <div class="packages">
+  <article id="rua-package"><h3>01　MaterialSense-Bench</h3><p>RUA 适配、任务生成、判分和逐步回放。另附逐步素材包，按文件名匹配每步的输入图、返回图和短片。</p><div><a class="bundle" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v1.0.0/materialsense-bench.zip">下载工作包 ↓</a><a href="reports/materialsense.pdf" target="_blank" rel="noopener">实验报告 ↗</a><a href="reports/logs.html" target="_blank" rel="noopener">交互附录 ↗</a><a href="https://github.com/aftersyy/embodied-agent-lab/tree/main/materialsense" target="_blank" rel="noopener">代码与数据 ↗</a><a href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v1.0.0/step-replays.zip">逐步素材 ↓</a></div></article>
+  <article id="video-package"><h3>02　Blender × WAN 3</h3><p>重建脚本、换景指令、剪辑对照、逐帧测量和验证方法。真机原片、机器人模型与原始轨迹不在公开包中。</p><div><a class="bundle" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v1.0.0/video-generation.zip">下载工作包 ↓</a><a href="reports/video.pdf" target="_blank" rel="noopener">实验报告 ↗</a><a href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video" target="_blank" rel="noopener">代码与数据 ↗</a><a href="https://github.com/aftersyy/embodied-agent-lab/tree/main/docs/media" target="_blank" rel="noopener">对照视频 ↗</a></div></article>
+ </div>
+ <div class="verify"><div><h4>从逐条记录复算</h4><p>解压后，在工作包根目录执行。只需 Python 3.10 或更高版本。</p></div><button id="copy" aria-label="复制复算命令"><code>python3 tools/verify.py</code><span>复制</span></button></div>
+</section>
+</main>
+<footer><div class="wrap"><a href="https://github.com/aftersyy" target="_blank" rel="noopener">@aftersyy ↗</a><a href="#top">回到顶部 ↑</a></div></footer>
+<dialog id="lightbox"><div><p></p><button aria-label="关闭大图">关闭 ×</button></div><img alt=""></dialog>
+<noscript>请启用 JavaScript 查看交互图表。也可以直接阅读本页的实验报告。</noscript>
+</body>
+</html>

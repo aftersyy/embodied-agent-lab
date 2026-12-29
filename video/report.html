@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>机器人操作视频换景实验 | 代码渲染与 WAN 3</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#dde1df;color:#1d2427;font:10.25pt/1.58 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{background:#fff;width:210mm;height:296.9mm;padding:12mm 16mm 17mm;position:relative;margin:auto;break-after:page}
+section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;color:#536065;font:9pt/1.35 "SF Mono",monospace;letter-spacing:.05em}
+header{border-bottom:1px solid #d2dbdc;padding-bottom:10px;margin-bottom:15px}header strong{letter-spacing:.03em;color:#192128}
+header strong:before{content:"";display:inline-block;background:#ea5523;width:20px;height:3px;margin-right:9px;vertical-align:middle}
+footer{position:absolute;left:16mm;right:16mm;bottom:10mm;border-top:1px solid #d2dbdc;padding-top:9px}
+h1,h2,h3,p,figure{margin:0}h1{font:680 24pt/1.32 "PingFang SC",sans-serif;letter-spacing:-.025em}
+h2{font-size:20pt;line-height:1.3}h3{font-size:13.3pt;margin:14px 0 5px}p{margin-top:7px;text-align:justify;color:#334248}a{color:#34535c;text-decoration:none}
+h2 span,.orange{color:#c54515}.lede{font-size:10.9pt;line-height:1.62;margin:9px 0}
+.ribbon{border-left:3px solid #eb5923;padding:8px 13px;background:#f6f7f6;margin:9px 0;font-size:10.5pt}
+.cap,.foot{font-size:9pt;color:#596669;line-height:1.48;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:9.9pt;line-height:1.55;margin-top:9px}
+td,th{border-bottom:1px solid #dae1e2;vertical-align:top;text-align:left;padding:7px 9px}
+th{color:white;background:#25333b;font-weight:550}
+td:first-child{font-weight:600;white-space:nowrap}
+.numeric td,.numeric th{text-align:right;padding:6px 8px}
+.numeric td:first-child,.numeric th:first-child{text-align:left}
+.grid{display:grid;align-items:center;gap:5px 7px;text-align:center;color:#41525a;font-size:9.4pt;margin-top:10px}
+.grid img{width:100%;display:block}
+.fig1{grid-template-columns:70px repeat(3,1fr)}.fig1 img{height:112px;object-fit:contain;background:#eef0ee}
+.fig2{grid-template-columns:repeat(5,1fr)}.fig2 img{height:96px;object-fit:cover}
+.fig3{grid-template-columns:64px repeat(4,1fr)}.fig3 img{height:91px;object-fit:contain;background:#f1f3f2}
+.fig4{grid-template-columns:repeat(4,1fr)}
+strong{font-weight:630}b{font-weight:620}
+.p2 h3,.p3 h3{margin-top:11px}
+.p3 table{font-size:9.8pt}.p3 td{padding-block:5px}
+.p4 td:first-child{width:16%}.p4 td{padding-block:8px}.p4 h3{margin-top:17px}
+.side{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;margin-top:13px;align-items:center}
+.side img{width:100%;display:block}.side h3,.side p:first-child{margin-top:0}
+@media screen{section{box-shadow:0 0 14px #0002;margin-bottom:20px}}
+.p3 .side{margin-top:7px}.p3 table{line-height:1.4}.p3 td{padding-block:4px}
+</style></head>
+<body>
+<section>
+<header><strong>EMBODIED LAB</strong><span>02　/　BLENDER × WAN 3</span></header>
+<h1>机器人操作视频换景实验</h1>
+<p class="lede">我想验证一个具体问题。把真机示范从工作台搬到仓库或面包店后，哪些生成视频还能和原来的动作记录配对？我用仓储抓瓶检查多机位空间关系，用早餐制作检查长视频时序与接触细节。</p>
+<div class="ribbon"><b>主要发现</b>　代码渲染便于统一机位与时间轴，但重建前景会破坏细节。WAN 3 更接近实拍的反光和材质，换景后仍需核对动作。在早餐案例中，夹爪过线比原片晚约 0.64 秒。</div>
+<h3>01　数据需求与实验设计</h3>
+<p>仿真可生成成功、失败与纠错样本。第一视角重定向把人的示范映射到机器人。本次聚焦真机数据泛化，只替换环境，保留动作、目标和时序。</p>
+<table><tr><th>生成方式</th><th>输入和流程</th><th>可以直接检查的内容</th></tr>
+<tr><td>代码渲染</td><td>用 Codex 编写 Blender 脚本，导入机器人结构、网格、相机参数和运动记录，重建后换景。</td><td>场景坐标、相机投影、帧号、夹爪和物体的相对位置。</td></tr>
+<tr><td>WAN 3</td><td>输入视频和文字指令。仓储按三个机位分别处理，早餐分别生成面包店、冷光厨房和仅暖光版。</td><td>画面中的物体、轮廓、局部纹理与可见动作事件。</td></tr></table>
+<h3>02　仓储抓瓶的三机位对照</h3>
+<p>每个机位的原片为 115 帧，30 fps，共 3.83 秒。代码使用实测关节状态和夹爪开度回放。仓库工程沿用暖光，视频编辑指令要求维持原光照。光照差异会影响两种结果的外观比较。</p>
+<div class="grid fig1" data-grid="4,3,3"></div>
+<p class="cap">图 1　仓储第 0 帧。代码版的黄色标记指向层牌。WAN 3 每路生成 120 帧，比对应真机视频多 5 帧。删除末尾多出的画面以后，仍需检查前 115 帧的抓取和抬升事件。</p>
+<footer><a href="https://aftersyy.github.io/embodied-agent-lab/#video">aftersyy　/　观看同步对照 ↗</a><span>01 / 04</span></footer>
+</section>
+<section class="p2">
+<header><strong>EMBODIED LAB</strong><span>SPATIAL CONSISTENCY　/　仓储</span></header>
+<h2>同一套货架能否在三个视角中对应？</h2>
+<p class="lede">我把货架编号当作跨机位的参照。代码版让三个视角共享同一组空间坐标。WAN 3 分别编辑画面，虽然都出现了纸箱和货架，但缺少能追踪到同一位置的标记。</p>
+<div class="grid fig1" data-grid="13,3,3"></div>
+<p class="cap">图 2　第 85 帧。代码工程中，A2-03 层牌中心在第 0 帧的左腕和右腕投影分别约为 (478, 35) 与 (459, 33) 像素。右腕投影在第 85 帧移至 (435, 138)。投影落在视野内仍可能被遮挡。相机内外参来自图像估计。</p>
+<h3>全画面重建引入了额外的前景误差</h3>
+<p>右腕第 34–56 帧中，料箱和瓶子遮住了全部背景。这 23 帧为检查前景是否被改动提供了一个对照。第 46 帧中，重建后的瓶身倾角、标签反光和瓶盖位置已有变化。</p>
+<div class="grid fig2" id="front"></div>
+<p class="cap">图 3　第 46 帧与区间误差。数字为 23 帧相对真机原片的 RGB 平均绝对差，按 8 位色值逐像素、逐通道和逐帧求平均。模型画面使用面积插值缩至 640 × 480。光照、标定、缩放和编码均会影响数值。</p>
+<div class="ribbon">室内重建和仓库重建的差异只有 <b>2.95</b>。与真机相比，仓库版误差为 <b>64.48</b>，保留真机前景后降至 <b>1.82</b>。这支持按遮挡状态选择保留原帧或局部换景。还需另算可见背景的实际替换率。</div>
+<h3>动作标签要对齐状态帧</h3>
+<p>以抓瓶为例，第 43 帧夹爪开度仍为 1.000，控制命令已变为 0.870。下一帧的观测开度才变到 0.870。按当帧命令渲染会让闭合提前一帧。复核时要把当前观测、发出的动作和下一时刻的状态分开。</p>
+<footer><a href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video/data">aftersyy　/　逐帧测量表 ↗</a><span>02 / 04</span></footer>
+</section>
+<section class="p3">
+<header><strong>EMBODIED LAB</strong><span>TEMPORAL CONSISTENCY　/　早餐</span></header>
+<h2>静态台面的变化和夹爪过线分别测量</h2>
+<p class="lede">早餐原片共 1,143 帧，时长 38.10 秒。没有同步关节记录，我用图像标记和逆运动学估计姿态，再将工作台换成面包店。三个视频编辑版本均为 1,170 帧。对照视频按显示时间戳排列，不拉伸片长。</p>
+<div class="grid fig3" data-grid="25,4,3"></div>
+<p class="cap">图 4　从第 6 秒到第 37 秒。黄框取餐盘左侧的固定局部。生成版以 1,072 × 858 为基准，横向 [322, 428)、纵向 [566, 700)，真机和代码按比例映射。模型版木纹与深色斑点在后段更明显。</p>
+<h3>监测细碎纹理变化</h3>
+<table class="numeric" id="texture"><thead><tr><th>版本</th><th>6 秒</th><th>19 秒</th><th>30 秒</th><th>37 秒</th><th>37 秒 / 6 秒</th></tr></thead><tbody></tbody></table>
+<p class="cap">将局部转成 8 位灰度，分别计算横向和纵向相邻像素的绝对差均值，两方向等权平均。上表取各时刻前后半秒的中位数，按未取整值计算倍数。只比较同一版本的变化。阴影和压缩也会改变这些读数。</p>
+<div class="side"><div><h3>同一动作事件的时间差</h3>
+<p>缩至 300 × 240 后，在横向 [186, 226)、纵向 [118, 121) 检测右夹爪。35–37 秒内，RGB 均值低于 62 的像素占比连续两帧超过 20%，取首帧并复核。</p>
+<p>真机过线为 35.87 秒，代码版为 35.77 秒，三种 WAN 3 输出均为 36.51 秒。仅调暖光的版本纹理较稳定，动作依然晚约 0.64 秒。</p></div>
+<figure><img src="../docs/media/frames/62.jpg" alt="三路过线"><p class="cap">图 5　真机、代码、WAN 3 的过线前后各一帧。夹爪经过检测带的时刻只用于比较同步性。</p></figure></div>
+<footer><a href="https://aftersyy.github.io/embodied-agent-lab/#viewer">aftersyy　/　逐帧查看 ↗</a><span>03 / 04</span></footer>
+</section>
+<section class="p4">
+<header><strong>EMBODIED LAB</strong><span>CONTACT &amp; DATA STRATEGY　/　复盘</span></header>
+<h2>从抓壶失败定位到可复核的修正</h2>
+<p class="lede">初版分别设定壶与夹爪的运动，夹指还没闭合，水壶已经移动。修正时让内侧夹指从壶柄后方伸入，夹紧后再固定相对位姿。第 524–784 帧保持握持约束，第 785 帧起松开。</p>
+<div class="grid fig4" id="grip"></div>
+<p class="cap">图 6　原片第 525 帧与重建画面。背面由三维辅助机位渲染。以同一颗可见转轴为标记，在原片和重建图上计算二维欧氏距离。15 帧中 13 帧改善，平均偏差从 44.8 降至 12.4 像素，F470 与 F610 的偏差增大。</p>
+<p>腕部朝向无法由单目轮廓唯一恢复，玻璃折射、反光与液面也随倾角变化。辅助机位可检查几何穿插，仍需同步深度、夹持力和关节观测来验证接触与防滑。</p>
+<h3>比较生成方式时，把复用成本算进去</h3>
+<table><tr><th>维度</th><th>代码渲染</th><th>WAN 3 直接编辑</th></tr>
+<tr><td>数据质量</td><td>几何与时间轴可控，透明物体和精细接触还原困难。</td><td>单帧细节更接近实拍，需验证多机位关系、时序与片尾变化。</td></tr>
+<tr><td>效率与成本</td><td>复用仓储暖光工程后约 17 分钟完成换景，其中渲染约 9 分 41 秒。</td><td>单次生成记录约 1–2 分钟。缺少完整重试和账单，无法按单条合格样本比较费用。</td></tr>
+<tr><td>场景扩展</td><td>先建模，再按参数批量调整机位、间距、物体数量和局部照明。</td><td>改写提示词即可探索新场景。物体数量和光照是否保持，需另行核对。</td></tr>
+<tr><td>复现与排错</td><td>可冻结轨迹，依次修改相机、光源与接触参数，复核误差。</td><td>可保留输入和输出进行复测。当前归档未保留服务端小版本和随机种子。</td></tr></table>
+<h3>分用途筛选生成数据</h3>
+<p><b>动作监督</b>　同步采集多机位 RGB、深度、相机标定、关节和控制命令。用未参与拟合的机位检查投影，标注伸入、接触、闭合、提起、放回与释放。通过验收后再配对动作标签。</p>
+<p><b>视觉增强</b>　保护机器人和操作对象，单独标注可换背景与透明边界。在不同光照、液位和视角下采集实拍参照。外观通过但时序有偏差的片段，可留给物体识别任务。</p>
+<p><b>代码纠错</b>　保存失败脚本、异常帧、修正和复测。按场地和原轨迹划分数据集。后续固定预算对比仅真机、加代码、加视频模型及混合数据，测量新场地的抓取和装盘完成率。</p>
+<div class="ribbon"><b>单条合格示范成本</b> ＝（建模分摊费＋模型调用费＋渲染费＋返工与复核费）÷ 合格示范数</div>
+<footer><a href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video">aftersyy　/　实验代码与指令 ↗</a><span>04 / 04</span></footer>
+</section>
+<script src="../docs/data/metrics.js"></script>
+<script>
+const image=(name,alt)=>'<img src="../docs/media/frames/'+name+'" alt="'+alt+'">';
+for(const el of document.querySelectorAll('[data-grid]')){
+ let [start,n]=el.dataset.grid.split(',').map(Number);
+ let labels=n===3?['头部','左腕','右腕']:['6 秒','19 秒','30 秒','37 秒'];
+ el.innerHTML='<b></b>'+labels.map(t=>'<b>'+t+'</b>').join('')+['真机','代码','WAN 3'].map((src,i)=>'<b>'+src+'</b>'+labels.map((t,j)=>image((start+i*n+j)+'.jpg',src+' '+t)).join('')).join('');
+}
+function series(id,ext,labels,desc=[]){
+ document.querySelector('#'+id).innerHTML=labels.map(t=>'<b>'+t+'</b>').join('')+labels.map((t,i)=>image(id+i+ext,t)).join('')+desc.map(t=>'<span>'+t+'</span>').join('');
+}
+series('front','.jpeg',['真机','代码 · 室内','代码 · 仓库','WAN 3','保留前景'],['基准','63.81','64.48','10.94','1.82']);
+series('grip','.png',['真机','修正前','修正后','壶柄背面']);
+
+document.querySelector('#texture tbody').innerHTML=window.metrics.video.curves.map((c,i)=>'<tr><td>'+['真机原片','代码 · 面包店','WAN 3 · 面包店','WAN 3 · 冷光厨房','WAN 3 · 仅暖光'][i]+'</td>'+c.key.map(v=>'<td>'+v.toFixed(2)+'</td>').join('')+'<td><b>'+c.ratio.toFixed(2)+' ×</b></td></tr>').join('');
+</script></body></html>
