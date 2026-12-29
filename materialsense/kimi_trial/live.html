@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kimi · 材料感知试评</title>
+<style>*{box-sizing:border-box}body{font:15px/1.6 -apple-system,"PingFang SC",sans-serif;color:#e8eef5;background:#101f31;margin:0 auto;padding:28px;max-width:1180px}header,section,article{display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap}h1{font-size:26px;margin:0}i,b,a{color:#75e3cf;font-style:normal}small{color:#b0c7d7}progress{accent-color:#69cbbe;width:100%;height:9px;margin:16px 0 22px}aside,main{background:#193047;border:1px solid #345267;border-radius:15px;padding:20px}aside{flex:1.12;min-width:300px}main{flex:1;min-width:310px}img,video{width:100%;display:block;border-radius:9px;margin:12px 0}section{align-items:start}p{margin:7px 0}article{gap:8px;padding:12px 0;border-bottom:1px solid #365065}article p{width:100%;margin:0}select{background:#213950;color:white;max-width:100%;border:1px solid #516b7d;border-radius:7px;padding:8px;font:inherit}small{font-size:13px}#go{display:none}</style>
+<header><div><b>MaterialSense V2　/　Codex × uni-robot-agent</b><h1>Kimi K3.1 Pro High · 实时试评</h1></div><div><b id="progress"></b>　<a id="go" href="index.html">对照报告 ↗</a></div></header>
+<progress id="bar" value="0" max="9"></progress><section><aside><select id="pick"></select><p id="phase"></p><div id="visual"></div><small>上图为最近传入模型的画面。录像为评审回放。</small></aside><main id="events"></main></section>
+<script>const q=id=>document.getElementById(id),esc=s=>String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let prev='',selected='',historyData
+function render([n,data]){
+historyData=[n,data];q('bar').value=n;q('progress').textContent=n+' / 9 组完成'
+if(!data.length)return
+let t=data.find(a=>a.path===selected)||data.at(-1)
+q('pick').innerHTML='<option value="">跟随当前试验</option>'+data.map(x=>'<option value="'+x.path+'">'+x.level+' · '+x.case+' · 第 '+x.k+' 次'+(x.done?x.passed?'　通过':'　未通过':'')+'</option>').join('')
+q('pick').value=selected
+q('phase').textContent=t.level+' · '+t.case+'　'+({done:t.passed?'通过':'未通过',deciding:'等待模型决策',acting:'仿真执行中',setup:'初始化',error:'接口暂停'}[t.status])+'　'+(t.tokens?t.tokens+' tokens':'')
+const m=t.steps.filter(x=>x.jpg).at(-1),k=t.path+'/'+(m?.jpg||'board.jpg')
+if(k!==prev){prev=k;q('visual').innerHTML='<img src="'+k+'">'+(m?'<video src="'+t.path+'/'+m.video+'" controls muted autoplay playsinline></video>':'')}
+q('events').innerHTML='<b>公开依据与动作目标</b>'+t.steps.map((x,i)=>'<article><b>'+(i+1)+' · '+esc(x.tool)+'</b><small>'+esc(x.state)+'</small><p>'+esc(x.basis)+'</p><small>'+esc(x.intent)+'</small></article>').reverse().join('')
+if(n===9){q('go').style.display='inline';clearInterval(timer)}
+}
+q('pick').onchange=()=>{selected=q('pick').value;render(historyData)}
+function load(){let s=document.createElement('script');s.src='live.js?v='+Date.now();s.onload=()=>s.remove();document.body.append(s)}
+const timer=setInterval(load,2200);load()</script></html>

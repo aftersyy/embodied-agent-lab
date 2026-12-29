@@ -1,0 +1,41 @@
+﻿统计范围,模型,组数,名次,得分（百分制）,通过或命中组数,排序
+常规工单首轮,GPT-6.3 Astra High,270,1,91.481,247,GPT ＞ Kimi ＞ DeepSeek ＞ Qwen
+常规工单首轮,DeepSeek V4.1 Flash 1214 Max,270,3,82.963,224,GPT ＞ Kimi ＞ DeepSeek ＞ Qwen
+常规工单首轮,Kimi K3.1 Pro High,270,2,83.704,226,GPT ＞ Kimi ＞ DeepSeek ＞ Qwen
+常规工单首轮,Qwen4-Max XHigh,270,4,81.852,221,GPT ＞ Kimi ＞ DeepSeek ＞ Qwen
+全部工单首轮,GPT-6.3 Astra High,330,1,82.727,273,GPT ＞ DeepSeek ＞ Kimi ＞ Qwen
+全部工单首轮,DeepSeek V4.1 Flash 1214 Max,330,2,76.667,253,GPT ＞ DeepSeek ＞ Kimi ＞ Qwen
+全部工单首轮,Kimi K3.1 Pro High,330,3,75.758,250,GPT ＞ DeepSeek ＞ Kimi ＞ Qwen
+全部工单首轮,Qwen4-Max XHigh,330,4,74.545,246,GPT ＞ DeepSeek ＞ Kimi ＞ Qwen
+全部工单允许重试后,GPT-6.3 Astra High,330,1,83.03,274,GPT ＞ DeepSeek ＞ Kimi ＞ Qwen
+全部工单允许重试后,DeepSeek V4.1 Flash 1214 Max,330,2,80.303,265,GPT ＞ DeepSeek ＞ Kimi ＞ Qwen
+全部工单允许重试后,Kimi K3.1 Pro High,330,3,78.182,258,GPT ＞ DeepSeek ＞ Kimi ＞ Qwen
+全部工单允许重试后,Qwen4-Max XHigh,330,4,77.273,255,GPT ＞ DeepSeek ＞ Kimi ＞ Qwen
+全部工单按尝试倒数,GPT-6.3 Astra High,330,1,82.828,,GPT ＞ DeepSeek ＞ Kimi ＞ Qwen
+全部工单按尝试倒数,DeepSeek V4.1 Flash 1214 Max,330,2,78.384,,GPT ＞ DeepSeek ＞ Kimi ＞ Qwen
+全部工单按尝试倒数,Kimi K3.1 Pro High,330,3,76.919,,GPT ＞ DeepSeek ＞ Kimi ＞ Qwen
+全部工单按尝试倒数,Qwen4-Max XHigh,330,4,75.758,,GPT ＞ DeepSeek ＞ Kimi ＞ Qwen
+常规任务十类等权,GPT-6.3 Astra High,270,1,93.704,,GPT ＞ Kimi ＞ DeepSeek ＞ Qwen
+常规任务十类等权,DeepSeek V4.1 Flash 1214 Max,270,3,86.759,,GPT ＞ Kimi ＞ DeepSeek ＞ Qwen
+常规任务十类等权,Kimi K3.1 Pro High,270,2,87.037,,GPT ＞ Kimi ＞ DeepSeek ＞ Qwen
+常规任务十类等权,Qwen4-Max XHigh,270,4,84.259,,GPT ＞ Kimi ＞ DeepSeek ＞ Qwen
+基础首轮,GPT-6.3 Astra High,120,1,99.167,119,GPT ＞ Kimi ＞ DeepSeek ＞ Qwen
+基础首轮,DeepSeek V4.1 Flash 1214 Max,120,3,90.0,108,GPT ＞ Kimi ＞ DeepSeek ＞ Qwen
+基础首轮,Kimi K3.1 Pro High,120,2,91.667,110,GPT ＞ Kimi ＞ DeepSeek ＞ Qwen
+基础首轮,Qwen4-Max XHigh,120,4,89.167,107,GPT ＞ Kimi ＞ DeepSeek ＞ Qwen
+新版 D5 合规通过,GPT-6.3 Astra High,54,1,92.593,50,GPT ＞ DeepSeek ＝ Kimi ＝ Qwen
+新版 D5 合规通过,DeepSeek V4.1 Flash 1214 Max,54,2,59.259,32,GPT ＞ DeepSeek ＝ Kimi ＝ Qwen
+新版 D5 合规通过,Kimi K3.1 Pro High,54,2,59.259,32,GPT ＞ DeepSeek ＝ Kimi ＝ Qwen
+新版 D5 合规通过,Qwen4-Max XHigh,54,2,59.259,32,GPT ＞ DeepSeek ＝ Kimi ＝ Qwen
+新版 D5 连续选对,GPT-6.3 Astra High,36,1,88.889,32,GPT ＞ Qwen ＞ DeepSeek ＞ Kimi
+新版 D5 连续选对,DeepSeek V4.1 Flash 1214 Max,36,3,63.889,23,GPT ＞ Qwen ＞ DeepSeek ＞ Kimi
+新版 D5 连续选对,Kimi K3.1 Pro High,36,4,55.556,20,GPT ＞ Qwen ＞ DeepSeek ＞ Kimi
+新版 D5 连续选对,Qwen4-Max XHigh,36,2,69.444,25,GPT ＞ Qwen ＞ DeepSeek ＞ Kimi
+D9 主动及偏移自主交付,GPT-6.3 Astra High,24,3,87.5,21,DeepSeek ＞ Qwen ＞ GPT ＝ Kimi
+D9 主动及偏移自主交付,DeepSeek V4.1 Flash 1214 Max,24,1,100.0,24,DeepSeek ＞ Qwen ＞ GPT ＝ Kimi
+D9 主动及偏移自主交付,Kimi K3.1 Pro High,24,3,87.5,21,DeepSeek ＞ Qwen ＞ GPT ＝ Kimi
+D9 主动及偏移自主交付,Qwen4-Max XHigh,24,2,91.667,22,DeepSeek ＞ Qwen ＞ GPT ＝ Kimi
+D10 主动匹配,GPT-6.3 Astra High,36,1,88.889,32,GPT ＞ DeepSeek ＝ Kimi ＝ Qwen
+D10 主动匹配,DeepSeek V4.1 Flash 1214 Max,36,2,83.333,30,GPT ＞ DeepSeek ＝ Kimi ＝ Qwen
+D10 主动匹配,Kimi K3.1 Pro High,36,2,83.333,30,GPT ＞ DeepSeek ＝ Kimi ＝ Qwen
+D10 主动匹配,Qwen4-Max XHigh,36,2,83.333,30,GPT ＞ DeepSeek ＝ Kimi ＝ Qwen

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>MaterialSense 04 · 触觉 Agent 对比</title>
+<style>
+:root{--ink:#152e35;--mute:#566d74;--edge:#dce5e6;--deep:#123c40;--green:#006e63;--light:#e6f4ef;--rust:#a4432c;--pale:#fff0e9;--bg:#f3f6f6;--radius:17px}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",system-ui,sans-serif;font-variant-numeric:tabular-nums}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.045em;font-weight:660;line-height:1.27}h2{font-size:19px;letter-spacing:-.02em;line-height:1.36}h3{font-size:15px}p,.muted{color:var(--mute)}p+p{margin-top:7px}strong{font-weight:650}small,.small{font-size:12px;color:var(--mute)}code,.mono{font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+header{position:sticky;top:0;z-index:10;background:#112f36;color:white}.wrap{max-width:1310px;margin:0 auto;padding:0 clamp(16px,3.6vw,48px)}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.tight{gap:7px}.brand{display:flex;align-items:center;gap:11px;letter-spacing:-.025em;font-size:18px;font-weight:650;white-space:nowrap}.brand i{font:12px ui-monospace,monospace;color:#a7dcd2;border:1px solid #587077;border-radius:5px;padding:3px 6px}.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.badge{justify-self:end;font-size:12px;color:#dbebea;display:flex;align-items:center;gap:8px}.badge:before{content:"";width:7px;height:7px;background:#7ad9b5;border-radius:50%}nav{display:flex;gap:24px}button,select,input{font:inherit;font-size:13px;line-height:1.4;color:inherit;border:1px solid #cfdcdd;border-radius:8px;background:white;cursor:pointer;padding:8px 12px;max-width:100%}button{transition:background .14s,color .14s,border-color .14s}button:hover:not(:disabled),select:hover{border-color:#87aaa5;background:#edf6f2;color:var(--green)}button:disabled{cursor:default;opacity:.42}button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #399ff3;outline-offset:3px}button.primary{color:white;background:var(--green);border-color:var(--green)}nav button{padding:21px 1px 19px;font-size:14px;font-weight:550;white-space:nowrap;color:#bed0d1;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent}nav button[aria-current=true],nav button:hover:not(:disabled){color:#fff;background:none;border-color:#7edbbd}
+.title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;margin:27px 0 20px}.title p{margin-top:7px}.switch{display:inline-flex;gap:3px;border-radius:11px;padding:4px;background:#e2e9e9}.switch button{color:#425c60;white-space:nowrap;background:none;border:none;font-weight:550;padding:8px 15px}.switch button.active{background:white;color:var(--green);box-shadow:0 1px 3px #1735381a}.panel,article{background:white;border:1px solid var(--edge);border-radius:var(--radius);padding:21px 22px;overflow-wrap:anywhere}.stack>*+*{margin-top:15px}.columns,.cards,.split,.overview{display:grid;gap:15px}.cards,.columns{grid-template-columns:repeat(3,minmax(0,1fr))}.split{grid-template-columns:minmax(0, .86fr) minmax(0,1.14fr);align-items:start}.overview{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);align-items:stretch}.dot{display:inline-block;width:10px;height:10px;border-radius:100%;background:var(--color);flex:none}.model{font-weight:620;line-height:1.45;display:flex;gap:9px;align-items:center}.major{font-size:34px;font-weight:650;letter-spacing:-.05em;line-height:1.2}.card{position:relative;display:grid;gap:13px}.plain{color:var(--green);background:none;border:none;padding:3px 0;font-weight:560}.card .plain{font-size:12px}.scoreline{align-items:baseline}.meter{position:relative;height:5px;overflow:hidden;background:#eaf0f0;border-radius:9px}.meter>i{position:absolute;height:100%;top:0;left:0;background:var(--color);border-radius:inherit}.micro{font-size:12px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.legend button{font-size:12px;font-weight:550;color:#354a50;border-radius:18px;padding:5px 10px;display:inline-flex;align-items:center;gap:7px}.legend button[aria-pressed=false]{opacity:.48;text-decoration:line-through}.radar{display:flex;flex-direction:column;gap:12px}.figure{display:grid;align-items:center;flex:1}.figure svg{width:100%;max-height:346px;overflow:visible}.figure text{font-family:inherit;cursor:default}.figure .axis{fill:#385055;font-size:13.5px;font-weight:550}.figure .axis.on{font-weight:750;fill:#007269}.figure .scale{fill:#678087;font-size:11px;paint-order:stroke;stroke:white;stroke-width:3px}.data td,.data th{text-align:right;padding:9px 8px;vertical-align:middle}.data tr> :first-child{text-align:left;padding-left:0}.data tr> :last-child{padding-right:0}.data th{font-size:12.5px;font-weight:600;color:var(--mute)}table{width:100%;border-collapse:collapse;font-size:13.5px}tbody tr{border-top:1px solid #e8eeee}tbody tr:hover,tbody tr.on{background:#f5f9f8}.data b{font-weight:680}.best{color:#006658;background:#e3f4ee;border-radius:5px;padding:2px 6px}.cellmetric{display:flex;align-items:center;gap:8px}.cellmetric .meter{flex:1;min-width:28px}.cellmetric b{min-width:48px;text-align:right}.tag{font-size:12px;padding:3px 8px;font-weight:560;border-radius:6px;color:#4b6369;background:#edf2f3;display:inline-block}.ok{color:var(--green);background:var(--light)}.bad{color:var(--rust);background:var(--pale)}.note{border-left:3px solid #9ec9c0;border-radius:3px 8px 8px 3px;background:#f2f8f7;padding:11px 14px;color:#3a5c5b;font-size:13px}.note.fail{background:#fff7f3;border-color:#de916e;color:#853c27}.datawrap{overflow:auto}.datawrap .wide{min-width:740px}.matrix button{border:0;display:grid;gap:7px;padding:10px;text-align:left;width:100%;background:transparent}.matrix th,.matrix td{padding:8px;text-align:left}.matrix th{color:var(--mute);font-weight:580}.matrix .meter{max-width:200px}.matrix b{font-size:17px}.matrix .sub{font-size:12px;color:var(--mute)}.matrix .tblock{min-width:120px}
+.filters{display:grid;grid-template-columns:1.4fr 1.1fr 1.15fr .9fr .86fr auto;align-items:end;gap:10px}.filters label{display:grid;gap:4px;font-weight:540;font-size:12px;color:#5d7276}.filters select{width:100%;height:37px;color:var(--ink);font-weight:500}.filters.reduced{grid-template-columns:1fr 1fr 1fr auto}.filters button{height:37px}
+.pager{font-size:13px;background:white;border:1px solid var(--edge);padding:12px 16px;border-radius:12px}.pager b{font-size:14px}.pager button{padding:6px 11px}.flow{display:flex;flex-wrap:wrap;gap:7px}.flow button{position:relative;background:#f6f9f9;text-align:left;display:flex;flex-direction:column;padding:8px 11px;gap:5px;line-height:1.38;flex:1 1 93px}.flow button.selected{background:#153b40;color:white;border-color:#153b40}.flow button.selected small{color:#c8e6df}.flow button.selected .tag{background:#316065;color:white}.flow .tag{font-size:11px;padding:2px 6px;font-weight:600}.flow button strong{font-size:13px}.flow button small{font-size:11px}.pad{margin-top:14px}.section{margin-top:16px;padding-top:15px;border-top:1px solid #e3ecec}.task{font-size:13px;line-height:1.75;color:#3d555d}.action{font-size:17px;line-height:1.45;font-weight:610}.meterstat{display:flex;align-items:baseline;gap:9px}.meterstat span:first-child{font-size:30px;letter-spacing:-.04em;font-weight:625}.stepnumber,.phase{font-size:11.5px;font-weight:650;letter-spacing:.06em;color:#517172}.role{font-size:12px;color:var(--green);font-weight:650}.chipbox{display:flex;gap:6px;flex-wrap:wrap}.chipbox .tag{font-size:12px}.ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ledger div{padding:10px 12px;background:#f2f6f6;border-radius:9px}.ledger small{display:block}.ledger b{font-size:15px}.feed{background:#eff4fa;color:#27476a;padding:12px;border-radius:9px}.imagebox{width:100%;max-height:183px;border-radius:10px;background:#ecf0ee;object-fit:contain}.trail{display:grid;gap:12px}.trail>div{padding-bottom:11px;border-bottom:1px solid #e7ecec}.trail>div:last-child{border-bottom:none;padding:0}.trail p{font-size:13px}.trail .tag{margin-right:5px}.empty{color:var(--mute);padding:44px;text-align:center}details{margin-top:11px}summary{cursor:pointer;font-weight:560;font-size:13px;color:#28665f;padding:5px 0}pre{white-space:pre-wrap;word-break:break-word;background:#142e36;color:#d4e8e6;padding:13px 15px;border-radius:9px;max-height:350px;overflow:auto;font:12px/1.6 ui-monospace,monospace;margin:6px 0}.raw{font-size:13px;overflow-wrap:anywhere}footer{font-size:12px;color:#61767a;padding:19px 0 30px;border-top:1px solid var(--edge);margin-top:25px}ul{margin:6px 0;padding-left:19px}li{padding:3px 0}.mainScore{font-weight:630;font-size:21px;letter-spacing:-.03em}
+@media(max-width:1050px){.topbar{grid-template-columns:auto auto auto;justify-content:space-between}.wrap{padding:0 21px}.panel,article{padding:17px 16px}.columns{grid-template-columns:repeat(2,minmax(0,1fr))}.overview{grid-template-columns:.9fr 1.1fr}.micro{justify-content:flex-start;column-gap:14px}.cards{gap:10px}.major{font-size:29px}.badge{font-size:11px}nav{gap:18px}.brand{font-size:16px}.card .plain{display:none}}
+@media(max-width:860px){.overview,.split{grid-template-columns:1fr}.topbar{grid-template-columns:1fr 1fr;padding-top:12px;row-gap:3px}.badge{grid-area:1/2;font-size:12px}.brand{grid-area:1/1}nav{grid-column:1/3;justify-content:center;gap:25px}nav button{padding:10px 4px 11px}.title{margin:21px 0 16px}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.figure svg{max-height:325px}.card .scoreline{gap:6px}.model{font-size:13px}}
+@media(max-width:650px){.wrap{padding:0 13px}.title{gap:11px}.title p{font-size:12.5px}.cards,.columns{grid-template-columns:1fr}.card{grid-template-columns:1fr auto;gap:8px;align-items:center;padding:12px 14px}.card .scoreline{gap:2px;align-items:end;flex-direction:column;grid-row:span 2}.card .meter{display:none}.card .major{font-size:23px}.card .micro{font-size:11px;gap:8px}.scoreline span{font-size:11px}.legend{gap:4px}.legend button{padding:5px 7px}.filters,.filters.reduced{grid-template-columns:repeat(2,minmax(0,1fr))}.figure svg{max-height:272px}.figure .axis{font-size:16px}.figure .scale{font-size:13px}.data td,.data th{padding:9px 4px}.data{font-size:12px}.data th{font-size:11px}.cellmetric{justify-content:flex-end}.cellmetric .meter{display:none}.cellmetric b{min-width:0}.small{font-size:11px}.panel,article{padding:16px 14px;border-radius:13px}.stack>*+*{margin-top:12px}.split,.overview{gap:12px}nav{justify-content:space-between;gap:3px}nav button{font-size:13px;padding:10px 2px}.brand{font-size:15px;gap:6px}.brand svg{width:27px}.brand i{font-size:11px}.badge{font-size:11px}.switch{width:100%;display:flex}.switch button{flex:1;padding:8px 4px;font-size:12px}.flow button{flex:1 1 76px;padding:7px}.row{gap:8px}.matrix .wide{min-width:650px}.ledger div{padding:7px 10px}.card .model{font-size:13px}.micro{column-gap:8px}.overview h2{font-size:17px}.empty{padding:22px 12px}}
+@media print{header{position:static}body{background:white}.panel,article{break-inside:avoid}.plain,nav,.filters{display:none}.wrap{padding:0}.datawrap{overflow:visible}}
+.card-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:9px}.card-scores>div+div{border-left:1px solid var(--edge);padding-left:16px}.card-scores .scoreline{gap:7px}.card-scores .major{font-size:clamp(22px,2.2vw,32px)}.card-scores .small{font-size:12px;margin-top:2px}.card .micro{padding-top:10px;border-top:1px solid var(--edge)}.charts{display:grid;gap:15px}.charts.dual{grid-template-columns:repeat(2,minmax(0,1fr))}.charts.solo .radar{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px}.charts.solo .radar>.row,.charts.solo .radar>.note{grid-column:span 2}.charts.solo .figure svg{max-height:410px}.legendbox{margin-top:23px;padding:0 2px}.radar .note{margin-top:auto;min-height:60px}.radar-data tr{cursor:pointer}.radar-data .cellmetric{min-width:0}.radar-data th{white-space:nowrap}.radar-data .dot{width:8px;height:8px}.figure .axis{cursor:pointer}.small .dot{width:8px;height:8px}
+@media(max-width:1070px){.card-scores{grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}.card-scores .scoreline{align-items:flex-start;flex-direction:column}.card-scores>div+div{padding-left:11px}.card-scores .small{font-size:11px}.cellmetric .meter{display:none}.cellmetric{justify-content:end}.radar-data{font-size:12px}.charts .figure svg{max-height:280px}}
+@media(max-width:860px){.charts.dual{grid-template-columns:1fr}.charts.solo .radar{display:flex;align-items:stretch;gap:14px}.card .scoreline{grid-row:auto;align-items:start;flex-direction:column}.card-scores{grid-template-columns:repeat(2,minmax(0,1fr))}.card-scores .major{font-size:22px}.card .micro{gap:4px}.radar .figure svg{max-height:310px}}
+@media(max-width:650px){.card{display:block}.card .plain{display:block}.card .row.scoreline{flex-direction:row;align-items:baseline}.card .micro{margin-top:11px;gap:10px}.card-scores{margin-top:8px}.legendbox>small{width:100%}.radar .figure svg{max-height:270px}.radar .note{min-height:0}.legendbox{margin-top:18px}.data .cellmetric b{padding:2px 3px}.data.radar-data{font-size:11px}.radar-data th{font-size:10.5px}.radar-data .dot{width:6px;height:6px}.data.radar-data td{padding:9px 3px}.card-scores .small{font-size:12px}.mainScore{font-size:18px}}
+@media(max-width:370px){.radar-data .dot{display:none}.card-scores .major{font-size:21px}.data.radar-data{font-size:10.5px}}
+.pairline{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;padding:2px 0;gap:5px;text-align:left}.pairline b{font-size:clamp(17px,1.6vw,23px);letter-spacing:-.04em;line-height:1.35}.pairline small:first-child{color:#2a5960;font-weight:650}.pairline small:last-child{font-size:11px}.charts.dual .figure{flex:0 0 auto}.card-scores>.small{padding-bottom:5px}.flow button{align-items:flex-start}
+@media(max-width:920px) and (min-width:651px){.pairline{flex-wrap:wrap;justify-content:flex-start}.pairline small:last-child{width:100%}}
+@media(max-width:650px){.pairline b{font-size:19px}.card-scores .small{font-size:11px}.pairline small{font-size:11px}}
+.spotlight{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#e0f1eb;border-color:#c6e1d9;padding:11px 16px;width:100%;text-align:left;color:#085e54;border-radius:10px;font-weight:600}.spotlight span{font-size:18px;line-height:1}.trail>div.loss{background:#fff2eb;padding:10px;border:1px solid #efd3c2;border-radius:9px}.trail>div.loss p{color:#8c3623}
+</style>
+</head>
+<body>
+<header><div class="wrap topbar">
+<div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#87e0c0" stroke-width="2.25" stroke-linecap="round"><path d="M2 19v-4M7 25V9M12 29V6M17 26V3M22 30V9M27 24V6M32 19V13"/></svg>MaterialSense<i>04</i></div>
+<nav aria-label="报告章节"><button data-tab="0">模型总览</button><button data-tab="1">分项对照</button><button data-tab="2">逐步回放</button><button data-tab="3">同题比较</button></nav>
+<div class="badge" id="stamp"></div>
+</div></header>
+<main class="wrap"><div id="page"></div><footer>MaterialSense　/　D9 · D10　　每局独立记录。网页仅回放已保存数据，不调用模型。<span id="foot"></span></footer></main>
+<script id="payload" type="application/json">__PILOT_JSON__</script>
+<script>
+
+'use strict'
+const D=JSON.parse(document.getElementById('payload').textContent), rows=D.rows, page=document.querySelector('#page')
+const families=Object.keys(D.names), tasks=['assembly','match'], labels={assembly:'D9 · 缓冲件装配',match:'D10 · 签样匹配'},short={assembly:'D9',match:'D10'},modes={A:'固定证据',B:'主动取证',drift:'读数偏移',masked:'读数屏蔽',blank:'无签样'},modesBy={assembly:['A','B','drift','masked'],match:['A','B','blank']},titleF={astra:'GPT',kimi:'Kimi',deepseek:'DeepSeek'},colors={astra:'#007c6b',kimi:'#6555c8',deepseek:'#cd571c'},actions={scanX:'沿 X 扫纹',scanY:'沿 Y 扫纹',light:'轻压 0.70 N',low:'低档 1.25 N',high:'高档 1.85 N',deep:'深压 2.20 N',install:'装配',reject:'退件',refer:'转人工'}
+const planned=468, complete=rows.length===planned
+let tab=0,scope='both',pick={},pos=0,stepIndex=0,hidden=new Set(),replayFocus=''
+const el=x=>document.querySelector(x), $all=x=>Array.from(document.querySelectorAll(x)),esc=x=>String(x??'—').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[s]))
+const ok=x=>typeof x==='number' && Number.isFinite(x),fmt=(x,n=0)=>ok(x)?x.toLocaleString('zh-CN',{minimumFractionDigits:n,maximumFractionDigits:n}):'—',rate=(x,n)=>ok(x)&&n>0?fmt(100*x/n,1)+'%':'—',pct=x=>ok(x)?fmt(x,1)+'%':'—',sec=x=>ok(x)?fmt(x,2)+' s':'—',total=(r,key)=>r.length&&r.every(x=>ok(x.cost?.[key]))?r.reduce((s,x)=>s+x.cost[key],0):null
+const cleanClass=v=>v?'ok':'bad',tag=(s,k='')=>`<span class="tag ${k}">${esc(s)}</span>`,status=r=>tag(r.grade.quality?'通过':'未通过',cleanClass(r.grade.quality)),score=s=>tag(ok(s)?`${fmt(s,s%1?1:0)} 分`:'不计分',ok(s)?cleanClass(s===100):'')
+const model=(f,full=true)=>`<span class="model" style="--color:${colors[f]}"><i class="dot"></i>${esc(full?D.names[f]:titleF[f])}</span>`,meter=(f,v)=>`<div class="meter" style="--color:${colors[f]}"><i style="width:${Math.min(100,Math.max(0,ok(v)?v:0))}%"></i></div>`
+const subset=(f,t,m)=>rows.filter(x=>(!f||x.family===f)&&(!t||x.config.task===t)&&(!m||(m==='MAIN'?['A','B'].includes(x.config.mode):x.config.mode===m)))
+function stat(f,t,m){
+  const hit=D.summary?.find(e=>e.family===f&&e.task===(t||'ALL')&&e.mode===(m||'ALL'))
+  if(hit)return hit
+  const r=subset(f,t,m),n=r.length,seconds=total(r,'seconds')
+  return {n,success:r.filter(x=>x.grade.quality).length,hits:r.filter(x=>x.grade.hit).length,tokens:total(r,'tokens'),seconds,mean_seconds:n&&seconds!=null?seconds/n:null}
+}
+const choose=(id,values,current,label,first='全部')=>`<label>${esc(label)}<select id="${id}">${[[ '',first],...values].map(([v,k])=>`<option value="${esc(v)}" ${v===current?'selected':''}>${esc(k)}</option>`).join('')}</select></label>`
+const displayMode=m=>`${({A:'A',B:'B',masked:'屏蔽',drift:'偏移',blank:'空白'})[m]} · ${modes[m]}`,raw=x=>`<pre>${esc(typeof x==='string'?x:JSON.stringify(x,null,2))}</pre>`,details=(name,html,open=false)=>`<details ${open?'open':''}><summary>${esc(name)}</summary>${html}</details>`
+const scopeSwitch=()=>`<div class="switch" aria-label="按任务查看">${['both',...tasks].map(t=>`<button data-scope="${t}" class="${t===scope?'active':''}">${t==='both'?'双任务':labels[t]}</button>`).join('')}</div>`
+const head=(title,caption,toggle=true)=>`<div class="title"><div><h1>${title}</h1><p>${caption}</p></div>${toggle?scopeSwitch():''}</div>`
+const activeTasks=()=>scope==='both'?tasks:[scope]
+const star=f=>`<i class="dot" style="--color:${colors[f]}"></i>`
+
+function cards(){
+  return `<div class="cards">${families.map(f=>{
+    const cost=stat(f,scope==='both'?null:scope)
+    return `<article class="card"><div class="row spread">${model(f)}<button class="plain" data-open="${f}" ${cost.n?'':'disabled'}>回放 ↗</button></div>
+      <div class="card-scores">${activeTasks().map(t=>{
+        const a=stat(f,t,'A'),b=stat(f,t,'B')
+        return `<div><div class="small">${short[t]} · ${t==='assembly'?'装配':'签样'}通过率</div>${[['A',a],['B',b]].map(([m,s])=>
+        `<button class="pairline" data-open="${f}" data-task="${t}" data-mode="${m}" ${s.n?'':'disabled'} title="回放${modes[m]}回合"><small>${m}</small><b>${rate(s.success,s.n)}</b><small>${s.n?`${s.success}/${s.n}`:'—'}</small></button>`).join('')}</div>`
+      }).join('')}</div>
+      <div class="micro"><span>${fmt(cost.tokens)} token</span><span>${sec(cost.seconds)}</span><span>${cost.n} 局</span></div></article>`
+  }).join('')}</div>`
+}
+function chart(t){
+  const {axes,values}=D.radars[t],fs=families.filter(f=>!hidden.has(f)),n=axes.length,cx=250,cy=170,R=126
+  const xy=(i,p)=>[cx+R*p*Math.sin(2*Math.PI*i/n),cy-R*p*Math.cos(2*Math.PI*i/n)]
+  const points=p=>axes.map((_,i)=>xy(i,p)).join(' '),line=(a,b,extra='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${extra}/>`
+  let shape=[1,.8,.6,.4,.2].map((p,i)=>`<polygon points="${points(p)}" fill="${i%2?'#fff':'#f4f8f8'}" stroke="#d5e1e2"/>`).join('')
+  shape+=axes.map((a,i)=>line([cx,cy],xy(i,1),'stroke="#d8e1e1"')).join('')
+  const missing=[]
+  fs.forEach((f,k)=>{
+    const v=values?.[f]||new Array(n).fill(null),col=colors[f],ps=axes.map((_,i)=>ok(v[i])?xy(i,v[i]/100):null),j=families.indexOf(f)
+    if(ps.some(p=>!p))missing.push(f)
+    const dash=`stroke="${col}" stroke-width="2.25" stroke-linejoin="round" fill="none" stroke-dasharray="${['none','7 4','2 3'][j]}"`
+    if(!ps.includes(null))shape+=`<polygon points="${ps.join(' ')}" fill="${col}" fill-opacity=".065"/><polygon points="${ps.join(' ')}" ${dash}/>`
+    else shape+=ps.map((p,i)=>p&&ps[(i+1)%n]?line(p,ps[(i+1)%n],dash):'').join('')
+    shape+=ps.map((p,i)=>p?`<g data-axis="${t}${i}"><title>${esc(D.names[f])} · ${esc(axes[i].label)} ${pct(v[i])}</title><circle cx="${p[0]}" cy="${p[1]}" r="${[5.5,3.8,2.2][j]}" fill="${col}" stroke="white" stroke-width=".8"/></g>`:'').join('')
+  })
+  shape+=[20,40,60,80,100].map(p=>`<text class="scale" x="${cx-8}" y="${cy-R*p/100+3}" text-anchor="end">${p}</text>`).join('')
+  shape+=axes.map((a,i)=>{
+    const [x,y]=xy(i,1.13),mid=Math.abs(x-cx)<3
+    return `<text data-axis="${t}${i}" class="axis" x="${x}" y="${y+4}" text-anchor="${mid?'middle':x>cx?'start':'end'}">${esc(a.label)}</text>`
+  }).join('')
+  const table=`<table class="data radar-data"><thead><tr><th>指标 · %</th>${fs.map(f=>`<th><span>${star(f)} ${titleF[f]}</span></th>`).join('')}</tr></thead><tbody>${axes.map((a,i)=>{
+    const vals=fs.map(f=>values?.[f]?.[i]),max=Math.max(...vals.filter(ok))
+    return `<tr tabindex="0" data-axis="${t}${i}" title="${esc(a.desc)}"><td>${esc(a.label)}</td>${fs.map((f,j)=>`<td><div class="cellmetric">${meter(f,vals[j])}<b class="${fs.length>1&&vals.every(ok)&&vals[j]===max&&max>Math.min(...vals)?'best':''}">${fmt(vals[j],1)}</b></div></td>`).join('')}</tr>`
+  }).join('')}</tbody></table>`
+  return `<article class="radar" data-chart="${t}"><div class="row spread"><h2>${labels[t]}</h2><button class="plain" data-matrix="${t}">条件明细 →</button></div>
+    <div class="figure"><svg viewBox="0 0 500 340" role="img" aria-label="${labels[t]}雷达图，数值见指标表">${shape}</svg></div>
+    ${table}<div class="note small" id="desc-${t}" aria-live="polite">${esc(axes[0].label)}　${esc(axes[0].desc)}</div>
+    ${missing.length?'<small>缺少分母的指标留空，折线在缺失处断开。</small>':''}</article>`
+}
+const spot=rows.filter(r=>r.slot==='V4-0079'&&r.sealed)
+const spotReady=families.length===3&&families.every(f=>spot.some(r=>r.family===f))&&spot.every(r=>r.grade.actual)&&spot.filter(r=>!r.grade.quality).length===1
+function overview(){
+  return head('三模型触觉任务对比','主测只统计固定证据 A 和主动取证 B。各任务单独计分，成本包含对照条件。')+
+  `<div class="stack">${complete?'':`<div class="note fail">阶段性快照 · 已收录 ${rows.length} / ${planned} 局。各模型覆盖范围可能不同，暂不据此排序。</div>`}
+   ${cards()}
+   ${spotReady&&scope!=='match'?'<button id="spotlight" data-compare="V4-0079" class="spotlight">查看 V4-0079 · 同样装配达标，为何有一组没通过？<span>→</span></button>':''}
+   <div class="row spread legendbox"><h2>能力雷达</h2><div class="legend">${families.map(f=>`<button data-model="${f}" aria-pressed="${!hidden.has(f)}" style="--color:${colors[f]}">${star(f)}${titleF[f]}</button>`).join('')}</div><small>点击模型名切换曲线 · 选择指标查看定义</small></div>
+   <div class="charts ${scope==='both'?'dual':'solo'}">${activeTasks().map(chart).join('')}</div>
+   <div class="note">各轴按 0–100 展示，越高越好。置信表现为 100 × (1 − 平均 Brier 损失)。雷达面积不作为综合分，空白和屏蔽条件仅用于检验任务是否有可走的捷径。</div>
+   ${costPanel()}</div>`
+}
+
+function interruptions(t){
+ const entries=(D.interruptions||[]).filter(e=>!t||e.task===t||e.task===short[t])
+ const total=k=>entries.reduce((s,e)=>s+(ok(e[k])?e[k]:0),0)
+ const sentence=`主表只计已完成的回合。${entries.length?`另有 ${entries.length} 次未交卷中断，至少消耗 ${fmt(total('known_tokens'))} token，已知 API 耗时 ${sec(total('known_seconds'))}。`:'当前范围没有记录到未交卷中断。'}`
+ const table=entries.length?details('核对中断记录',`<div class="datawrap"><table class="data wide"><thead><tr><th>模型</th><th>任务</th><th>编号</th><th>中断原因</th><th>已知 token</th><th>已知耗时 s</th></tr></thead><tbody>
+ ${entries.map(e=>`<tr><td>${model(e.family,false)}</td><td>${esc(short[e.task]||e.task)}</td><td>${esc(e.slot)}</td><td>${esc(e.reason)}</td><td>${fmt(e.known_tokens)}</td><td>${fmt(e.known_seconds,2)}</td></tr>`).join('')}</tbody></table></div>`):''
+ return `<div id="interruptions" class="section small">${esc(sentence)}${table}</div>`
+}
+
+function costPanel(){
+  const t=scope==='both'?null:scope
+  return `<article><h2>资源消耗与耗时</h2><p class="small pad">包含${t?short[t]:'两项任务'}所有条件。耗时为各局累计，用量以各服务的统计口径为准。缓存量已包含在输入中。</p>
+  <div class="datawrap pad"><table class="data wide"><thead><tr><th>模型</th><th>局数</th><th>总 token</th><th>输入</th><th>其中缓存</th><th>输出</th><th>累计 s</th><th>每局均值 s</th><th>P50 s</th><th>P95 s</th></tr></thead>
+  <tbody>${families.map(f=>{const s=stat(f,t);return `<tr><td>${model(f,false)}</td><td>${s.n}</td>${['tokens','input_tokens','cached_tokens','output_tokens','seconds','mean_seconds','p50','p95'].map((k,i)=>`<td>${fmt(s[k],i>3?2:0)}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>${interruptions(t)}</article>`
+}
+
+
+const intro={assembly:'D9 先判断是否退件，再验证装配质量。处置正确仍可能因压深越界、误差超限或调用违规而未通过。',match:'D10 以采集时的样片身份判定命中，来自三件实物的重复采集与位置排列不代表独立样本。'}
+const meaning={assembly:{A:'提供目标工位的扫纹和两档按压读数',B:'最多自主检测五次',drift:'首次目标工位线性区按压偏高 0.06 mm',masked:'保留检测动作，隐藏测量结果'},match:{A:'签样和三个候选的双向阻力比均给出',B:'给定签样，最多查询六组候选读数',blank:'仅有候选读数，签样信息留空'}}
+
+function comparisonTables(t){
+ const paired=(D.paired||[]).filter(x=>x.task===t),diag=(D.diagnostics||[]).filter(x=>x.task===t)
+ const outer=(heads,lines)=>`<div class="datawrap pad"><table class="data wide"><thead><tr>${heads.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${lines.join('')}</tbody></table></div>`
+ const fraction=(a,b)=>ok(a)&&b?`${a} / ${b}`:'—'
+ const diagTable=(columns,read)=>outer(['模型','条件',...columns],diag.map(g=>`<tr><td>${model(g.family,false)}</td><td>${displayMode(g.mode)}</td>${read(g).map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`))
+ let panels=''
+ if(paired.length)panels+=`<h3 class="section">同一案例换条件，结果如何变化？</h3>
+ <p class="small">只计同一模型两种条件都已完成的案例。净变化 = （转为通过 − 转为失败）÷ 配对数，单位为百分点。</p>
+ ${outer(['模型','从 → 到','配对数','均通过','均失败','转为通过','转为失败','净变化'],paired.map(x=>`<tr><td>${model(x.family,false)}</td><td>${esc(({A:'A',B:'B',blank:'无签样'})[x.from_mode])} → ${esc(({A:'A',B:'B',drift:'偏移',masked:'屏蔽'})[x.to_mode])}</td><td>${x.paired}</td><td>${x.both_ok}</td><td>${x.both_fail}</td>
+ ${[['good_keys',x.improved],['bad_keys',x.worse]].map(([field,n])=>`<td>${n?`<button class="plain" data-pair="${t}" data-family="${x.family}" data-mode="${x.to_mode}" data-from="${x.from_mode}" data-field="${field}">${n} ↗</button>`:'0'}</td>`).join('')}<td>${tag(`${x.delta_pp>0?'+':''}${fmt(x.delta_pp,1)}`,x.delta_pp===0?'':cleanClass(x.delta_pp>0))}</td></tr>`))}
+ <div id="pairs-${t}" class="small pad">点击变化数量定位具体案例，逐一核对转换前后的记录。</div>`
+ if(diag.length)panels+=`<h3 class="section">过程与失败诊断</h3>`+(t==='assembly'?`
+ <p class="small">“应装配通过”只计必须装配的工件。“偏移后通过”只计实际触发偏移的工单。平均绝对误差仅覆盖有对应预测或装配读数的工件。</p>
+ ${diagTable(['调用合规','检测安全','应装配通过','转人工','偏移后通过','预测误差 mm','装配误差 mm'],g=>[fraction(g.legal,g.n),fraction(g.safe,g.n),fraction(g.install_quality,g.need_install),g.refer,fraction(g.drift_ok,g.drift_n),fmt(g.pred_mae_mm,4),fmt(g.press_mae_mm,4)])}
+ ${details('展开检测步骤统计',`<p class="small">括号内为实际参与该项评判的步骤数。未触发的环节留空，额外检测按次数计。</p>
+ ${diagTable(['工位','动作类型','工况','检测顺序','停止时证据齐备','额外检测'],g=>[...['where','how','setting','next','stop'].map(k=>g[k+'_n']?`${pct(g[k+'_pct'])} (${g[k+'_n']})`:'—'),g.extra_probes])}`)}`:`
+ <p class="small">按采集实体 A、B、C 拆分命中数。它们与候选位置 U、V、W 的对应关系会随案例变化。</p>
+ ${diagTable(['调用合规','样品 A 命中','样品 B 命中','样品 C 命中','六组全查','平均查询次数'],g=>[fraction(g.legal,g.n),...['A','B','C'].map(k=>fraction(g['sample_'+k+'_hit'],g['sample_'+k+'_n'])),fraction(g.full_six,g.n),fmt(stat(g.family,t,g.mode).avg_probes,2)])}`)
+ return panels
+}
+
+function matrix(){
+ return head('分项对照','选择单元格回放对应模型与条件。A、B 为主测，其余条件用于诊断。')+
+ `<div class="stack">${activeTasks().map(t=>`<article><h2>${labels[t]}</h2><p class="pad">${intro[t]}</p>
+ <div class="datawrap pad"><table class="matrix wide"><thead><tr><th style="width:27%">条件</th>${families.map(f=>`<th>${model(f,false)}</th>`).join('')}</tr></thead>
+ <tbody>${modesBy[t].map(m=>`<tr><td class="tblock"><b>${displayMode(m)}</b><p class="sub">${meaning[t][m]}</p></td>${families.map(f=>{const s=stat(f,t,m)
+   return `<td><button ${s.n?'':'disabled'} data-open="${f}" data-task="${t}" data-mode="${m}"><span class="row spread"><b>${rate(s.success,s.n)}</b><small>${s.success} / ${s.n} 通过</small></span>${meter(f,s.success/s.n*100)}<span class="sub">${t==='assembly'?'处置正确':'位置命中'} ${s.hits} / ${s.n}　${s.n? '回放 ↗':''}</span></button></td>`
+ }).join('')}</tr>`).join('')}</tbody></table></div>
+ ${comparisonTables(t)}
+ <h3 class="section">各条件的结果与成本</h3><div class="datawrap pad"><table class="data wide"><thead><tr><th>模型</th><th>条件</th><th>通过 / 局数</th><th>通过率</th><th>调用数</th><th>总 token</th><th>耗时 s</th><th>每局均值 s</th><th>P95 s</th></tr></thead>
+ <tbody>${families.map(f=>[...modesBy[t],'MAIN','ALL'].map(m=>{const s=stat(f,t,m)
+  return `<tr ${m==='ALL'?'style="background:#eef5f4"':''}><td>${model(f,false)}</td><td>${m==='ALL'?'全条件':m==='MAIN'?'主测 A+B':displayMode(m)}</td><td>${s.success} / ${s.n}</td><td><b>${rate(s.success,s.n)}</b></td><td>${fmt(s.actions)}</td><td>${fmt(s.tokens)}</td><td>${fmt(s.seconds,2)}</td><td>${fmt(s.mean_seconds,2)}</td><td>${fmt(s.p95,2)}</td></tr>`
+ }).join('')).join('')}</tbody></table></div><p class="small pad">总调用包含最终提交。主测与全条件行是小计，不能与明细相加。全条件包含干预组，仅供描述。</p></article>`).join('')}</div>`
+}
+function request(r,i){return r.steps[i]?.output||r.transcript[i]?.request||{}}
+function tool(r,i){
+ const q=request(r,i),a=q.args||{}
+ if(q.tool==='submit')return r.config.task==='assembly'?actions[a.decision]||'提交处置':`提交 ${esc(a.slot)}`
+ if(q.tool==='probe')return a.site?`${esc(a.site)} · ${esc(actions[a.action]||a.action)}`:`${esc(a.slot)} 位 · ${esc(a.axis)} 向`
+ return '异常调用'
+}
+function receipt(o){
+ if(!o)return '无回执'
+ const left=ok(o.remaining)?` · 余 ${o.remaining} 次`:''
+ let txt=({sealed:'已封卷',invalid:'调用无效',masked:'测量结果已屏蔽',closed:'本局已结束'})[o.status]
+ if(o.status==='measured'){
+  if('pitch_mm' in o)txt=`节距 ${ok(o.pitch_mm)?`${o.pitch_mm} mm`:'未测得'}`
+  else if('ratio' in o)txt=`${esc(o.slot)} 位 ${esc(o.axis)} 向阻力比 ${fmt(o.ratio,2)}`
+  else txt=`载荷 ${fmt(o.force_N,2)} N · 压深 ${fmt(o.depth_mm,3)} mm`
+ }
+ return (txt||'无有效测量')+(o.status==='sealed'?'':left)
+}
+const idText=r=>`${short[r.config.task]}　${r.config.key}　·　${displayMode(r.config.mode)}`
+const finalText=r=>{
+ const g=r.grade,conf=request(r,r.steps.length-1).args?.confidence
+ return `${r.config.task==='assembly'?`处置 ${actions[g.decision]||'未提交'}，应为${actions[g.expected]||'—'}${ok(g.applied_mm)?` · 实际压深 ${fmt(g.applied_mm,4)} mm`:''}`:`选择 ${esc(g.answer||'未提交')}，签样对应 ${esc(g.expected)}`}${ok(conf)?` · 置信度 ${pct(conf*100)}`:''}`
+}
+const stepRaw=(r,i)=>`${details('核对本步原始输入、输出及回执',raw({input:r.steps[i]?.input,output:r.steps[i]?.output,reply:r.transcript[i]?.reply}))}`
+function evidence(r,i){
+ const o=r.opening, c=r.config, history=r.transcript.slice(0,i).map(x=>x.reply).filter(x=>x.status==='measured')
+ if(c.task==='match'){
+  const candidates=structuredClone(o.fixed||{})
+  history.forEach(x=>{(candidates[x.slot]||={})[x.axis]=x.ratio})
+  return `<table class="data"><thead><tr><th>阻力比</th><th>X 向</th><th>Y 向</th></tr></thead><tbody>${Object.entries({'签样':o.reference,U:candidates.U,V:candidates.V,W:candidates.W}).map(([k,v])=>`<tr><td>${k}</td><td>${fmt(v?.X,2)}</td><td>${fmt(v?.Y,2)}</td></tr>`).join('')}</tbody></table><p class="small pad">横线表示尚无读数。表格只列本次动作之前已见的信息。</p>`
+ }
+ const order=o.order||{},vals=[...(o.fixed||[]),...history]
+ return `<div class="ledger"><div><small>工位 / 节距要求</small><b>${esc(order.site)} · ${esc(order.required_pitch_mm)} mm</b></div><div><small>宽度 / 要求</small><b>${esc(order.width_mm)} / ${esc(order.required_width_mm)} mm</b></div></div>
+ ${vals.length?`<div class="trail pad">${vals.map(x=>`<div><small>${esc(x.site)} · ${esc(actions[x.action]||x.action)}</small><div>${receipt({...x,status:'measured',remaining:null})}</div></div>`).join('')}</div>`:'<p class="pad">本步前没有可用的接触读数。</p>'}`
+}
+function opening(r,i){
+ const o=r.opening, inst=r.instructions||{},url=typeof o.image==='string'&&o.image.startsWith('data:')?o.image:o.image?D.board:null
+ const media=typeof url==='string'&&/^data:image\/(jpeg|png|webp);base64,/i.test(url)?`<img class="imagebox pad" src="${esc(url)}" alt="开局提供的工位图片">`:''
+ return `<article><div class="row spread"><h2>动作前的证据</h2>${tag(`开局预算 ${o.budget} 次`)}</div><div class="pad">${evidence(r,i)}</div>
+ ${i?`<div class="section"><div class="role">本步新输入 · 上一步回执</div><div>${receipt(r.transcript[i-1]?.reply)}</div></div>`:''}
+ <div class="section"><div class="role">开局任务与工具</div><p class="task pad">${esc(o.task)}</p>${media}
+ ${details('基础指令、任务原文与工具定义',raw(inst.base)+raw(inst.developer)+raw(inst.prompt||{...o,image:!!o.image})+raw(inst.tools||o.tools))}
+ ${details('记录标识与上下文校验',raw({slot:r.slot,thread:r.thread,protocol:r.protocol,board_digest:inst.board_digest}))}</div></article>`
+}
+
+function compliance(s,full=false){
+ if(!ok(s.compliance))return ''
+ return `<div class="compliance${full?' pad':''}">${tag(`操作合规 ${s.compliance} / 100`,cleanClass(s.compliance===100))}
+ ${s.compliance_reason&&full?`<p class="small">${esc(s.compliance_reason)}</p>`:''}</div>`
+}
+
+function current(r,i){
+ const s=r.steps[i],q=request(r,i),a=q.args||{},o=r.transcript[i]?.reply
+ const reasons=Array.isArray(s.why)?s.why:s.why?[s.why]:[]
+ return `<article><div class="row spread"><h2>第 ${i+1} 步 · ${tool(r,i)}</h2><span class="small">${sec(s.cost?.seconds)}</span></div>
+ <div class="section"><div class="role">模型输出 · ${esc(q.tool||'无法解析')}</div>
+ ${a.intent?`<p class="task pad">${esc(a.intent)}</p>`:''}
+ ${q.tool==='submit'?`<div class="row pad">${ok(a.confidence)?tag(`置信度 ${pct(a.confidence*100)}`):''}${ok(a.pred_mm)?tag(`预测压深 ${a.pred_mm} mm`):''}${ok(a.set_N)?tag(`设定力 ${a.set_N} N`):''}</div>`:''}
+ <div class="feed pad">环境回执　<b>${receipt(o)}</b></div>
+ ${stepRaw(r,i)}</div>
+ <div class="section"><div class="row spread"><h3>事后裁判 · 未发给模型</h3><div><small>质量诊断　</small><span class="mainScore">${ok(s.score)?`${s.score} 分`:'不计分'}</span></div></div>
+ ${compliance(s,true)}
+ ${ok(s.compliance)?'<p class="small">操作合规与质量诊断分别评估，两项分数独立展示。</p>':''}
+ <div class="chipbox pad">${Object.entries(s.parts||{}).map(([k,v])=>tag(`${v===1?'✓':v===0?'×':'—'} ${k==='合规通过'?'整局通过':k}`,v==null?'':cleanClass(v))).join('')}</div>
+ ${reasons.length?`<div class="note fail pad"><b>${ok(s.score)?'扣分原因':'诊断记录'}</b><ul>${reasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ <div class="note pad">${esc(s.note||'本步未记录补充说明。')}</div>
+ ${details('这两项分数如何计算？',`<p class="task">操作合规只核对本次工具调用、预算、重复读取、试探压深与提交值域。满足约束得 100 分，违规得 0 分。合规操作也可能给出错误答案。</p>
+ <p class="task">${r.config.task==='assembly'?'D9 普通检测按工位、动作类型、工况和检测顺序中通过项所占比例计分。宽度不符仍触摸，首次记零。实际试探压深超过 1.50 mm 记零。提交需证据齐备且整局通过才得 100 分。屏蔽读数和已满足取证要求后的合规复查可不计分。':'D10 每次合法读取都展示证据。单次读取的独立价值没有可靠判据，质量分留空。无效调用记零。已有签样和候选读数时，按整局是否通过给提交 100 或 0 分。缺少签样或未获取任何候选读数时，提交质量不计分。'}</p>
+ <p class="task">横线表示该项不适用或缺少依据。不计分的步骤不补零，分步结果不累加为总分。</p>`)}
+ ${details('核对裁判事件',raw(r.events?.[i]))}</div></article>`
+}
+function finalPanel(r){
+ const c=r.cost||{}
+ return `<article><div class="row spread"><h2>封卷结果与整局成本</h2>${status(r)}</div><p class="pad">${finalText(r)}</p>
+ <div class="row pad">${tag(`总计 ${fmt(c.tokens)} token`)}${tag(`输入 ${fmt(c.input_tokens)}`)}${tag(`其中缓存 ${fmt(c.cached_tokens)}`)}${tag(`输出 ${fmt(c.output_tokens)}`)}${tag(`耗时 ${sec(c.seconds)}`)}</div>
+ <p class="small pad">分步耗时的最后一步包含封卷尾声。仅列整局 token，不将用量均摊到单步。检测目的来自模型公开提交的 intent。</p>${details('完整裁判字段',raw(r.grade))}</article>`
+}
+function playback(r){
+ const i=Math.min(stepIndex,r.steps.length-1)
+ return `<div class="row spread"><div class="row">${model(r.family)}${tag(idText(r))}${status(r)}</div><button class="primary" data-compare="${esc(r.slot)}">同题比较 →</button></div>
+ <div class="flow">${r.steps.map((s,j)=>`<button data-step="${j}" aria-current="${i===j}" class="${i===j?'selected':''}"><small>${String(j+1).padStart(2,'0')} · ${sec(s.cost?.seconds)}</small><strong>${tool(r,j)}</strong>${tag('质量 '+(ok(s.score)?s.score+' 分':'不计分'),ok(s.score)?cleanClass(s.score===100):'')}${ok(s.compliance)?`<small>合规 ${s.compliance} / 100</small>`:''}</button>`).join('')}</div>
+ <div class="split">${opening(r,i)}${current(r,i)}</div>${finalPanel(r)}`
+}
+function compare(r){
+ const pool=rows.filter(x=>x.slot===r.slot),same=pool.length===families.length&&new Set(pool.map(x=>x.protocol)).size===1
+ return `<div class="row spread"><h2>${esc(idText(r))}</h2>${tag(pool.length<families.length?`${pool.length} 个模型已完成`:same?'开局指纹一致':'开局指纹存在差异',same?'ok':'')}</div>
+ ${spotReady&&r.slot==='V4-0079'?'<div class="note"><strong>装配与检测有两条不同的质量要求。</strong> 最终压深需在 1.69–1.75 mm 内，前序每次检测的压深均不得超过 1.50 mm。对照高亮步骤可以看到，正式装配达标仍可能因试探过深而未通过。</div>':''}
+ <p class="small">按同一任务、模式和案例配对。各列按自身调用顺序排列，后续输入由该模型之前的动作决定。</p>
+ <div class="columns">${families.map(f=>{
+    const x=pool.find(a=>a.family===f)
+    if(!x)return `<article>${model(f)}<p class="pad">当前快照未收录该模型的本局记录。</p></article>`
+    return `<article><div class="row spread">${model(f)}${status(x)}</div><div class="section"><b>${finalText(x)}</b><div class="micro pad"><span>${x.steps.length} 次调用</span><span>${fmt(x.cost.tokens)} token</span><span>${sec(x.cost.seconds)}</span></div></div>
+    <div class="trail section">${x.steps.map((s,j)=>{
+      const a=request(x,j).args||{}
+      return `<div class="${s.compliance===0?'loss':''}"><div class="row spread"><b>${j+1} · ${tool(x,j)}</b><small>质量 ${score(s.score)}</small></div><p>${receipt(x.transcript[j].reply)}</p>
+      ${compliance(s)}
+      ${(s.why||[]).map(w=>`<div class="small" style="color:var(--rust)">${esc(w)}</div>`).join('')}
+      <button class="plain" data-jump="${esc(x.slot)}" data-family="${f}" data-index="${j}">看第 ${j+1} 步证据 ↗</button></div>`
+    }).join('')}</div></article>`
+  }).join('')}</div>`
+}
+const priority={B:0,A:1,drift:2,masked:3,blank:4}
+const sortRows=(a,b)=>priority[a.config.mode]-priority[b.config.mode]||a.config.task.localeCompare(b.config.task)||a.config.key.localeCompare(b.config.key)||families.indexOf(a.family)-families.indexOf(b.family)
+function filtered(){
+ const result=rows.filter(x=>(tab===3||(!pick.family||x.family===pick.family)&&(!pick.result||Boolean(x.grade.quality)===(pick.result==='pass')))&&['task','mode','key'].every(k=>!pick[k]||x.config[k]===pick[k])).sort(sortRows)
+ return tab===3?[...new Map(result.map(x=>[x.slot,x])).values()]:result
+}
+function inspect(){
+ const dual=tab===3,all=filtered()
+ if(pos>=all.length)pos=0
+ const r=all[pos],ks=[...new Set(rows.filter(x=>(!pick.task||x.config.task===pick.task)&&(!pick.mode||x.config.mode===pick.mode)).map(x=>x.config.key))].sort()
+ const f=(name,values,label,any)=>choose(name,values,pick[name],label,any)
+ const filters=`<section class="panel filters ${dual?'reduced':''}">
+  ${dual?'':f('family',Object.entries(D.names),'模型')}
+  ${f('task',Object.entries(labels),'任务')}
+  ${f('mode',(modesBy[pick.task]||Object.keys(modes)).map(x=>[x,displayMode(x)]),'模式')}
+  ${f('key',ks.map(x=>[x,x]),'案例')}
+  ${dual?'':f('result',[['pass','通过'],['fail','未通过']],'合规结果')}
+  <button id="clear">全部重置</button></section>`
+ const pager=`<div class="pager row spread"><div class="row tight"><b>${esc(r?.slot||'')}</b><span class="muted">第 ${pos+1} / ${all.length} ${dual?'题':'局'}</span></div>
+ <div class="row tight"><button id="prev" ${pos?'':'disabled'}>← 上一${dual?'题':'局'}</button><button id="next" ${pos+1<all.length?'':'disabled'}>下一${dual?'题':'局'} →</button></div></div>`
+ return head(dual?'同题比较':'逐步回放',dual?'并排查看同一开局下的策略分歧、失误和资源消耗。':'选择一个动作，核对当时可见的输入、模型调用、环境回执与事后评分。',false)
+ +`<div class="stack">${filters}${r?pager+(dual?compare(r):playback(r)):'<div class="panel empty">没有符合筛选条件的回合，请调整筛选或重置。</div>'}</div>`
+}
+function render(){
+ $all('[data-tab]').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.tab===tab)))
+ page.innerHTML=!rows.length?'<div class="panel empty pad">当前快照还没有可回放的完整回合。</div>': [overview,matrix,inspect,inspect][tab]()
+}
+function go(n,top=true){
+ tab=n
+ render()
+ if(top)window.scrollTo(0,0)
+}
+function jump(r,f,i=0){
+ pick={task:r.config.task,mode:r.config.mode,key:r.config.key,family:f||''}
+ pos=0;stepIndex=i
+ go(f?2:3)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b||b.disabled)return
+ const d=b.dataset
+ if('tab' in d){
+    const r=filtered()[pos]
+    if(tab===2&&+d.tab===3&&r)return jump(r)
+    if(+d.tab!==tab&&+d.tab>=2){pos=0;stepIndex=0;if(tab===3)pick={task:pick.task,mode:pick.mode,key:pick.key}}
+    go(+d.tab)
+ }else if(d.scope){scope=d.scope;render()}
+ else if(d.matrix){scope=d.matrix;go(1)}
+ else if(d.model){if(hidden.has(d.model))hidden.delete(d.model);else if(hidden.size<families.length-1)hidden.add(d.model);render()}
+ else if(d.open){pick={family:d.open,task:d.task||(scope==='both'?'':scope),mode:d.mode||''};stepIndex=pos=0;go(2)}
+ else if(d.pair){
+   const pair=D.paired.find(x=>x.family===d.family&&x.task===d.pair&&x.from_mode===d.from&&x.to_mode===d.mode)
+   const box=el('#pairs-'+d.pair)
+   box.innerHTML='<div class="row tight">'+model(d.family,false)+tag(d.field==='good_keys'?'转为通过':'转为失败',cleanClass(d.field==='good_keys'))+pair[d.field].map(k=>'<span>'+esc(k)+' '+[d.from,d.mode].map(m=>{
+      const r=rows.find(x=>x.family===d.family&&x.config.task===d.pair&&x.config.key===k&&x.config.mode===m)
+      return `<button class="plain" data-jump="${esc(r.slot)}" data-family="${d.family}" data-index="0">${modes[m]} ↗</button>`
+   }).join(' → ')+'</span>').join('')+'</div>'
+   box.scrollIntoView({block:'nearest'})
+ }
+ else if(d.compare)jump(rows.find(x=>x.slot===d.compare))
+ else if(d.jump)jump(rows.find(x=>x.slot===d.jump&&x.family===d.family),d.family,+d.index)
+ else if('step' in d){stepIndex=+d.step;render();el(`[data-step="${stepIndex}"]`)?.focus({preventScroll:true})}
+ else if(b.id==='clear'){pick={};pos=stepIndex=0;render()}
+ else if(b.id==='next'||b.id==='prev'){pos+=b.id==='next'?1:-1;stepIndex=0;render()}
+})
+document.addEventListener('change',e=>{
+ const a=e.target
+ if(!a.matches('.filters select'))return
+ pick[a.id]=a.value
+ if(a.id==='task'){pick.mode='';pick.key=''}
+ else if(a.id==='mode')pick.key=''
+ pos=stepIndex=0;render()
+})
+function highlight(e){
+ const target=e.target.closest('[data-axis]')
+ if(!target)return
+ const t=target.closest('[data-chart]').dataset.chart,k=target.dataset.axis,i=Number(k.slice(t.length)),a=D.radars[t].axes[i]
+ $all(`[data-chart="${t}"] [data-axis]`).forEach(x=>x.classList.toggle('on',x.dataset.axis===k))
+ el('#desc-'+t).textContent=a.label+'　'+a.desc
+}
+for(const evt of ['mouseover','focusin','click'])document.addEventListener(evt,highlight)
+el('#stamp').textContent=complete?`完整快照 · ${planned} 局`:`已收录 ${rows.length} / ${planned} 局`
+if(location.hash==='#V4-0079'&&spotReady)jump(spot[0]);else render()
+
+</script></body></html>

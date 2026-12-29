@@ -1,0 +1,72 @@
+{
+  "status": "complete",
+  "ok": true,
+  "complete": true,
+  "expected": 330,
+  "verified": 330,
+  "recovered_after_seal": [
+    "base/L3/D1-04/2",
+    "pilot/V4-0791",
+    "pilot/V4-0800"
+  ],
+  "model_unsubmitted": [
+    "V4-0333",
+    "V4-0343"
+  ],
+  "action_limit_unsubmitted": [],
+  "distinct_threads": 350,
+  "previous_threads": 1019,
+  "thread_conflicts": 0,
+  "checked_attempts": 350,
+  "public_protocols": {
+    "base": "88f969508961c9ae2ab877b1f059e591e0f9490c07e6e68de2357499646b435a",
+    "goals": "416d62bbe1a43c4016e6b4acfbbe188ed2b9100d6169a22001428c3f1cdbf138",
+    "pilot": "66c6d125fb8ae17f78dc7c569ff51dbb5b16c6f179bc598127b57f63f64c7cec"
+  },
+  "historical_by_suite": {
+    "base": 389,
+    "goals": 162,
+    "pilot": 468
+  },
+  "prior_interrupted_threads": 9,
+  "new_interrupted_threads": 12,
+  "engine": [
+    "qwen4-max",
+    "xhigh",
+    "bailian"
+  ],
+  "replay": true,
+  "totals": {
+    "base": {
+      "expected": 120,
+      "verified": 120,
+      "passed": 116,
+      "attempts": 140,
+      "tokens": 6991166,
+      "steps": 575,
+      "sensor_rows": 172635,
+      "gates": 715
+    },
+    "goals": {
+      "expected": 54,
+      "verified": 54,
+      "passed": 32,
+      "attempts": 54,
+      "tokens": 2058659,
+      "steps": 212,
+      "sensor_rows": 52129,
+      "gates": 266
+    },
+    "pilot": {
+      "expected": 156,
+      "verified": 156,
+      "passed": 107,
+      "attempts": 156,
+      "tokens": 2153750,
+      "steps": 464,
+      "sensor_rows": 0,
+      "gates": 620
+    }
+  },
+  "errors": []
+}

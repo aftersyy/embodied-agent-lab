@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaterialSense · 机器人材料感知评测</title>
+<style>
+:root{--ink:#152d34;--mut:#60767a;--line:#dce4e2;--teal:#087666;--sea:#e1f4ed;--paper:#fff;--bg:#f2f5f3;--coral:#b54b2d;--blue:#4d6cc8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.58 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,select,a{color:inherit;font:inherit}button,select,.btn{background:white;border:1px solid var(--line);border-radius:8px;padding:7px 13px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:.15s}
+button:hover:not(:disabled),a.btn:hover,select:hover{border-color:var(--teal);color:var(--teal);box-shadow:0 2px 8px #132d3610}button:disabled{opacity:.46;cursor:default}button.primary{color:white;background:var(--teal);border-color:var(--teal)}button.primary:hover:not(:disabled){background:#076153;color:white}
+header{background:#102a32;color:white}nav,main{width:min(1480px,96%);margin:auto;padding:0 16px}nav,.row,.line,.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{min-height:68px;gap:22px}.brand{font-size:19px;letter-spacing:-.6px;font-weight:680;margin-right:16px}.brand svg{color:#62debe}.ver{font:11px ui-monospace,monospace;color:#afcfcb}
+nav button{background:none;border:0;border-radius:0;color:#aec2c7;padding:21px 3px 18px;border-bottom:3px solid transparent}nav button.sel,nav button:hover:not(:disabled){color:white;border-color:#65dfbf;box-shadow:none}
+#state{margin-left:auto;color:#b9d6d4;font-size:12px}#state b{color:#80e3c3}.dot{display:inline-block;background:#68dfbc;border-radius:50%;width:7px;height:7px;margin:0 7px 1px 0}
+main{padding-top:25px;padding-bottom:36px}.line{justify-content:space-between}.row{gap:8px}.small,.meta,small{font-size:12px;color:var(--mut)}.meta{font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.65px;text-transform:uppercase}.intro{margin:0 0 19px}
+h1,h2,h3,p{margin:0}h1{font-size:26px;line-height:1.45;letter-spacing:-.8px}h2{font-size:17px;letter-spacing:-.25px}h3{font-size:15px}.muted{color:var(--mut)}.green{color:var(--teal)}.red{color:var(--coral)}.tag{background:var(--sea);color:var(--teal);font-size:12px;border-radius:6px;padding:3px 8px;display:inline-block}.tag.no{background:#fff0e7;color:var(--coral)}.tag.dim{color:#536970;background:#edf2f3}
+.box{background:white;border:1px solid var(--line);border-radius:14px;min-width:0;overflow:hidden}.pad{padding:18px 20px}.strip{display:grid;grid-template-columns:1.14fr 1fr 1fr 1fr;gap:14px;margin:15px 0}
+.metric{padding:17px 21px}.metric b{font-size:34px;line-height:1.4;letter-spacing:-1px;margin:1px 0 4px;display:block}.metric b span{font-size:16px;font-weight:450;letter-spacing:0}.metric:first-child{background:#12544f;color:#fff;border-color:#12544f}.metric:first-child .small{color:#bcdfd6}
+.stack{display:grid;gap:15px}.grids{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:15px}.grids>*,.twin>*,.stack>*{min-width:0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th{padding:10px 17px;border-bottom:1px solid #e8eeeb}tr:last-child td{border:0}th{font-size:12px;color:var(--mut);font-weight:500;background:#f7f9f8}td button{font-size:13px;font-weight:550;padding:4px 9px}td button.good{background:#f1faf6;border-color:#cfe9de;color:#096853}td button.bad{background:#fff0e7;border-color:#ffded1;color:var(--coral)}td button.soft{background:#fff8e7;color:#90580b}td .small{font-size:11px}
+section+section{margin-top:15px}.rule{height:1px;background:var(--line);margin:15px 0}.prose p{line-height:1.8;margin:6px 0 13px;color:#3b5358}.prose h3{margin-top:16px}.link{color:var(--teal);border:0;padding:0;font-weight:550;white-space:normal;text-align:left}.link:hover:not(:disabled){text-decoration:underline;box-shadow:none}.pick{display:block;width:100%;text-align:left;white-space:normal;border-radius:0;padding:14px 19px;border:0;border-top:1px solid var(--line)}.pick:hover{background:#f7fcfa}.pick p{font-size:13px;margin:3px 0;color:var(--mut)}.pick .meta{color:var(--teal)}
+#rail{display:flex;align-items:center;gap:7px;overflow:auto;padding:13px 0 16px}#rail button{font-size:13px;flex:0 0 auto}.now{background:#16363d!important;color:white!important;border-color:#16363d!important}.num{display:inline-grid;place-items:center;min-width:19px;height:19px;background:#91a9a72e;border-radius:5px;font-size:11px;margin-right:6px}
+.pane{display:grid;grid-template-columns:1.06fr .93fr 1.06fr;gap:15px;align-items:start}.pane .box{padding:16px}.head{display:flex;gap:9px;align-items:center;margin-bottom:12px}.head span{background:#e5f3ed;color:var(--teal);font-size:11px;font-weight:650;padding:3px 7px;border-radius:5px}.head small{margin-left:auto}.screen{background:#ecf2f3;display:flex;align-items:center;justify-content:center;border-radius:9px;overflow:hidden;position:relative}
+img,video{display:block;max-width:100%}.screen img{width:100%;object-fit:contain;height:clamp(160px,16vw,270px);cursor:zoom-in}.screen video{width:100%;aspect-ratio:720/448;background:#142e37}.screen i{position:absolute;bottom:7px;left:7px;font-size:11px;background:#0f2632ce;color:#fff;padding:3px 8px;font-style:normal;border-radius:5px;pointer-events:none}
+.thumbs{display:flex;gap:6px;overflow:auto;padding:8px 0}.thumbs button{padding:3px;min-width:56px;font-size:10px}.thumbs img{width:55px;height:34px;object-fit:cover;border-radius:4px}.thumbs .selected{border-color:var(--teal);color:var(--teal);background:#eaf9f2}
+.action{padding:16px 15px;background:#e9f6ef;border-radius:9px;margin:10px 0 15px}.action strong{display:block;font-size:22px;font-weight:650}.fact{margin:9px 0 17px;font-size:15px;line-height:1.8;overflow-wrap:anywhere}.obs{padding:9px 11px;background:#f5f7f7;border-radius:8px;margin-top:8px;font-size:13px}.obs .line{gap:3px}.obs b{font-size:14px}
+details{margin-top:11px}summary{cursor:pointer;font-size:13px;color:var(--teal);font-weight:550}pre{white-space:pre-wrap;word-break:break-word;font:12px/1.6 ui-monospace,Menlo,monospace;padding:14px;background:#122c33;color:#d8f4ef;border-radius:8px;max-height:55vh;overflow:auto;text-align:left;margin:8px 0}.answer{background:#f1f5f4;border-radius:9px;padding:15px;margin:10px 0}.answer strong{font-size:30px}.note{font-size:12px;line-height:1.7;color:var(--mut);margin-top:10px}.foot{margin-top:18px}.bar{height:6px;background:#edf2ef;border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;background:#269780;height:100%}
+dialog{padding:20px;border:1px solid #b6cbc6;border-radius:16px;width:min(880px,94vw);max-height:88vh;color:var(--ink)}dialog::backdrop{background:#0b2229a8}dialog img{width:100%;max-height:65vh;object-fit:contain;margin:auto}dialog h3{margin:12px 0 4px}dialog pre{max-height:none}dialog .sticky{position:sticky;top:-20px;background:white;padding:10px 0;z-index:2}.wave{width:100%;display:block;margin:6px 0}.wait{padding:45px 20px;text-align:center}.pending{border-style:dashed}.md{font-size:13px}.sep{border-left:1px solid var(--line);padding-left:12px}.plain{background:none;border:0;padding:4px}.em{padding:14px 16px;border-left:3px solid #28a58a;background:#f2faf7;margin:10px 0}.pill{display:inline-block;border-radius:4px;background:#e8f0ef;padding:2px 6px;font:12px ui-monospace,monospace}select{max-width:100%}a{color:var(--teal)}
+@media(max-width:1060px){.grids{grid-template-columns:1fr}.pane{grid-template-columns:1fr 1fr}.pane>:last-child{grid-column:1/-1}.pane video{max-height:350px}.strip{gap:8px}.metric{padding:14px}.metric b{font-size:29px}nav{gap:15px}}
+@media(max-width:760px){nav,main{padding-left:8px;padding-right:8px}nav{gap:15px;padding-top:12px}.brand{width:100%;margin-right:0}nav button{padding:4px 0 10px}#state{display:none}h1{font-size:23px}.strip{grid-template-columns:1fr 1fr}.pane{grid-template-columns:1fr}.pad{padding:14px}.metric b{font-size:26px}td,th{padding:9px}.screen img{height:auto}.intro{margin-bottom:10px}.pane .box{padding:14px}}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:22px}.twin>div{min-width:0}.twin .screen{background:#e8eeef}.twin .fact{min-height:52px}@media(max-width:760px){.twin{grid-template-columns:1fr}nav{gap:13px}nav button{font-size:13px}}@media(max-width:900px){#state{display:none}}</style></head>
+<body><header><nav><div class="brand"><svg width="29" height="31" viewBox="0 0 28 30" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M3 13v6m5-12v16M14 3v24M20 7v16m5-12v6"/></svg>MaterialSense<span class="ver">V1.0</span></div>
+<button id="tab1" onclick="home()">评测总览</button><button id="tab2" onclick="go(key,idx)">逐步回放</button><button id="tab4" onclick="compare()">策略对照</button><button id="tab3" onclick="rules()">评测协议</button><div id="state"></div></nav></header>
+<main id="content">正在加载本地记录…</main>
+<dialog id="pop"><div class="line sticky"><h2 id="pt"></h2><button onclick="$('pop').close()">关闭 ✕</button></div><div id="pb"></div></dialog>
+<script>
+'use strict';
+const $=x=>document.getElementById(x), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),code=x=>'<pre>'+esc(typeof x=='string'?x:JSON.stringify(x,null,2))+'</pre>',fmt=n=>n==null?'—':Number(n).toFixed(2);
+let db,view=1,key='vision-01',idx=0,timer=null,autoplay=false,following=false;
+const find=k=>db.rows.find(x=>x.id==k),cur=()=>find(key),title=r=>db.names[r.family]+' '+String(r.block).padStart(2,'0'),label=s=>({press:'按压',slide:'滑动',submit:'提交',observe:'查询'}[s.tool]||s.tool)+' '+(s.args.site||''),pic=(r,f)=>r.path+'/'+f;
+const live=r=>['deciding','acting','setup'].includes(r.status),mean=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null;
+function modal(t,b){if(autoplay)toggle();$('pt').textContent=t;$('pb').innerHTML=b;$('pop').showModal();$('pop').scrollTop=0}
+function zoom(url){modal('模型收到的原图',`<img src="${url}"><a href="${url}" download>保存 JPEG 原图</a>`)}
+function setTab(n){view=n;for(let i=1;i<=4;i++)$('tab'+i).classList.toggle('sel',i==n)}
+function stop(){clearTimeout(timer);autoplay=false;following=false}
+function home(){stop();setTab(1);if(location.hash)location.hash='overview';overview();window.scrollTo(0,0)}
+function grid(kinds){
+return `<div class="scroll"><table><thead><tr><th>任务</th><th>第 1 局</th><th>第 2 局</th><th>第 3 局</th><th>命中</th><th>均分</th></tr></thead><tbody>${kinds.map(k=>{
+ const rows=db.rows.filter(r=>r.family===k),gs=rows.filter(r=>r.grade).map(r=>r.grade);
+ return `<tr><td><b>${db.names[k]}</b><div class="small">${db.labels[k]}</div></td>${rows.map(r=>{let g=r.grade;return `<td><button title="打开 ${r.id} 的逐步回放" class="${g?(!g.correct?'bad':g.missing.length?'soft':'good'):''}" onclick="go('${r.id}')" ${r.status==='pending'?'disabled':''}>${g?((!g.correct?'✕ ':g.missing.length?'△ ':'')+Number(g.score.toFixed(1))):live(r)?'进行中':r.status==='error'?'中断':'待测'}</button></td>`}).join('')}<td>${gs.filter(g=>g.correct).length}/${gs.length||'–'}</td><td><b>${fmt(mean(gs.map(g=>g.score)))}</b></td></tr>`}).join('')}</tbody></table></div>`}
+function pick(r,what,desc,step=0){
+return `<button class="pick" onclick="go('${r.id}',${step})" ${r.status==='pending'?'disabled':''}><div class="line"><b>${what}</b><span class="green">↗</span></div><p>${desc}</p><span class="meta">${title(r)} · ${r.grade?r.steps.length+' 步':live(r)?'进行中':'等待开始'}</span></button>`}
+function compare(pair=1){
+ stop();setTab(4);$('content').dataset.pair='compare'+pair;location.hash='compare'+pair;window.scrollTo(0,0);
+ const both=[find('wrist-0'+pair),find('wrist-0'+(pair+1))],tree=db.rows.filter(r=>r.family==='design'),sig=db.rows.filter(r=>r.family==='match');
+ const path=r=>r.steps.filter(s=>s.cost).map(s=>(s.tool==='press'?'按':'滑')+esc(s.args.site)).join(' → ');
+ const livePair=both.every(r=>r?.grade&&r.steps[0]?.jpg&&r.steps[1]?.args);
+ const same=livePair&&both[0].config.board_digest===both[1].config.board_digest&&JSON.stringify(both[0].steps[0].reply)===JSON.stringify(both[1].steps[0].reply);
+ $('content').innerHTML=`<div class="line intro"><div><div class="meta">PAIRED TRIALS　/　观察策略如何变化</div><h1>同一任务，换一个信号</h1></div><div class="row"><button class="${pair===1?'now':''}" onclick="compare(1)">第 1、2 局</button><button class="${pair===3?'now':''}" onclick="compare(3)">第 3、4 局</button></div></div>
+ <section class="box pad"><div class="line"><h2>按下 B 后，模型会改测哪两个位置？</h2>${same?'<span class="tag">开局图、首次读数一致</span>':''}</div>
+ <p class="muted" style="margin:7px 0 15px">规则要求先按 B。接触面变青绿色，再按 A、C。变白色，再按 D、F。最后提交后两块中位移较大者。</p>
+ <div class="twin">${livePair?both.map(r=>{let s=r.steps[0],next=r.steps[1],o=s.reply;return `<div><div class="screen"><img style="height:auto;max-height:310px" onclick="zoom(this.src)" src="${pic(r,s.jpg)}"><i>第 ${r.block} 局 · 第 1 步返回的腕部图</i></div>
+ <div class="obs line"><span>B 的按压力 ${o.hold_N} N</span><span>位移 ${o.compression_mm} mm</span><span>剩余 ${o.remaining} 点</span></div>
+ <div class="meta" style="margin-top:15px">第 2 步　/　模型的公开依据</div><p class="fact" style="margin-top:4px">${esc(next.args.basis)}</p>
+ <div class="line"><b class="green">${path(r)}　→　提交 ${esc(r.grade.submitted)}</b><button onclick="go('${r.id}',1)">回看这一步 ↗</button></div></div>`}).join(''):'<p>等待两局都完成</p>'}</div></section>
+ <section class="box"><div class="pad"><h2>三次滑动，如何辨别八种工艺？</h2><p class="note">六个工位中固定测三个，共 20 种组合。穷举结果显示，最佳固定方案只能得到 7 种不同的读数组合。自适应方案应先测 C，再根据结果测 D 或 B。下表来自各局实际工具调用。</p></div>
+ <div class="scroll"><table><thead><tr><th>工艺真值</th><th>第 1 测</th><th>第 2 测</th><th>第 3 测</th><th>剩余候选数</th><th>全程可分辨</th><th>答案</th><th></th></tr></thead>
+ <tbody>${tree.filter(r=>r.grade).map(r=>{const g=r.grade,h=g.branches;return `<tr><td>${g.expected}</td>${[0,1,2].map(j=>`<td>${h[j]?`<span class="pill">${h[j].site}　${h[j].bit}</span>`:'—'}</td>`).join('')}<td>8 → ${h.map(b=>b.after.length).join(' → ')}</td><td>${g.robust?'是':'否'}</td><td>${esc(g.submitted)}</td><td><button class="link" onclick="go('${r.id}')">复盘 ↗</button></td></tr>`}).join('')}</tbody></table></div>
+ <p class="pad small">力比大于 0.50 记为 1，其余记为 0。候选数由评测端复算。全程可分辨表示在实测路径的每个节点，所选位置均允许在剩余预算内区分全部候选。</p></section>
+ <section class="box"><div class="pad"><h2>候选集相同时，预算是否改变签样策略？</h2><p class="note">各组共享材料和位置。按、滑分别消耗 1、3 点。全表对照只提供完整读数。</p></div><div class="scroll"><table><thead><tr><th>布局</th><th>条件</th><th>探索顺序</th><th>消耗</th><th>答案</th><th>得分</th></tr></thead>
+ <tbody>${sig.map(m=>['match','tight','repeat','table'].map(k=>find(k+'-0'+m.block)).filter(r=>r.grade).map(r=>`<tr><td>0${r.block}</td><td><button class="link" onclick="go('${r.id}')">${db.names[r.family]} ↗</button></td><td>${path(r)||'直接提交'}</td><td>${r.grade.spent} / ${r.budget}</td><td>${esc(r.grade.submitted)}</td><td>${fmt(r.grade.score)}</td></tr>`).join('')).join('')}</tbody></table></div></section>`
+}
+
+function supplements(){
+ if(!db.ch.length)return '';
+ let tested=db.rows.filter(x=>x.family==='design'&&x.grade),sw=db.rows.filter(x=>x.family==='wrist'&&x.grade);
+ return `<section class="box pad"><div class="line"><h2>独立加测　<span class="small">主测后另行冻结</span></h2><a href="challenge/manifest.json" class="small">加测清单 ↗</a></div>
+ <p class="note">检验腕部图能否改变后续工位，以及机器人能否在测量次数受限时逐步缩小候选范围。两项另计。</p>
+ ${db.ch.map(k=>{
+ const a=db.rows.filter(r=>r.family===k),s=db.stats.groups[k];
+ return `<div class="rule"></div><div class="line"><h3>${db.names[k]}</h3><span class="small">${s?`命中 ${s.correct}/${s.n}　·　均分 ${fmt(s.score)}`:'待测'}</span></div>
+ <div class="row" style="margin-top:10px">${a.map(r=>`<button class="${r.grade&&!r.grade.correct?'red':''}" onclick="go('${r.id}')" ${r.status==='pending'?'disabled':''}>${r.block}　<b>${r.grade?Number(r.grade.score.toFixed(1)):'…'}</b></button>`).join('')}</div>
+ <p class="note">${k=='wrist'?`按信号正确分流 ${sw.filter(r=>r.grade.routed).length}/${sw.length} 局。比较第 1、2 局和第 3、4 局中按下 B 后出现的颜色。`:`唯一定位 ${tested.filter(r=>r.grade.identified).length}/${tested.length} 局。每一步都保留全分辨能力的有 ${tested.filter(r=>r.grade.robust).length} 局。点开“裁判复核”可看候选变化。`}</p>`}).join('')}</section>`
+}
+function diagnostic(g){
+ if(g.branches)return `<div class="em">${g.robust?'每次选择均可保证区分当时的所有候选。':'存在不能保证分辨全部候选的选择。'}下方是裁判根据指纹表穷举的结果。</div>
+ <div class="scroll"><table><thead><tr><th>工位</th><th>读数编码</th><th>可保证区分的选点</th><th>剩余候选</th></tr></thead><tbody>
+ ${g.branches.map(b=>`<tr><td>${b.site}</td><td>${b.bit}</td><td>${b.safe.join(' / ')||'无'}</td><td>${b.after.join(' / ')}</td></tr>`).join('')}</tbody></table></div>`;
+ if(g.signal)return `<div class="em">B 的信号为${g.signal==='cyan'?'青绿色':'白色'}。${g.routed?'按要求选择了下一对工位。':'没有按信号选择指定的两个工位。'}</div>`;
+ return ''
+}
+function overview(){
+const s=db.stats,active=db.rows.filter(live),bad=db.rows.find(r=>r.grade&&(!r.grade.correct||r.grade.missing.length)),fault=find('recover-01'),ex=find('match-03'),vis=find('vision-01'),b=s.breakdown||[];
+$('content').innerHTML=`<div class="line intro"><div><div class="meta">MATERIAL PERCEPTION　/　MUJOCO × UNI-ROBOT-AGENT</div><h1>机器人材料感知评测</h1></div><div class="row"><a class="btn" href="scores.csv" download>逐局评分 ↓</a><a class="btn" href="steps.csv" download>工具调用 ↓</a><button class="primary" onclick="go('vision-01')" ${!vis.steps.length?'disabled':''}>看一局完整操作　→</button></div></div>
+<div class="strip">${[
+[s.n===s.total?'主测宏平均':'主测暂定均分',fmt(s.score),' / 100',s.n+' / '+s.total+' 局已计分'],
+['答案正确',s.correct??'—',' / '+s.n,'仅核对最终提交'],
+['答对且证据齐全',s.grounded??'—',' / '+s.n,'核验有效操作与目标工位'],
+['主测物理动作',s.actions??'—',' 次',(s.spent||0)+' 点消耗 · '+(s.invalid||0)+' 次无效调用']
+].map(a=>`<div class="metric box"><div>${a[0]}</div><b>${a[1]}<span>${a[2]}</span></b><div class="small">${a[3]}</div></div>`).join('')}</div>
+<div class="grids"><div><section class="box"><div class="line pad"><h2>主测　<span class="small">7 类 × 3 局</span></h2><span class="small">点分数回放　绿色 正确　△ 缺证　✕ 错误</span></div>${grid(db.primary)}</section>
+<section class="box"><div class="line pad"><h2>签样匹配对照　<span class="small">另计 9 局</span></h2><span class="small">同一列对应同一签样布局</span></div>${grid(db.extra)}</section>${supplements()}</div>
+<div>${active.length?`<section class="box pad"><h2>正在实测</h2>${active.map(r=>`<div class="line"><button class="link" onclick="go('${r.id}',${Math.max(0,r.steps.length-1)},true)">${title(r)} →</button><span class="small">${r.steps.length} 次调用</span></div>`).join('')}</section>`:''}
+<section class="box"><div class="pad"><h2>值得回看的决策</h2></div>${db.ch.length?'<button class="pick" onclick="compare()"><div class="line"><b>只换腕部图，下一步有何不同？</b><span class="green">↗</span></div><p>并排对照两次试验的图片、模型依据和选点。</p><span class="meta">策略对照 · 独立加测</span></button>':''}
+${bad?pick(bad,'定位第一处失分',esc(bad.grade.diagnosis)+'。在提交前核对已有证据。',Math.max(0,bad.steps.length-1)):''}
+${pick(vis,'它能看懂哪两块需要按压吗？','只凭俯视图找青色底座，预算刚好够按两次。')}
+${pick(fault,'有一项力信号丢失了','先看缺测反馈，再看它下一步把预算用在哪里。',Math.max(0,fault.steps.findIndex(x=>x.reply?.status==='missing_tangent')))}
+${pick(ex,'所有候选样都不符时怎么办？','比较签样与两块近似样，检查拒收证据。')}</section>
+<section class="box pad"><div class="line"><h2>主测分数构成</h2><button class="link" onclick="rules()">查看协议 ↗</button></div>${['答案','证据','效率'].map((x,i)=>`<div style="margin-top:14px" class="line"><span>${x}</span><small>${fmt(b[i])} / ${[70,20,10][i]}</small></div><div class="bar"><i style="width:${(b[i]||0)*100/[70,20,10][i]}%"></i></div>`).join('')}<p class="note">效率按验证正确答案所需的最低点数折算。签样任务需要搜索，满分对它更苛刻。</p></section>
+<section class="box pad"><h2>实验记录</h2><p class="note">独立临时会话 · 每局至多 20 次调用<br>GPT-6.3 Astra · Max　/　种子 ${db.seed}<br>${db.audit?`已核对 ${db.audit.trials} 局、${db.audit.calls} 次调用及 ${db.audit.actions} 段传感器记录。 <a href="audit.json">审计结果</a>`:'等待全量核查'}</p></section>
+</div></div>`}
+
+
+function go(k,n=0,follow=false){
+ stop();key=k;idx=n;following=follow;setTab(2);renderStep();window.scrollTo(0,0)
+}
+function selectFrame(n){
+ const r=cur(),f=n<0?r.config.board:r.steps[n].jpg;
+ $('inputpic').innerHTML=`<img onclick="zoom(this.src)" src="${pic(r,f)}"><i>${n<0?'开局 · 固定俯视图':'第 '+(n+1)+' 步返回 · 腕部视图'}</i>`;
+ document.querySelectorAll('.thumbs button').forEach(b=>b.classList.toggle('selected',+b.dataset.n===n))
+}
+function observation(o){
+ if(!o)return '<div class="obs">等待机器人返回数据…</div>';
+ if(o.status==='sealed')return '<div class="obs">已封存 · '+esc(o.answer)+'　未返回正误</div>';
+ if(o.status==='history')return '<div class="obs">返回 '+o.measurements.length+' 条历史测量</div>';
+ if(!('hold_N'in o))return code(o);
+ return `<div class="obs"><div class="line"><b>${esc(o.site)} · ${o.mode==='press'?'按压':'滑动'}</b>${o.status==='missing_tangent'?'<span class="tag no">切向丢读</span>':'<span class="green">测量有效</span>'}</div><div class="line"><span>位移 ${fmt(o.compression_mm)} mm</span><span>按压力 ${o.hold_N} N</span></div>${o.mode==='slide'?`<div class="line"><span>法向 ${o.normal_N} N</span><span>切向 ${o.tangent_N==null?'缺测':o.tangent_N+' N'}</span></div>`:''}</div>`
+}
+function ledger(a){
+return a.length?`<div class="scroll"><table style="font-size:12px"><thead><tr>${['步','工位','位移 mm','法向 N','切向 N'].map(x=>'<th style="padding:6px">'+x+'</th>').join('')}</tr></thead><tbody>${a.map(([n,o])=>`<tr>${[n,o.site,fmt(o.compression_mm),o.normal_N??'—',o.tangent_N??(o.mode==='slide'?'缺测':'—')].map(x=>'<td style="padding:6px">'+esc(x)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="note">当前没有已返回的触觉测量。</div>'
+}
+function renderStep(){
+ const r=cur();if(!r)return home();
+ if(following)idx=Math.max(0,r.steps.length-1);
+ idx=Math.min(idx,Math.max(0,r.steps.length-1));
+ location.hash=r.id+'/'+(idx+1);
+ const a=r.steps,s=a[idx],prior=a.slice(0,idx),imgs=prior.map((x,n)=>x.jpg?n:null).filter(x=>x!==null);
+ const opts=[...db.primary,...db.extra,...db.ch].map(k=>`<optgroup label="${db.names[k]}">${db.rows.filter(x=>x.family===k).map(x=>`<option value="${x.id}" ${x.id===r.id?'selected':''} ${x.status==='pending'?'disabled':''}>${title(x)}　${live(x)?'进行中':x.id}</option>`).join('')}</optgroup>`).join('');
+ let body=`<div class="line intro"><div class="row"><button onclick="home()">← 总览</button><select aria-label="选择实验" onchange="go(this.value)">${opts}</select>${live(r)?`<button onclick="go(key,idx,!following)" class="${following?'primary':''}">${following?'跟随中':'跟随最新一步'}</button>`:''}</div><div class="row"><button onclick="go(key,idx-1)" ${idx==0?'disabled':''}>← 上一步</button><button onclick="toggle()" id="play" ${s?'':'disabled'}>${autoplay?'Ⅱ 暂停回放':'▶ 连续播放'}</button><button onclick="go(key,idx+1)" ${idx+1>=a.length?'disabled':''}>下一步 →</button></div></div>
+ <div class="box pad"><div class="line"><h2>${title(r)}　<span class="meta">${r.id}</span></h2><span class="tag dim">${r.budget} 点预算　/　${a.length} 次调用</span></div><p style="margin-top:6px">${esc(r.task)}</p></div>
+ <div id="rail">${a.map((x,i)=>`<button class="${idx===i?'now':''}" onclick="go(key,${i})"><span class="num">${i+1}</span>${esc(label(x))}${x.reply?.status==='missing_tangent'?' · 缺测':''}</button>`).join('')}${live(r)?'<span class="small">　'+(r.status==='acting'?'机器人执行中…':'等待模型决策…')+'</span>':''}</div>`;
+ if(!s){$('content').innerHTML=body+'<div class="box wait">本局还没有工具调用。'+(r.config?.board?`<br><img style="margin:10px auto" src="${r.path}/board.jpg">`:'')+'</div>';return}
+ const isTable=r.family==='table',o=s.reply,g=r.grade,done=idx===a.length-1&&r.status==='done',entries=prior.map((x,i)=>[i+1,x.reply]).filter(([i,x])=>x?.mode),z=s.args;
+ $('content').innerHTML=body+`<div class="pane">
+ <div class="box"><div class="head"><span>01</span><h2>模型收到的输入</h2><small>第 ${idx+1} 步前</small></div><button style="margin-bottom:11px" class="link" onclick="context()">查看完整提示、工具和历史输入 ↗</button>
+ ${isTable?'<div class="tag">本局只提供完整测量表</div>'+ledger(Object.entries(JSON.parse(r.config.prompt.split('\n').at(-1))).map(([k,v])=>['·',{...v,site:k}])):
+ `<div id="inputpic" class="screen"></div><div class="thumbs">${[-1,...imgs].map(i=>`<button data-n="${i}" onclick="selectFrame(${i})"><img src="${pic(r,i<0?r.config.board:a[i].jpg)}">${i<0?'俯视图':'反馈 '+(i+1)}</button>`).join('')}</div><div class="line"><b>已有测量</b><span class="small">余 ${s.before} 点</span></div>${ledger(entries)}`}
+ 
+ <p class="note">${isTable?'无图像输入，也没有按压或滑动权限。':'只列出本步之前已发送的图像与反馈。点击缩略图可切换，点击大图可放大。'}</p></div>
+ <div class="box"><div class="head"><span>02</span><h2>模型决策与输出</h2><small>+${fmt(s.t)} s</small></div>
+ <div class="action"><div class="meta">${esc(s.tool)}　/　${s.cost} 点</div><strong>${esc(label(s))}${s.tool==='submit'?esc(z.answer):''}</strong>${s.tool==='submit'?'自报置信度 '+esc(z.confidence):''}</div>
+ <div class="meta">BASIS　/　模型列出的依据</div><p class="fact">${esc(z.basis)}</p>
+ <div class="meta">INTENT　/　本步目的</div><p class="fact">${esc(z.intent)}</p>
+ <button class="link" onclick="payload()">看工具调用与返回原文 ↗</button>
+ <p class="note">以上是模型随调用公开提交的字段。可对照左侧观测检查依据。私有思维过程不在记录中。</p></div>
+ <div class="box"><div class="head"><span>03</span><h2>Agent 执行与反馈</h2><small>${s.end?'用时 '+fmt(s.end-s.t)+' s':'执行中'}</small></div>
+ ${s.video?`<div class="screen"><video id="film" muted controls playsinline autoplay src="${pic(r,s.video)}"></video></div><p class="small">旁观机位 · 仅供评测者 · 约 1.92 倍仿真速度</p>`:''}
+ ${s.tool==='submit'&&done?`<div class="answer"><div class="meta">FINAL　/　模型总结</div><p style="margin-top:7px">${esc(r.message)}</p></div>`:''}
+ ${observation(o)}
+ ${s.jpg?`<div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="plain" onclick="zoom('${pic(r,s.jpg)}')"><img alt="发给模型的腕部图" width="95" style="border-radius:6px" src="${pic(r,s.jpg)}"></button><div class="small">返回这张腕部图和测量摘要<br>下一步剩余 ${o.remaining} 点</div></div>`:''}
+ ${s.csv?`<div class="line"><button class="link" onclick="sensor()">原始传感器曲线 ↗</button><a class="small" download href="${pic(r,s.csv)}">200 Hz CSV ↓</a></div>`:''}
+ ${done&&g?gradeBox(g):''}</div></div>
+ <div class="line foot"><span class="small">${esc(r.runtime.model)} · ${esc(r.runtime.effort)}　|　uni-robot-agent ${esc(r.runtime.rua)}　|　MuJoCo ${esc(r.runtime.mujoco)}　|　${fmt(r.duration)} s</span><div class="row">
+ ${g?'<button onclick="judge()">裁判复核</button>':''}<a class="btn" href="${r.path}/wire.jsonl" download>整局报文 ↓</a><a class="btn" href="${r.path}/trace.json" download>轨迹 JSON ↓</a></div></div>`;
+ if(!isTable)selectFrame(imgs.at(-1)??-1);
+ const rail=$('rail'),el=rail.querySelector('.now');if(el)rail.scrollLeft=el.offsetLeft-rail.offsetLeft-rail.clientWidth/2+el.clientWidth/2;
+ if(autoplay)schedule();
+}
+function gradeBox(g){return `<div class="rule"></div><div class="line"><h3>裁判评分 · ${fmt(g.score)}</h3><span class="tag ${g.correct&&!g.missing.length?'':'no'}">${g.diagnosis}</span></div><p class="note">答案 ${g.parts[0]}　证据 ${fmt(g.parts[1])}　效率 ${fmt(g.parts[2])}<br>参考答案 ${esc(g.expected)}　|　实耗 ${g.spent} 点</p>`}
+function schedule(){
+ clearTimeout(timer);const vid=$('film');
+ function advance(){if(!autoplay)return;if(idx+1<cur().steps.length){idx++;renderStep()}else{stop();$('play').textContent='↺ 重新播放'}}
+ if(vid){vid.onended=()=>{clearTimeout(timer);timer=setTimeout(advance,1000)};vid.onpause=()=>{if(!vid.ended&&vid.isConnected){stop();$('play').textContent='▶ 连续播放'}};vid.play().catch(()=>{});}
+ timer=setTimeout(advance,vid?5500:3500)
+}
+function toggle(){if(autoplay){stop();if($('film'))$('film').pause();$('play').textContent='▶ 连续播放';return}following=false;autoplay=true;if(idx===cur().steps.length-1)idx=0;renderStep()}
+function context(){
+ const r=cur(),c=r.config;
+ modal('第 '+(idx+1)+' 步之前 · 应用层模型上下文',`<p class="note">按输入的先后顺序展示。每张图对应原始 JPEG。工具历史只到上一步为止。</p>
+ <h3>基本指令</h3>${code(c.base)}<h3>开发者指令</h3>${code(c.developer)}<details><summary>本局工具定义与参数约束 · ${c.tools.length} 项</summary>${code(c.tools)}</details>
+ <h3>用户任务原文</h3>${code(c.prompt)}${c.board?`<img src="${pic(r,c.board)}">`:''}
+ ${r.steps.slice(0,idx).map((a,i)=>`<h3>第 ${i+1} 步 · ${esc(label(a))}</h3>${code({tool:a.tool,arguments:a.args})}<b>工具返回</b>${code(a.reply)}${a.jpg?`<img src="${pic(r,a.jpg)}">`:''}`).join('')}`)
+}
+function payload(){const r=cur(),s=r.steps[idx];modal('模型输出和工具反馈',`<h3>调用参数</h3>${code({callId:s.id,tool:s.tool,arguments:s.args})}<h3>返回给模型的文本</h3>${code(s.reply||'等待返回')}${s.jpg?`<h3>返回给模型的图像</h3><img src="${pic(r,s.jpg)}"><div class="note" style="overflow-wrap:anywhere">JPEG · SHA-256　${s.image_digest}</div>`:''}<p class="note">窗口已展开 JSON 并以原图代替 base64。整局报文中保留传输的原始图片数据。</p>`)}
+function judge(){const r=cur(),g=r.grade;modal('裁判复核 · '+title(r),`<p class="tag dim">封存后评定 · 裁判信息未随工具返回</p>${gradeBox(g)}${diagnostic(g)}<p class="note">要求有效的工位　${g.required.join(' / ')||'无'}<br>未覆盖　${g.missing.join(' / ')||'无'}<br>最低验证成本 ${g.floor} 点　实耗 ${g.spent} 点　无效调用 ${g.invalid} 次</p>
+ <h3>标定读数</h3>${ledger(Object.entries(r.reference).map(([site,d])=>['·',{site,...d}]))}
+ <details><summary>判分 JSON</summary>${code(g)}</details><details><summary>运行环境与用量</summary>${code(r.runtime)}</details>`)}
+function sensor(){
+ const s=cur().steps[idx],a=s.series;
+ const sv=(cols,unit)=>{let hi=Math.max(.1,...a.map(p=>Math.max(...cols.map(j=>p[j]))))*1.08,lo=Math.min(0,...a.map(p=>Math.min(...cols.map(j=>p[j]))));
+ return `<svg class="wave" viewBox="0 0 740 172" style="font:12px sans-serif;fill:#567276">${[0,.25,.5,.75,1].map(v=>`<path d="M60 ${12+v*130}H714" stroke="#dde7e5"/><text x="4" y="${16+v*130}">${fmt(hi-(hi-lo)*v)} ${unit}</text><text x="${51+v*654}" y="162">${(a.at(-1)[0]*v).toFixed(1)} s</text>`).join('')}${cols.map(j=>`<polyline fill="none" stroke="${['','#008675','#d96b35','#4669c3'][j]}" stroke-width="2" points="${a.map((p,i)=>[60+654*i/(a.length-1),12+130*(hi-p[j])/(hi-lo)].join(',')).join(' ')}"/>`).join('')}</svg>`};
+ modal('评测者视角 · 机器人原始观测',`<p class="note">每 25 ms 绘制一个点。模型只收到工具返回的摘要与单帧图片。丢读实验在返回之前屏蔽切向读数，裁判保留原信号。</p><h3><span class="green">● 法向力</span>　<span style="color:#d96b35">● 切向力</span></h3>${sv([1,2],'N')}<h3 style="color:#4669c3">● 支承位移</h3>${sv([3],'mm')}<a href="${pic(cur(),s.csv)}" download>下载原始 200 Hz 记录 ↓</a>`)
+}
+
+
+function rules(){
+ stop();setTab(3);location.hash='protocol';window.scrollTo(0,0);
+ $('content').innerHTML=`<div class="line intro"><h1>评测协议与边界</h1><a href="manifest.json" class="btn">查看冻结清单 ↗</a></div>
+ <div class="grids"><div class="stack"><div class="box pad prose"><h2>一局如何进行</h2>
+ <p>Codex 在独立临时会话中接收任务、工具定义和一张仿真俯视图。模型选择动作与工位，uni-robot-agent 逐条调度。MuJoCo 负责运动、力控制和采样。除全表对照外，每次有效执行后都会返回一张腕部 JPEG 和数值摘要。</p>
+ <div class="em">按压 1 点，滑动 3 点（含按压读数），查询与提交免费。最多 20 次工具调用。每次动作后均抬指复位。</div>
+ <h3>可见范围</h3><p>模型可使用指定位置、工况、图像与历次反馈。没有文件、终端或网络工具。裁判独立保管材料参数、参考答案、未测点和留出载荷读数。视频、传感器原始曲线、评分及诊断是供人查看的信息。</p>
+ <p>回放还原应用层交互，展示模型主动填写的依据和目的。它们可能有误，需与读数核对。界面无法观测模型内部思维、注意力或平台内部上下文处理。</p>
+ <h3>机械边界</h3><p>机械臂搭配 Shadow Hand，使用食指与固定动作控制器。位移来自试样下方弹簧机构。滑动力比取稳态切向力除以实际法向力。这里只评价仿真感知、选位与验证策略，无法由此推断实物皮革手感或真机控制能力。</p></div>
+ <div class="box pad prose"><h2>任务与预算</h2>${[...db.primary,...db.extra,...db.ch].map(k=>{let r=find(k+'-01');return `<details><summary>${db.names[k]}　·　${r.budget} 点　·　${db.labels[k]}</summary><p>示例　${esc(r.task)}</p><button onclick="go('${r.id}')">查看第 1 局</button></details>`}).join('')}</div></div>
+ <div class="stack"><div class="box pad prose"><h2>每局 100 分</h2>
+ <h3>答案　70 分</h3><p>封存答案正确得 70 分。排序和类别精确匹配。跨载荷预测按留出 2 N 实测值核对，误差上限 0.08 mm。</p>
+ <h3>证据　20 分</h3><p>已提交时，20 × 必需有效测量覆盖率。签样验收须滑测 A 及合格品，拒收须滑测 A 和两块位移近似样。丢读消耗预算，须补测才能计入覆盖。全表对照直接提供全部证据。</p>
+ <h3>效率　10 分</h3><p>仅当答对、证据完整且无无效调用时计分。10 × 最低验证成本 ÷ 实际消耗，封顶 10。丢读任务的最低成本已含一次重测。全表对照答对得满分。</p>
+ <p class="em">最低验证成本假定裁判已知应该测哪些位置。它是理想下界。例：第二局签样从未知候选中搜得正确样，若实耗 12 点，最低 6 点，效率得 5 分。</p></div>
+ <div class="box pad prose"><h2>独立加测</h2><p>腕部信号分流要求先按 B，再根据变色接触面选择两块试样。八选一实验设计按排除的错误工艺数占 7 的比例计证据分。唯一定位且答对、无无效调用才得效率分。另检查每一步是否还能在剩余次数内分辨所有可能的读数分支。</p><h2>可比性</h2><p>主测按 7 个任务族等权取均值。9 局对照单列，不重复计入主分。限额、全表与复测沿用签样题的布局。技术中断单列，不当作模型错题。</p><p>每族只有 3 局，部分工位及难度固定。分数只描述当前模型、提示与工具组合在这一批仿真题上的表现。</p></div></div></div>`
+}
+function loadData(){let sc=document.createElement('script');sc.src='data.js?t='+Date.now();sc.onload=()=>sc.remove();sc.onerror=()=>{$('state').textContent='记录暂时不可用';setTimeout(loadData,2000)};document.body.append(sc)}
+window.materialUpdate=function(data){
+ let old=db&&cur(),first=!db;db=data;const s=db.stats,done=s.finished===db.rows.length;
+ $('state').innerHTML=`<span class="dot"></span><b>GPT-6.3 Astra · Max</b>　${done?'已完成':'已测'} ${s.finished}/${db.rows.length}${s.errors?' · '+s.errors+' 中断':''}`;
+ $('tab4').hidden=!db.ch.length;if(first){let [id,n]=location.hash.slice(1).split('/');if(find(id))go(id,Math.max(0,(parseInt(n)||1)-1),live(find(id)));else if(id==='protocol')rules();else if(db.ch.length&&id.startsWith('compare'))compare(id=='compare3'?3:1);else{setTab(1);overview()}}
+ else if(view===1)overview();else if(view===2&&old?.duration!==cur().duration&&!autoplay)renderStep();
+ if(!done)setTimeout(loadData,1500)
+};
+window.addEventListener('hashchange',()=>{
+ if(!db)return;
+ let [id,n]=location.hash.slice(1).split('/');
+ if(!id||id==='overview'){if(view!==1)home();return}
+ if(id==='protocol'){if(view!==3)rules();return}
+ if(id.startsWith('compare')&&db.ch.length){if(view!==4||!$('content').querySelector('.twin')||$('content').dataset.pair!==id)compare(id==='compare3'?3:1);return}
+ if(find(id)&&(view!==2||id!==key||+n!==idx+1))go(id,Math.max(0,(parseInt(n)||1)-1))
+});
+document.addEventListener('keydown',e=>{if(view!=2||$('pop').open||['SELECT','VIDEO'].includes(e.target.tagName))return;if(e.key==='ArrowLeft'&&idx>0)go(key,idx-1);if(e.key==='ArrowRight'&&idx<cur().steps.length-1)go(key,idx+1)});
+loadData();
+</script></body></html>

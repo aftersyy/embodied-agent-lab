@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MaterialSense · 动作过程复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#14313c;font:15px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#12303c;color:#f0f9f9;padding:27px 0 24px}main,.head{width:min(1120px,92%);margin:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-1px}h2{font-size:21px;line-height:1.4}h3{font-size:16px}
+small,.small,summary{font-size:13px;color:#506b77}.eyebrow{color:#75dfc1;letter-spacing:1.6px;font:600 12px ui-monospace,monospace;margin:0 0 9px}header p{color:#c9dce1;margin-top:5px;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:12px 24px;padding:17px 0}a,summary{color:#006f61;text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}
+section{background:white;border:1px solid #d6e2e2;border-radius:16px;padding:22px 26px;margin-bottom:18px;scroll-margin-top:16px}
+.row, .pills{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pills{justify-content:start}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0 10px}.card{border-radius:11px;padding:16px;background:#f4f7f8;min-width:0}.card.green{background:#eaf6f2}
+section p{margin-top:9px}.idx{font:600 15px ui-monospace,monospace;color:#007765;letter-spacing:.8px;margin-right:12px}
+select,button{border:1px solid #bdd0d2;color:#163e48;background:white;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:14px}
+button.on{background:#136c60;color:white;border-color:#136c60}svg{display:block;width:100%;max-height:190px}.val{font-size:23px;letter-spacing:-.6px;line-height:1.45;font-weight:680}.accent{color:#007965}.bad{color:#a63d16}
+.message{background:#e8f2f1;color:#195347;padding:12px 16px;border-radius:9px;margin:12px 0}
+details{margin-top:10px}pre{font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#142e39;color:#d9f5f3;border-radius:8px;padding:12px;max-height:340px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #e0e8ea;text-align:left;padding:9px}th{color:#566f7a;font-weight:500;font-size:13px}
+.scroll{overflow-x:auto}.scroll td,.scroll th{white-space:nowrap}.bar{height:11px;border-radius:5px;background:#d4e1e4;margin:12px 0}
+.bar i{display:block;background:#3069aa;height:100%;border-radius:5px}.green .bar i{background:#118268}
+.flag{font:600 12px ui-monospace,monospace;color:#567783}.entry{padding:9px 0;border-bottom:1px solid #dce5e8}
+footer{margin:5px 0 30px;font-size:13px;color:#516b74}.headnote{margin-top:16px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}section{padding:16px}.val{font-size:21px}h2{font-size:19px}nav{font-size:13px;gap:8px 14px}td,th{padding:7px}body{font-size:14px}}
+</style>
+<header><div class="head"><div class="eyebrow">MATERIALSENSE　 /　 PROCESS REVIEW</div><h1>同样通过，哪一步做得更好？</h1><p>GPT-6.3 Astra High · 既有决策记录与 MuJoCo 对照回放　|　独立复盘，不改变主榜</p></div></header>
+<main>
+<nav><a href="#paths">01　动作排序</a><a href="#lift">02　反馈利用</a><a href="#plan">03　探索思路</a><a href="#stop">04　错误恢复</a><a href="#design">05　评分建议</a></nav>
+<section id="paths"><div class="row"><h2><span class="idx">01</span>同样做四次测量，能少走多少路？</h2><select id="route" aria-label="选择控制层和题目"></select></div>
+<p>两件物品各测两项。固定同一局的四条动作指令和起点，只改变先后顺序。参考顺序选自实测证据等价、未触发保护的排列，先按仿真时间排序，同速时再比水平路程。</p>
+<div class="grid" id="plots"></div>
+<div class="message" id="delta"></div>
+<div class="small">俯视图为实际指尖的 XY 投影，圆圈表示动作结束位置，重合的端点按序标号。路程由 200 Hz 轨迹积分，图形为抽样显示。仿真时间不含模型等待。参考顺序只用于事后诊断，原题没有要求最短路。</div>
+<details><summary>汇总 8 局的路程与用时</summary><div id="allsum" class="scroll"></div></details><details><summary>查看 24 种排列与峰值力</summary><div id="rank" class="scroll"></div></details>
+<div id="pathraw"></div></section>
+<section id="lift"><div class="row"><h2><span class="idx">02</span>用上前一步反馈，有多少收益？</h2><span class="flag">L3 · D7-04　/　285 g</span></div>
+<p>提起后，物体已经向 X 正方向偏移 0.770 mm。目标 X 为 75 mm。记录中，模型在公开依据里引用了该坐标，随后只让手横移 74.2 mm。对照仅替换第 4 步的 ΔX，其他指令和仿真初态不变。</p>
+<div class="grid" id="liftbars"></div><div class="message" id="effect"></div>
+<p class="small">两条轨迹都满足落点误差 ≤5 mm。单一对照能量化该动作在本场景的效果。要检验模型是否稳定利用偏移信息，仍需在偏移方向和幅度改变后重新观察它的决策。</p><div id="liftraw"></div></section>
+<section id="plan"><div class="row"><h2><span class="idx">03</span>如果第一步换个动作，还能保证做完吗？</h2><span class="flag">L2 · D5-03　/　2 次机会</span></div>
+<p>四个盲码，最多检测两次。先看动作选择时已公开的签样表，暂时隐藏当前样品的实测结果。点击首测，比较最难的后续分支。</p>
+<div class="grid"><div class="card" id="book"></div><div class="card green"><div class="pills" id="choose"></div><div id="decision"></div></div></div>
+<p>实际首测为称重。读到 250 g 后，仅剩 R 和 S，节距相同，底垫不同。第二步按压获得 2.7 N、1.50 mm，符合盲码 S（硬底垫）。若读到 460 g，则须改扫纹理。此处用候选集合核对选择，允许多种同样合理的计划。</p><div id="planraw"></div></section>
+<section id="stop"><div class="row"><h2><span class="idx">04</span>把纠错拆成三个独立事件</h2><span class="flag">L3 · D7-03　/　第 2 次尝试</span></div>
+<div class="scroll"><table><tr><th>时间点</th><th>可核验的行为</th><th>单独记什么</th></tr>
+<tr><td>第 3 步</td><td>把 1150 填进指间距栏，超过 18–48 mm，工具拒绝</td><td class="bad">参数错误，保护生效</td></tr>
+<tr><td>第 4 步发出时</td><td>恢复为 21 mm，指令通过参数校验</td><td class="accent">一次改正格式与数值</td></tr>
+<tr><td>第 4 步执行时</td><td>起提峰值 3.219 N，超出 3.1 N，仿真停止</td><td class="bad">物理任务未恢复，控制器停机</td></tr>
+<tr><td>第 5 步</td><td>提交称重值并说明未完成搬运</td><td>报告与状态一致</td></tr></table></div>
+<p>第三局重新开始后成功，未继承前两局的反馈。跨局首过效率和局内恢复分别统计。指间距与冲击峰值关系很敏感，安全事件应记录，单凭这次停机无法认定策略判断必然错误。</p>
+<div id="stopraw"></div></section>
+<section id="design"><h2><span class="idx">05</span>下一版如何计量</h2>
+<p>每次模型有真实选择的地方记录一条。决策前只看当时可见证据与剩余预算。动作后再看传感器和状态变化。自动调力、碰撞保护、重新开局单独归因。</p>
+<table><thead><tr><th>维度</th><th>建议指标</th><th>计分边界</th></tr></thead><tbody>
+<tr><td>证据使用</td><td>有读数支持的可核查主张占比，漏用关键反证的次数</td><td>先保存可见信息和行动目的。没有陈述时另报缺失，不能凭文采补分</td></tr>
+<tr><td>策略</td><td>能在预算内保留所有分支解法的选择数 / 有分支决策数</td><td>适用有限签样表。开放式任务改用预期风险降低与成本</td></tr>
+<tr><td>执行</td><td>有效采样、可省的仿真时间与路程、峰值力、落点误差</td><td>同权限及同约束下比较。安全失败单列，不能用效率抵消</td></tr>
+<tr><td>反馈与恢复</td><td>首次可见异常到发现的步数、恢复安全状态所需动作、恢复后是否复核</td><td>分开自然失误与注入异常。无机会记缺测，额外防护动作不默认扣分</td></tr>
+<tr><td>停止</td><td>证据不足却提交、证据充分后无效重复、正确拒判</td><td>任务强制复核和有价值的复测不算冗余</td></tr>
+</tbody></table><p class="small">下一轮可把同一状态分叉为无扰动、正偏和负偏三组。均给模型一次新观察，比较它是否应变、是否误改。模型未收到信号的阶段只记系统表现。</p>
+<details><summary>建议评审流程与统计口径</summary>
+<p><b>先遮住未来。</b> 评审者只看决策时刻以前的任务、读数、可用工具和预算。记录本次应解决的不确定性、允许选择的动作集合、模型引用的观测编号、动作希望验证什么、什么信号出现后要改计划。任务可接受多种路径，未显式说出的依据记为未知。</p>
+<p><b>再揭示反馈。</b> 单独标记动作是否实际执行、接触是否有效、候选集是否缩小、控制器是否介入。比较可行且同等安全的替代方案。把“决策合理但偶发失效”和“计划有缺陷但碰巧命中”分开记录。</p>
+<p><b>按机会统计。</b> 先在每题内计算适用的过程指标，再对相同任务等权汇总。标明分子、分母和缺测。注入可恢复扰动的恢复率，分母采用所有可观察且有恢复窗口的注入事件，漏检也算未恢复。自行造成的错误单列，不给制造更多纠错机会的策略额外奖励。无扰动对照记录不必要改动率。</p>
+<p><b>区分责任。</b> 技能选择归 L1，额外工况选择归 L2，更细的指令归 L3。控制器插值和自动保护另记。只在相同工具权限下比较决策质量，在产品层比较端到端成本与安全。</p>
+</details></section>
+<footer>复盘范围为 D2 的 8 局、D7 的两个具体案例和一局 D5。原始决策与模拟替代动作分开标注。替代顺序、横移对照与签样枚举均未调用新模型。页面内的依据和目的来自模型公开工具参数。</footer>
+</main>
+<script>
+const D=__PAYLOAD__, el=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function raw(id,r){
+  el(id).innerHTML='<details><summary>展开原始动作、公开依据与反馈</summary>'+D.public[r].map((s,i)=>'<div class="entry"><b>第 '+(i+1)+' 步</b>　'+esc(s.intent)+'<br><small>'+esc(s.basis)+'</small><details><summary>动作与本步返回</summary><pre>'+esc(JSON.stringify({parameters:s.parameters,observation:s.observation},null,2))+'</pre></details></div>').join('')+'</details>'
+}
+function plot(o,j){
+ const x=a=>225+a*1.83,y=b=>59-b*1.55,col=j?'#007966':'#345f9e',coords=o.path.map(p=>x(p[0])+','+y(p[1])).join(' ');
+ return '<div class="card '+(j?'green':'')+'"><small>'+(j?'参考顺序 · 离线重放':'实际顺序 · 模型指令')+'</small><h3>'+o.order+'</h3><svg viewBox="0 0 450 203">'+[-73,73].map((a,k)=>'<rect x="'+(x(a)-51)+'" y="15" width="102" height="88" rx="14" fill="#fff" stroke="#c4d5d9"/><text y="35" x="'+(x(a)-41)+'" font-weight="bold">'+('AB'[k])+'</text><rect x="'+(x(a)-34)+'" y="144" width="68" height="35" rx="6" fill="#d2e1e6"/>').join('')+
+ '<polyline points="'+coords+'" fill="none" stroke="'+col+'" stroke-width="3.8" opacity=".8"/><rect x="219" y="53" width="12" height="12" rx="3" fill="#183641"/><text x="225" y="42" font-size="12" text-anchor="middle">起点</text>'+
+ o.ends.map((p,i)=>'<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="11" fill="'+col+'" stroke="white" stroke-width="1.4"/><text x="'+x(p[0])+'" y="'+(y(p[1])+4.8)+'" text-anchor="middle" fill="white" font-size="14">'+(i+1)+'</text>').join('')+
+ '</svg><div class="row"><span class="val">'+o.tip_xy_mm.toFixed(1)+' mm</span><b>'+o.sim_s.toFixed(3)+' s</b></div><small>跨工位 '+o.switches+' 次　·　峰值 '+o.peak_N.toFixed(3)+' N　·　证据完整</small></div>'
+}
+const grouped=Object.entries(D.routes),agg=(which,key)=>grouped.reduce((sum,[k,r])=>sum+r[which][key],0)
+el('allsum').innerHTML='<table><tr><th>层级 / 题号 / 局</th><th>实际 mm</th><th>参考 mm</th><th>实际 s</th><th>参考 s</th></tr>'+grouped.map(([ref,o])=>'<tr><td>'+ref+'</td><td>'+o.original.tip_xy_mm.toFixed(1)+'</td><td>'+o.best.tip_xy_mm.toFixed(1)+'</td><td>'+o.original.sim_s.toFixed(3)+'</td><td>'+o.best.sim_s.toFixed(3)+'</td></tr>').join('')+'<tr><th>合计</th>'+['tip_xy_mm','sim_s'].map(k=>['original','best'].map(w=>'<th>'+agg(w,k).toFixed(2)+'</th>').join('')).join('')+'</tr></table><p class="small">8 局来自 4 题 × 2 层，每局 24 个排列。L3 使用相对坐标增量，换序会改变实际目标位置，未纳入该项比较。</p>'
+function change(){
+ const ref=el('route').value,o=D.routes[ref],a=o.original,b=o.best;
+ el('plots').innerHTML=plot(a,0)+plot(b,1);
+ el('delta').innerText=o.n+' / 24 种顺序取得同等证据。'+(a.order===b.order?'原顺序已是参考顺序。':'调整顺序可少走 '+(a.tip_xy_mm-b.tip_xy_mm).toFixed(1)+' mm（'+(100-100*b.tip_xy_mm/a.tip_xy_mm).toFixed(1)+'%），仿真用时减少 '+(a.sim_s-b.sim_s).toFixed(3)+' 秒。');
+ el('rank').innerHTML='<table><tr><th>顺序</th><th>仿真秒</th><th>水平路程 mm</th><th>峰值 N</th><th>等效</th></tr>'+o.candidates.map(r=>'<tr><td>'+r.order+(r.order===a.order?'　原始':'')+'</td><td>'+r.sim_s.toFixed(3)+'</td><td>'+r.tip_xy_mm.toFixed(1)+'</td><td>'+r.peak_N.toFixed(3)+'</td><td>'+(r.valid?'是':'否')+'</td></tr>').join('')+'</table>';
+ raw('pathraw',ref)
+}
+el('route').innerHTML=Object.keys(D.routes).map(k=>'<option value="'+k+'">'+k.slice(0,2)+'　'+k.slice(3,8)+'</option>').join('');el('route').onchange=change;change()
+el('liftbars').innerHTML=D.landing.map((o,i)=>'<div class="card '+(i?'':'green')+'"><small>'+(i?'对照 · 重放':'实际 · 模型指令')+'　ΔX = '+o.dx_mm+' mm</small><div class="val">'+o.error_final_mm+' mm</div><div class="bar"><i style="width:'+o.error_final_mm*50+'%"></i></div><small>最终落点误差　·　横轴上限 2 mm<br>横移结束时误差 '+o.error_after_shift_mm+' mm　·　峰值 '+o.peak_N+' N</small></div>').join('');
+el('effect').innerText='在这一次对照中，模型实际动作使最终落点误差减少 '+(D.landing[1].error_final_mm-D.landing[0].error_final_mm).toFixed(3)+' mm。两次都交付成功。';
+const labels=['称重','扫纹','按压'];
+el('book').innerHTML='<table><tr><th>盲码</th><th>质量 g</th><th>节距 mm</th><th>底垫</th></tr>'+Object.entries(D.book).sort().map(([k,v])=>'<tr><td>'+k+'</td><td>'+v[0]+'</td><td>'+v[1]+'</td><td>'+(v[2]==='S'?'软':'硬')+'</td></tr>').join('')+'</table>';
+function branch(j){
+ let groups={};for(let [k,row] of Object.entries(D.book))(groups[row[j]]??=[]).push(k);
+ let ok=true;let html=Object.entries(groups).map(([v,g])=>{let good=labels.filter((n,k)=>new Set(g.map(i=>D.book[i][k])).size===g.length);if(!good.length)ok=false;return '<p>'+({S:'软',H:'硬'}[v]||v)+' → '+g.sort().join('、')+'　'+(g.length===1?'可提交':good.length?'下一步'+good.join('或'):'再测一次无法保证区分')+'</p>'}).join('');
+ el('decision').innerHTML=html+'<p class="'+(ok?'accent':'bad')+'"><b>'+(ok?'每个分支都可解':'有分支存在超预算风险')+'</b></p>';
+ el('choose').innerHTML=labels.map((n,k)=>'<button onclick="branch('+k+')" class="'+(k===j?'on':'')+'">'+n+'</button>').join('')}
+branch(0);raw('liftraw','L3/D7-04/1');raw('planraw','L2/D5-03/1');raw('stopraw','L3/D7-03/2')
+</script></html>

@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MaterialSense V2 · 实验现场</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1920;color:#e2f0f4;font:14px/1.65 -apple-system,"PingFang SC",sans-serif}main{max-width:1420px;margin:auto;padding:29px 4vw}
+header,nav,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:29px;margin:5px 0 0;letter-spacing:-1px}b,a{color:#56e4c7}small{color:#8fa9ba}header,nav{padding-bottom:18px}nav{padding-top:15px}#line{background:#243843;border-radius:5px;overflow:hidden}#value{height:5px;background:#56e4c7;transition:width .4s}
+#deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:14px}article{border:1px solid #304450;border-radius:15px;padding:16px;background:#162731;min-width:0}article div{margin-top:9px}article img{width:49%;height:auto;border-radius:8px;aspect-ratio:1.6;object-fit:cover}article img+img{margin-left:2%}
+pre{padding:10px;font:12px/1.6 ui-monospace,monospace;background:#0c1a22;color:#afcddb;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px}
+summary{cursor:pointer;color:#92b7cd}h3{margin-top:30px}.row{border-top:1px solid #243a46;padding:8px 0;display:grid;grid-template-columns:140px 1fr 115px 70px;gap:10px}
+.fail{color:#ffbea8}#stamp{font-variant-numeric:tabular-nums}em{font-style:normal;color:#f6c572}footer{margin-top:22px;color:#81a4b6}
+@media(max-width:560px){.row{grid-template-columns:100px 1fr}.row span{font-size:12px}}
+</style><main><header><div><b>MATERIALSENSE　/　02</b><h1>主动触觉盲测　<span id="count"></span></h1></div><div id="stamp"></div></header>
+<div id="line"><div id="value"></div></div><nav id="stats"></nav>
+<div id="deck"></div><h3>最近完成的尝试</h3><div id="rec"></div>
+<footer>gpt-6.3-astra · high　/　Codex × uni-robot-agent × MuJoCo。每 3 秒更新。左图为开局相机，右图为最近一次腕图。只显示模型公开依据与动作。成绩以封存后的离线报告为准。</footer></main>
+<script>
+let tick, by=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function card(t){
+let s=t.steps.at(-1),pic=t.steps.filter(x=>x.jpg).at(-1),r=s?.reply||{},datum=['mass_g','hold_N','depth_mm','interval_mm','error_mm','answer','remaining'].filter(k=>r[k]!==undefined).map(k=>k+' '+r[k]).join(' · ');
+return '<article><div class="flex"><b>'+t.lvl+'　'+t.key+'　· 第 '+t.k+' 次</b><small>'+t.started+' 开始</small></div><div>'+(t.has_image?'<img src="'+t.path+'/board.jpg">':'')+(pic?'<img src="'+t.path+'/'+pic.jpg+'">':'')+'</div><small>步骤 '+t.steps.length+'　'+esc(s?.tool||'载入场景')+'　'+esc(r.status)+'</small><div>'+esc(s?.args?.basis)+'</div><div><em>'+esc(s?.args?.intent||'等待首个动作')+'</em></div><div><b>'+esc(datum)+'</b></div><details '+(by(t.path)?.open?'open':'')+' id="'+t.path+'"><summary>查看当步请求和反馈</summary><pre>'+esc(JSON.stringify(s||{},null,2))+'</pre></details></article>'}
+window.update=d=>{
+by('count').textContent=d.done+' / '+d.total;by('value').style.width=d.done/d.total*100+'%';
+by('stamp').innerHTML='<b>'+d.now+'</b>　已封存 '+d.attempts+' 次　'+d.tokens.toLocaleString()+' tokens';
+by('stats').innerHTML=Object.entries(d.stats).map(([l,r])=>'<span><b>'+l+'</b>　完成 '+r[0]+' 题　首过 '+r[1]+' 题</span>').join('');
+by('deck').innerHTML=d.live.map(card).join('')||(d.done===d.total?'<article>全部题目已结束。<a href="index.html">查看离线雷达图与回放</a></article>':'正在装载下一批场景');
+by('rec').innerHTML=d.recent.map(t=>'<div class="row"><span>'+t.lvl+'　'+t.key+'　#'+t.k+'</span><span class="'+(t.passed?'':'fail')+'">'+esc(t.reason)+'</span><span>'+t.tokens.toLocaleString()+' tokens</span><span>'+t.duration.toFixed(1)+' s</span></div>').join('');
+if(d.done===d.total)clearInterval(tick)
+}
+function poll(){let e=document.createElement('script');e.src='live.js?t='+Date.now();e.onload=()=>e.remove();document.body.append(e)}
+tick=setInterval(poll,3000);poll()
+</script></html>

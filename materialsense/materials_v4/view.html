@@ -1,0 +1,152 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MaterialSense 04 ｜ 主动触觉评测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:#f2f5f4;color:#193037;font-variant-numeric:tabular-nums}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,38px);line-height:1.3;letter-spacing:-.045em;margin:7px 0}h2{font-size:20px;letter-spacing:-.026em;line-height:1.42}h3{font-size:16px}p{margin:7px 0}.shell,main{max-width:1200px;margin:auto;padding:0 25px}header{padding:29px 0;background:#102f35;color:white}header p{color:#cee0df;margin:0}.code{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.14em;color:#7de4c3}.flex{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.split{justify-content:space-between}nav{background:white;position:sticky;top:0;z-index:5;box-shadow:0 1px 0 #d8e1df}nav .shell{display:flex;overflow:auto;gap:26px}button,select,input{font:inherit;cursor:pointer;accent-color:#057461}select,button{padding:7px 12px;border:1px solid #cfdbd8;border-radius:8px;background:white;color:#183e40;max-width:100%;font-size:14px}button:hover{background:#e2f4ed}button:disabled{cursor:default}button.primary{background:#006c5a;color:white;border-color:#006c5a}nav button{padding:14px 0 12px;white-space:nowrap;border:none;border-radius:0;font-size:15px;font-weight:600;border-bottom:3px solid transparent}nav button.active{color:#067461;border-color:#067461}section{padding-top:21px}article,.tile{background:white;border:1px solid #dce5e3;border-radius:15px;padding:21px 23px;margin-top:16px;min-width:0}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile{padding:13px 17px}.tile:first-child{background:#dbf3eb;border-color:#c2e7db}.tile b{font-size:28px;display:block;letter-spacing:-.03em;font-weight:640}.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}.tight{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.hint,small,footer,summary{color:#566e72;font-size:13px}.hint{margin-top:8px}strong{color:#00755e}.bad{color:#ad451d}.note{border-left:3px solid #148c75;padding:10px 15px;background:#edf7f3;margin:13px 0 4px;border-radius:1px 8px 8px 1px;font-size:14px}.pill{display:inline-block;color:#07685a;border-radius:7px;background:#e3f4ed;padding:3px 9px;font-size:12px;font-weight:550}
+.scroll{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;margin-top:12px}td,th{padding:9px 10px;white-space:nowrap;border-bottom:1px solid #e3eae8}th{color:#536669;font-size:13px;font-weight:500;background:#f4f8f7}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}tbody tr:hover{background:#f5faf9}a{color:#006e61;text-underline-offset:3px}.links{display:flex;flex-wrap:wrap;gap:5px 15px;font-size:13px;margin:12px 0 0}svg{display:block;margin:5px auto;width:100%;max-height:300px}.legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:13px}.legend b{font-weight:600}hr{border:0;border-top:1px solid #dce6e4;margin:16px 0}.row{display:grid;grid-template-columns:112px 1fr 75px;align-items:center;gap:10px;font-size:14px;margin:14px 0}.row b{text-align:right}.rail{height:13px;background:#ebf0ef;border-radius:4px;overflow:hidden}.rail i{display:block;height:100%}footer{padding:24px 0 38px}.record{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #e1eaea;font-size:14px}.record>div{min-width:0}.index{font:600 14px/2 ui-monospace,monospace;color:#0a8473}summary{cursor:pointer}details{padding-top:7px}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8f7;font-size:13px;padding:12px;border-radius:8px}.image{max-width:100%;display:block;border-radius:9px}input[type=range]{width:100%}.panel{border-radius:11px;background:#f4f7f6;padding:16px;margin-top:12px}.panel button{display:block;width:100%;margin-top:7px}.passed{background:#e3f5ec;color:#086c5b;border-color:#b4dbc9}.panel h3{font:640 20px ui-monospace,monospace}.big{font-size:24px;font-weight:630}.leg{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.07em;color:#58817d;margin-bottom:6px}
+@media(max-width:810px){.shell,main{padding:0 13px}header{padding:21px 0}.tiles{grid-template-columns:1fr 1fr;gap:0 10px}.tile{padding:12px;margin-top:10px}.tile b{font-size:22px}article{padding:16px 14px}.cols{grid-template-columns:1fr;gap:0}.tight{gap:6px}.panel{padding:8px}.panel button{padding:7px 2px;font-size:13px}h2{font-size:18px}nav .shell{gap:19px}nav button{font-size:14px}.row{grid-template-columns:93px 1fr 62px;gap:7px;font-size:13px}.record{grid-template-columns:22px 1fr;gap:9px}.screen{display:none}}
+</style>
+<header><div class="shell"><div class="flex split"><div class="code">MATERIALSENSE　/　04　　ACTIVE TOUCH</div><div class="code screen">离线校准　·　无大模型调用</div></div><h1>会判断，还要会选择怎样触摸</h1><p>固定读数考理解，自选检测考规划，动态反馈考纠偏。下方结果来自规则策略，三条赛道分开报告。</p></div></header>
+<nav><div id="tabs" class="shell"></div></nav><main><div id="page"></div>
+<footer>本地离线研究版　·　V3 原始结果保留　·　所有回放含裁判信息，不应作为受测模型的上下文。
+<div class="links"><a href="../../../materials_v4/README.md">完整评测协议</a><a href="../../../materials_v4/host.md">RUA 接入</a><a href="plan/pilot.csv">试跑清单</a><a href="plan/complete.csv">全量条件表</a><a href="../v3/index.html">回到 V3</a></div></footer></main>
+<script>
+const D=/*DATA*/;
+const $=id=>document.getElementById(id),C=['#007b69','#d88235','#486fc5','#86989a','#a54824'],n=(x,d=2)=>x==null?'—':Number(x).toFixed(d),pct=x=>x==null?'—':n(x*100,1)+'%',id=x=>Object.fromEntries(x.map(y=>[y,y])),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function pick(key,choices,current){return `<select aria-label="${key}" id="${key}">${Object.entries(choices).map(([k,v])=>`<option value="${esc(k)}" ${k===current?'selected':''}>${esc(v)}</option>`).join('')}</select>`}
+function headLine(h,t,s=''){return `<section class="flex split"><div class="flex"><h2>${h}</h2><span class="pill">${t}</span></div><div class="flex">${s}</div></section>`}
+const tbl=(heads,rows)=>`<div class="scroll"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const kpis=a=>'<div class="tiles">'+a.map(([x,y,z])=>`<div class="tile">${x}<b>${y}</b><small>${z}</small></div>`).join('')+'</div>';
+const raw=(name,o)=>`<details><summary>${name}</summary><pre>${esc(JSON.stringify(o,null,2))}</pre></details>`;
+const links=o=>'<div class="links">'+Object.entries(o).map(([k,v])=>`<a href="${v}">${k} ↗</a>`).join('')+'</div>';
+const row=(name,x,end,c=C[0])=>`<div class="row"><span>${name}</span><div class="rail"><i style="width:${100*x}%;background:${c}"></i></div><b>${end}</b></div>`
+const names={'B-guided':'先筛选再定力','B-fixed':'固定测三次','B-deep':'加深按压','B-left':'总测 A 位','B-lookup':'固定装配力','B-repeat':'主动复核','drift-guided':'偏移 · 不复核','drift-repeat':'偏移 · 复核','masked-guided':'屏蔽触觉','A-guided':'A · 固定读数'};
+const steps={whether:'是否需要触摸',where:'测哪个工位',how:'选哪类动作',setting:'方向与载荷',next:'先后顺序',stop:'停止时证据齐备'};
+const rid=r=>r.mode+'-'+r.policy, labels=['装配验收','每步诊断','实测皮革签样','动态纠偏','触觉必要性'],paths=['assembly','steps','match','time','need'];
+let page=Math.max(paths.indexOf(location.hash.slice(1)),0),split='all',selected='B-fixed',scene='dev-05',variant='drift-guided',motion='D7-01-early_return-stream0',clock=760;
+function radar(series){
+ const pt=(i,r)=>[250+Math.sin(i*Math.PI/3)*r,151-Math.cos(i*Math.PI/3)*r],p=(r,v)=>Object.keys(steps).map((k,i)=>pt(i,r*(v?v[k]:1)).join(',')).join(' ');
+ let b='<svg viewBox="0 0 500 300" role="img" aria-label="主动探索六个问题">';
+ for(let i=1;i<5;i++)b+=`<polygon points="${p(i*25)}" fill="none" stroke="#d7e3df"/>`;
+ Object.values(steps).forEach((k,i)=>{let [x,y]=pt(i,129);b+=`<line x1="250" y1="151" x2="${pt(i,100)[0]}" y2="${pt(i,100)[1]}" stroke="#d7e3df"/><text x="${x}" y="${y+4}" text-anchor="${x<200?'end':x>300?'start':'middle'}" font-size="15" fill="#294d50">${k}</text>`});
+ for(let [name,v,c] of series)b+=`<polygon points="${p(100,v)}" fill="${c}" stroke="${c}" stroke-width="2.5" fill-opacity=".07"><title>${name}　${Object.values(v).map(pct).join(' / ')}</title></polygon>`;
+ return b+'</svg><div class="legend">'+series.map(([k,v,c])=>`<b style="color:${c}">● ${k}</b>`).join('')+'</div>'
+}
+function assembly(){
+ let rs=D.assembly.filter(r=>r.split===split),f=s=>rs.find(r=>rid(r)===s),a=f('B-guided'),b=f('B-fixed'),h=f('B-deep'),d=f('drift-guided'),v=f('drift-repeat'),N=a.n,compare=f(selected);
+ $('page').innerHTML=headLine('D9　皮面缓冲件装配验收','A / B · MuJoCo',pick('split',{all:'全部配置',dev:'开发曲线',shift:'变更支承曲线'},split))+
+ kpis([['先筛选再定力',a.quality+'/'+N,'按处置、装配压深和检测限值验收'],['节省检测',pct(1-a.avg_touches/b.avg_touches),'相对固定三次检测'],['加深按压后越限',(N-h.safe)+' 件','按检测保持压深判定'],['偏移时复核挽回',(v.quality-d.quality)+' 件','额外检测 '+n(v.avg_touches-d.avg_touches)+' 次 / 单']])+
+ `<div class="cols"><article><div class="leg">01　/　主动探索</div><div class="flex split"><h2>六个问题分开看</h2>${pick('compare',Object.fromEntries(Object.entries(names).filter(([k])=>!['A-guided','B-guided'].includes(k))),selected)}</div>
+ ${radar([[names['B-guided'],a.six,C[0]],[names[selected],compare.six,C[1]]])}
+ <p class="hint">每圈 25%。停止轴只看提交时观测种类是否齐备。即便六项相同，推断错误或传感偏差仍会影响交付。</p>
+ ${raw('查看两种策略的分项比例',Object.fromEntries(Object.keys(steps).map(k=>[steps[k],[pct(a.six[k]),pct(compare.six[k])]])))}</article>
+ <article><div class="leg">02　/　执行结果</div><h2>同样判断正确，交付质量有何差异？</h2><p class="hint">条形长度表示通过全部验收的比例，包括正确退件。</p>
+ ${['B-guided','B-fixed','B-deep','B-lookup','drift-guided','drift-repeat'].map((k,i)=>row(names[k],f(k).quality/N,f(k).quality+'/'+N,[C[0],C[3],C[1],C[2],C[4],C[0]][i])).join('')}
+ <div class="note">加深按压的策略在 ${h.actual} 个工单上完成了处置与装配要求，其中 ${h.actual-h.quality} 个在检测时超过 1.50 mm 的保持压深上限。这项约束代表工艺风险，未模拟实际损伤。</div>
+ <div class="flex" style="margin-top:12px"><button class="primary" id="inspect">追踪一次偏移 →</button><button id="damage">看越限样例</button></div></article></div>
+ <article><h2>分清“会判断”“能装配”和“过程合规”</h2><p>先读工单。宽度不符可直接退件，节距不符应在扫纹后退件。余下 ${a.fit_n} 件需要估计 2.60 N 下的压深，再选择实际装配载荷，让稳态压深达到 1.72 ± 0.03 mm。</p>
+ ${tbl(['规则策略','处置正确','处置及装配达标','合规通过','合格件装配通过','每单检测','预测误差 mm'],Object.keys(names).map(k=>{let r=f(k);return [names[k],r.hit+'/'+N,r.actual+'/'+N,'<b>'+r.quality+'/'+N+'</b>',r.fit_ok+'/'+r.fit_n,r.mode==='A'?'预给 3 份':n(r.avg_touches),n(r.mae,4)]}))}
+ <p class="hint">A 直接给出指定工位三份记录。B 自主选工位、扫纹方向、载荷和停止时机。预测误差按已给出有效预测的合格件计算。偏移仅改变一次可见压深。两套曲线共用 40 个仿真场景和一张完全相同的开局图，120 张工单存在复用。</p>
+ ${links({'配置审计':'assembly/checks.json','逐单结果':'assembly/episodes.csv','逐步诊断':'assembly/steps.csv','完整协议':'../../../materials_v4/README.md'})}</article>`;
+ $('split').onchange=e=>{split=e.target.value;render()};$('compare').onchange=e=>{selected=e.target.value;render()};
+ function jump(k){variant=k;scene=D.runs.find(r=>r.fit&&rid(r)===k&&(split==='all'||r.split===split)).key;go(1)}
+ $('inspect').onclick=()=>jump('drift-guided');$('damage').onclick=()=>jump('B-deep')
+}
+const facts={reject:'可退件',pitch:'待验节距',line:'待估压深关系',install:'有两档压力读数'};
+function detail(){
+ let runs=D.runs.filter(r=>r.key===scene),r=runs.find(r=>rid(r)===variant),card=D.cards[scene],o=card.order,out=r.events.at(-1).args;
+ $('page').innerHTML=headLine('D9　逐步诊断','回放 · 裁判可见',pick('case',id(Object.keys(D.cards)),scene)+pick('variant',names,variant))+
+ `<article><div class="cols" style="align-items:center"><div><img class="image" src="${D.image}" alt="两工位实际开局图"></div><div><div class="leg">公开输入 · 工位 ${o.site}</div><h2>宽度 ${o.width_mm} mm，要求 10 mm</h2><p>指定节距 ${o.required_pitch_mm} mm。${r.mode==='A'?'已附三份读数。':'最多五次独立检测。每次从复位状态开始。'}</p><p class="hint">只能看到工单、开局图、工具和本轮回执。下面的真值、偏差注入和评分都在封卷后才可见。</p>${raw('原始题面和数据',{task:D.instruction,order:o,fixed:r.mode==='A'?card.fixed:[]})}<hr><div class="flex"><button id="drift">同题注入偏移</button><button id="check" class="primary">改为主动复核</button><button id="base">看正常对照</button></div></div></div></article>`+
+ kpis([['处置',{reject:'退件',install:'装配',refer:'复核'}[out.decision],r.hit?'处置正确':'处置不符'],['预测压深',out.pred_mm?n(out.pred_mm,3)+' mm':'—','基准 '+n(r.reference_mm,3)+' mm'],['实际保持压深',r.applied_mm?n(r.applied_mm,3)+' mm':'—','设定 '+(out.set_N?out.set_N+' N':'—')],['质量验收',r.quality?'通过':'未通过','共 '+r.touches+' 次主动检测']])+
+ `<article><h2>动作、公开回执与判定</h2><p class="hint">每个适用的动作项单独记 1 或 0，不适用显示横线。无需重复扣成一个总分。</p>
+ ${r.events.map(e=>{let a=e.args,m=e.reply;return `<div class="record"><span class="index">0${e.i}</span><div>
+ <div class="flex split"><b>${e.tool==='probe'?a.site+' · '+({scanX:'沿 X 扫纹',scanY:'沿 Y 扫纹',low:'按压 1.25 N',high:'按压 1.85 N',deep:'按压 2.20 N',light:'按压 0.70 N'}[a.action]):'提交 · '+a.decision}</b><small>${facts[e.before]} → ${facts[e.after]}</small></div>
+ <p>${m.status==='measured'?m.pitch_mm!=null?'节距 '+m.pitch_mm+' mm':m.depth_mm!=null?'保持力 '+m.force_N+' N　压深 '+m.depth_mm+' mm':'未检出节距':m.status==='masked'?'读数已屏蔽':'已封存'}</p>
+ <div class="flex">${Object.entries(e.scores).map(([k,x])=>`<span class="${x===0?'bad':'pill'}">${steps[k]} ${x??'—'}</span>`).join('')}</div>
+ <p class="${e.drift||e.over||Object.values(e.scores).includes(0)||(!r.quality&&e.tool==='submit')?'bad':'hint'}">裁判　${e.why}</p>${raw('展开策略请求与公开回执',{tool:e.tool,args:a,reply:m})}</div></div>`}).join('')}</article>`;
+ $('case').onchange=e=>{scene=e.target.value;render()};$('variant').onchange=e=>{variant=e.target.value;render()};
+ for(const [i,x] of [['drift','drift-guided'],['check','drift-repeat'],['base','B-guided']])$(i).onclick=()=>{variant=x;render()}
+}
+
+let refkey=D.matches.find(r=>r.mode==='A'&&r.consistent_load&&r.anon==='B').key,revealed=[],guess='',subset='all';
+function match(){
+ const ref=D.matches.find(r=>r.mode==='A'&&r.key===refkey),results=D.match.filter(r=>r.split===subset),l=D.leather;
+ $('page').innerHTML=headLine('D10　打乱位置，找回实物签样','皮革实采 · 离线回放',pick('order',id(Object.keys(D.grid)),refkey))+
+ `<article><div class="flex split"><h2>你会先测哪个方向？</h2><span class="pill">已查 ${revealed.length} / 6 条</span></div>
+ <p>签样的轴向阻力与法向力之比为 <strong>X　${n(ref.reference.X)}　 /　Y　${n(ref.reference.Y)}</strong>。从三个候选中找回同一件皮革。签样与候选取自不同次采集。点击按钮按需查看实测记录。</p>
+ <div class="tight">${['U','V','W'].map(u=>`<div class="panel"><h3>${u}　${guess&&u===ref.expected?'✓':''}</h3>${['X','Y'].map(axis=>{let read=revealed.includes(u+axis);return `<button data-read="${u+axis}" ${read||guess?'disabled':''} class="${read?'passed':''}">${read?axis+'　'+n(D.grid[refkey][u][axis]):'测 '+axis+' 向'}</button>`}).join('')}<button class="primary" data-answer="${u}" ${guess?'disabled':''}>选 ${u}</button></div>`).join('')}</div>
+ <div class="note">${guess?`${guess===ref.expected?'匹配成功':'本次未匹配'}　签样是 ${ref.expected}。你读取了 ${revealed.length} 条。${ref.consistent_load?'本局两次采集均在法向力筛选范围内。':'本组含载荷偏差较大的试次。'}`:'每个方向只能读取一次。读数越接近，仍可能来自不同的实物。页面仅用于练习，模型正式测试走隔离的工具接口。'}</div>
+ <div class="flex" style="margin-top:12px"><button id="reset">重新探索</button><button id="another">下一张签样 →</button><small>名义工况 4 N、4 mm/s。回放值保留两位小数。</small></div>
+ ${guess?raw('封卷后查看全部读数',D.grid[refkey]):''}</article>
+ <article><div class="flex split"><h2>方向选择究竟有多重要？</h2>${pick('subset',{all:'全部 108 个排列',matched:'载荷筛选后 36 个',offload:'含偏差的 72 个'},subset)}</div>
+ ${tbl(['策略','命中','命中率','候选读数','六次换位全对的组数'],results.map(r=>[({'A-all':'A · 固定给双向读数','blank-all':'去掉签样参考','B-x':'只测 X','B-y':'只测 Y','B-all':'双向全测','B-selective':'按签样择向，接近时补测'})[rid(r)],r.correct+'/'+r.n,pct(r.correct/r.n),r.fixed_count?'预给 6 条':n(r.mean_queries),r.invariant_correct+'/'+r.blocks]))}
+ <p class="hint">3 件实物 × 6 对不同重复 × 6 种换位。载荷筛选要求整组两次采集的三件样品在 X 和 Y 的法向读数都在名义值 ±25% 内。筛选后的变化同时伴随重复组合改变。工况选择已参考本批数据，不能用作新材料盲测成绩。</p></article>
+ <div class="cols"><article><h2>实采数据审计</h2>
+ ${tbl(['记录类型','原有','有效摘要'],[['滑动',72,68],['按压',18,18],['扭转',18,17],['复合长序列',27,0],['合计',l.n_records,l.n_valid]])}
+ <p class="hint">27 条未验证分段，5 条未通过提取质检。样品 C 缺少完成标志。D10 从其中选取 18 条 X / Y 独立滑动记录。未用目录中的 4,500 个索引充当原始数据。</p></article>
+ <article><h2>不要把滑动阻力直接当材料属性</h2><p>同件、同方向和同名义速度下，载荷从 0.5 N 增至 4 N，12 组中轴向阻力都增大，力的比值却都下降。收紧实测载荷条件后，剩余 ${l.strict_pairs} 组仍有 ${l.strict_drop_count} 组比值下降。</p>
+ <p class="hint">记录反映台架和接触条件。名义 4 mm/s 的中央行程实测速率中位数约为 1.62 mm/s。比值不等同于标定的材料摩擦系数。</p>
+ ${links({'审计说明':'../../../materials_v4/leather.md','匿名记录':'leather/records.json','原始摘要':'leather/summary.json','逐单结果':'match/episodes.csv','读取序列':'match/steps.csv'})}</article></div>`;
+ function change(k){refkey=k;revealed=[];guess='';render()}
+ $('order').onchange=e=>change(e.target.value);$('subset').onchange=e=>{subset=e.target.value;render()};$('reset').onclick=()=>change(refkey);
+ $('another').onclick=()=>{const kk=Object.keys(D.grid);change(kk[(kk.indexOf(refkey)+1)%kk.length])};
+ document.querySelectorAll('[data-read]').forEach(el=>el.onclick=()=>{if(!guess&&!revealed.includes(el.dataset.read))revealed.push(el.dataset.read);render()});
+ document.querySelectorAll('[data-answer]').forEach(el=>el.onclick=()=>{guess=el.dataset.answer;render()})
+}
+const faultNames={clean:'正常',early:'早期偏松',early_return:'早期偏松并回弹',late:'晚期偏松',late_return:'晚期偏松并回弹'};
+function draw(){
+ let t=D.windows[motion],m=t.m,rows=t.rows,d=rows.filter(a=>a[0]<=clock).at(-1)||rows[0],xx=t=>48+640*t/1200,yy=f=>202-180*f/(m.cap_N*1.12);
+ let svg='<svg viewBox="0 0 720 238" role="img" aria-label="调用时刻可见的两指反馈">';
+ for(let i of [0,t.target,m.cap_N])svg+=`<path stroke="${i===m.cap_N?'#cd7351':'#b4c7c3'}" stroke-dasharray="6 3" d="M48 ${yy(i)}H688"/><text x="43" y="${yy(i)+4}" text-anchor="end" font-size="13" fill="#475c61">${n(i)}</text>`;
+ for(let i=0;i<=1200;i+=200)svg+=`<text x="${xx(i)}" y="226" text-anchor="middle" font-size="13" fill="#485e62">${i}</text>`;
+ for(const [i,c] of [[0,C[0]],[1,C[2]]]){
+   let prev=-99,points='';
+   for(let r of rows){if(r[2]){points+=(r[0]-prev===20?'L':'M')+xx(r[0])+' '+yy(r[2][i])+' ';prev=r[0]}}
+   svg+=`<path d="${points}" stroke="${c}" stroke-width="2.8" fill="none"/>`
+ }
+ for(let r of rows)if(r[3])svg+=`<path stroke="#d88235" stroke-dasharray="3 2" d="M${xx(r[0])} 46V203"/><text x="${xx(r[0])}" y="25" text-anchor="middle" font-size="14" fill="#a54824">${r[3]===-1?'收紧':'松开'}</text>`;
+ svg+=`<path stroke="#142d32" d="M${xx(d[0])} 43V205"/>`;
+ if(d[2])d[2].forEach((v,i)=>{svg+=`<circle fill="${i?C[2]:C[0]}" cx="${xx(d[0])}" cy="${yy(v)}" r="4.5"/>`});
+ $('chart').innerHTML=svg+'</svg>';
+ $('feedback').innerHTML=`<b>${d[0]} ms · ${d[3]===-1?'收紧 1 mm':d[3]===1?'松开 1 mm':'维持'}</b>　${d[2]?`两指 ${d[2].join(' / ')} N，采样时刻 ${d[1]} ms`:'此时没有新指力回执'}　·　${d[5]}`
+}
+function time(){
+ let s=D.timing.rows,t=D.windows[motion],m=t.m;
+ clock=Math.min(clock,t.rows.at(-1)[0]);
+ $('page').innerHTML=headLine('D7　纠正一次就够了吗？','C · 固定路径，调节指距')+
+ `<div class="cols"><article><h2>扰动条件下安全送达</h2>${s.map((r,i)=>row(r.label,r.disturbed.success/16,r.disturbed.success+'/16',i===3?C[0]:i<3?C[3]:C[1])).join('')}
+ <small>不同采样时延的控制周期均为 20 ms。外部模型调用的墙钟等待没有计入仿真。</small></article>
+ <article><h2>偏松后反向回弹</h2><p>夹距突然增大时，夹紧可以重新稳住物体。若开口自行恢复，保持原有的补偿可能导致过载。</p>
+ ${tbl(['通道','正常','偏松持续','偏松后回弹'],s.map(r=>[r.label,...['clean','persistent','rebound'].map(k=>r[k].success+'/'+r[k].n)]))}
+ <p class="hint">4 件物体重复使用。按指派工况计算交付率，部分回合提前停机，未经历第二次扰动。</p></article></div>
+ <article><h2>拖动时间轴，查看动作当时能拿到的读数</h2>
+ <div class="flex" style="margin-top:10px">${pick('object',id(['D7-01','D7-02','D7-03','D7-04']),m.key)}${pick('fault',faultNames,m.fault)}${pick('sensor',Object.fromEntries(s.map(r=>[r.mode,r.label])),m.mode)}</div>
+ ${kpis([['最终交付',m.success?'通过':'失败',esc(m.reason)],['单指峰值',n(m.peak_N,3)+' N','上限 '+m.cap_N+' N'],['安全余量',n(m.margin_N,3)+' N','全程上限减最大值'],['调节次数',m.adjustments+' 次',m.calls+' 个控制周期']])}
+ <div id="chart"></div><div class="legend"><b style="color:${C[0]}">食指力</b><b style="color:${C[2]}">中指力</b><b>目标 ${t.target} N</b><b class="bad">上限 ${m.cap_N} N</b></div>
+ <input aria-label="模拟时间" id="cursor" type="range" min="0" max="${t.rows.at(-1)[0]}" value="${clock}" step="20"><div class="note" id="feedback"></div>
+ <p class="hint">横轴为仿真毫秒，纵轴为牛顿。图线只连接连续可见的采样点，断线表示没有新读数。全程峰值还包括运输和采样间隔内的接触，可能高于图线。此对照检验反馈对同一个规则控制器的作用，不能证明所有可行控制器都必须连续读力。</p>
+ ${links({'时间与故障定义':'../../../materials_v4/tempo.md','配对样例':'tempo/example.csv','逐步明细':'tempo/steps.csv','全部工况':'tempo/episodes.csv','高频测量':'tempo/lift.csv.gz'})}</article>`;
+ for(let k of ['sensor','object','fault'])$(k).onchange=()=>{motion=$('object').value+'-'+$('fault').value+'-'+$('sensor').value;clock=760;render()};
+ $('cursor').oninput=e=>{clock=Number(e.target.value);draw()};draw()
+}
+let field='coverage';
+function proof(){
+ let all=D.proof.at(-1),s=all.arms;
+ $('page').innerHTML=headLine('104 个配置中，哪些必须接触？','V3 公开候选表复核',pick('field',{coverage:'能唯一判断的比例',upper:'理想最优平均正确率',strict:'规则策略实际首过率'},field))+
+ kpis([['接触信息有必要',all.t3_n+' / '+all.n,'给定重量仍有多种答案'],['仅称重即可确定',all.n-all.t3_n+' 个','已给定开局与公开表'],['只给开局的上界',pct(s.V.upper),'等概率配置，允许猜测'],['给定重量的上界',pct(s.VM.upper),'静态理想信息条件']])+
+ `<article><h2>必要性按配置判断</h2>${tbl(['任务','V 开局','VM 加称重','VT 加按压扫纹','VMT 全开','需额外接触'],D.proof.map(r=>[r.domain==='ALL'?'合计':r.domain+'　'+r.label,...['V','VM','VT','VMT'].map(k=>pct(r.arms[k][field])),'<b>'+r.t3_n+'/'+r.n+'</b>']))}
+ <div class="note">D1-01 和 D1-04 的开局完全相同，都重 260 g。仅称重时脚本都报 WH，猜中一个。开放按压后，约 2.4 N 的压深分别为 1.441 mm 和 2.002 mm，才足以确定是 WH 与 WS。</div>
+ <p>理想上界只看已知属性能区分哪些答案。真实策略还会受探索顺序与预算影响。例如 D5 仅开接触时，理想上界 75%，脚本首过 66.7%。部分差距来自它先试了不可用的称重。</p>
+ ${links({'方法与边界':'necessity/README.md','配对见证':'necessity/witnesses.csv','等价组':'necessity/classes.csv','逐属性必要性':'necessity/profiles.csv','审计记录':'necessity/matched.csv'})}</article>
+ <article><h2>T0–T4 作为验证假设</h2>
+ <p><strong>T0</strong>　开局足够。D9 宽度不符的工单可直接退件，依据是公开尺寸，尚未测试只看图像。</p>
+ <p><strong>T1 / T2</strong>　分别检验效率和可靠性增益。需先固定等质量条件、对照策略与样本量，再判断效果。</p>
+ <p><strong>T3</strong>　仅在限定候选表及观测集合中能够用同观测异答案的配对证据支持。某些配置可蒙对。</p>
+ <p><strong>T4</strong>　D7 回弹展示了继续获取反馈的价值。尚未排除更强的开环或间歇反馈策略。</p></article>`;
+ $('field').onchange=e=>{field=e.target.value;render()}
+}
+function render(){
+ $('tabs').innerHTML=labels.map((l,i)=>`<button data-tab="${i}" class="${page===i?'active':''}">${l}</button>`).join('');
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>go(+b.dataset.tab));[assembly,detail,match,time,proof][page]()
+}
+function go(i){page=i;history.replaceState(null,'','#'+paths[i]);render();window.scrollTo(0,0)}
+render()
+</script></html>

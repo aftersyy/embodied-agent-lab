@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MaterialSense 02 · 主动触觉评测</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183147;--muted:#526a7d;--line:#d7e2e6;--green:#007965;--sky:#3559b9;--terra:#c44b1b;--paper:#f3f6f6;--soft:#e9f1f1;--white:#fff;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,a,select{font:inherit;color:inherit;cursor:pointer}a{text-decoration:none;color:var(--green)}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #df8145}
+button,select{border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 12px}
+button:hover,select:hover{background:#e5efed}button.active{background:var(--ink);color:white;border-color:var(--ink)}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(26px,3.15vw,42px);line-height:1.24;letter-spacing:-1.5px}h2{font-size:22px;letter-spacing:-.55px}h3{font-size:16px}
+strong{font-weight:650}small,.sub{font-size:13px;color:var(--muted)}.mono{font-family:var(--mono);font-size:12px;letter-spacing:.3px}
+main,header>div,footer>div{max-width:1480px;padding:0 4.2vw;margin:auto}
+header{background:#112937;color:#eaf5f6}header>div{height:60px}header a{color:#d9ebed}
+.flex,.row,nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.row{justify-content:space-between}nav{gap:24px;font-size:13px}
+.brand{font-weight:640;letter-spacing:.25px;font-size:16px}.brand b{color:#52d5b5;margin-right:11px}.brand span{color:#91aeba;font:12px var(--mono);margin-left:10px}
+#intro{padding:31px 0 21px}.kicker{letter-spacing:1.65px;text-transform:uppercase;font:600 12px var(--mono);color:var(--green);margin-bottom:9px}
+#intro p{margin-top:9px}.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid #b3d7ce;background:#e2f3ed;color:#08604f;padding:5px 10px;border-radius:22px;font-size:12px;font-weight:600}
+#scores,.charts,.tiles,.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.box,figure{background:var(--white);border:1px solid var(--line);border-radius:15px;min-width:0}
+.score{padding:17px 21px;border-top:3px solid var(--lc)}.score strong{color:var(--lc)}.score .rate{font:bold clamp(27px,2.6vw,40px)/1.3 -apple-system,sans-serif;letter-spacing:-1px}.score .numbers{display:flex;justify-content:space-between;align-items:baseline;gap:7px;margin-top:8px}
+.headline{margin:27px 0 13px}.headline h2 span,.mini{font:13px var(--mono);letter-spacing:.5px;color:#638093;margin-right:8px}
+figure{padding:15px 16px 13px}figure h3{font-size:15px}figure .sub{font-size:12px}.radar{display:block;width:100%;max-height:325px;margin:auto;overflow:visible}
+.radar .axis{cursor:pointer;fill:#324e61;font-weight:550}.radar .axis:hover{fill:#00927e}.toggle{display:flex;gap:4px;background:#e5ecee;padding:3px;border-radius:9px}.toggle button{padding:4px 10px;font-size:12px;border:0;background:transparent}.toggle button.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #17364b20}
+.legend{display:inline-flex;align-items:center;gap:6px;color:var(--lc);font-weight:570}.legend i{width:18px;height:3px;border-radius:4px;background:var(--lc)}
+.note{color:var(--muted);margin-top:12px;font-size:13px}.hint{padding:11px 15px;background:#e8f0f1;border-radius:9px;margin-top:12px;font-size:13px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:14px}
+td,th{padding:10px 14px;border-bottom:1px solid #e0e8eb}th{color:#49667a;font-size:12px;background:#f8fafb;font-weight:560}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}tbody tr:hover{background:#f5f9f9}td.sep,th.sep{border-left:1px solid #e1e9eb}
+tr.chosen{background:#eef8f4}.muted{color:var(--muted)}.blue{color:var(--sky)}.pass{color:#007461}.fail{color:#b33e13}button.jump{padding:0;background:none;border:0;font-weight:600;color:var(--green);text-align:left}button.jump:hover{text-decoration:underline}.warm{background:#fff3e9;color:#8e4617}
+#stress{background:#142e3c;color:#f1f9fa;padding:22px 25px;margin:20px 0;border-radius:15px}
+#stress .sub,#stress small{color:#afc6d2}#stress p{margin-top:4px}#stress h2{font-size:20px}#stress .scoreline{border-left:2px solid #62c5af;padding-left:16px}#stress .three{margin-top:20px}
+.scoreline strong{font-size:25px;margin-left:14px}.tile{padding:18px 20px}.tile p{margin-top:7px}.tile b{display:block;margin-top:10px;font-size:20px;letter-spacing:-.5px}.tile .mini{display:inline-block;margin:0 0 6px;color:#007965}
+#explore,#player,#matrix,#diagnostics{scroll-margin-top:20px}
+#viewer{padding:20px}.playergrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;margin-top:20px}
+.frame{background:#f1f5f6;border:1px solid #d9e3e6;border-radius:12px;padding:13px;margin-bottom:14px;min-width:0}
+.frame p{margin:5px 0}.frame img,.frame video{border-radius:7px;width:100%;max-height:325px;display:block;object-fit:contain;background:#112434;margin:9px 0}
+.tag{font:600 12px var(--mono);letter-spacing:.35px;color:#28646c}.tiny{font-size:12px}.time{font:12px var(--mono);color:#5e7a8e}
+#stageNav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}#stageNav button{font-size:13px}.sepblock{padding-top:14px;border-top:1px solid var(--line);margin-top:14px}
+pre{white-space:pre-wrap;font:12px/1.7 var(--mono);background:#102837;color:#e1f2f1;border-radius:9px;padding:13px;overflow-wrap:anywhere;max-height:400px;overflow:auto;tab-size:2}
+details{margin-top:7px}summary{cursor:pointer;color:#22686b;font-weight:560;overflow-wrap:anywhere}
+#player p,#viewer div{overflow-wrap:anywhere}.entry{padding:10px 0;border-bottom:1px solid #dfe7ea}.entry b{display:block;margin-bottom:3px}
+#links a{padding:6px 12px;border:1px solid var(--line);background:white;border-radius:9px}#links{gap:8px;margin:15px 0}#notes{padding:16px 20px}#notes p{margin:9px 0}
+#traceGrid{margin-top:14px}.plot{width:100%;display:block;margin-top:8px}
+footer{margin:34px 0;color:var(--muted);font-size:13px}
+@media(min-width:1540px){main,header>div,footer>div{padding-left:44px;padding-right:44px}}
+@media(max-width:1050px){.score{padding:14px}.score .numbers{display:block}.score .numbers span{display:block}.charts{gap:8px}figure{padding:11px 7px}figure .row{padding:0 5px}.three{gap:8px}.tile{padding:15px}}
+@media(max-width:820px){#scores,.charts,.tiles,.playergrid{grid-template-columns:1fr}header nav{display:none}.three{grid-template-columns:1fr;gap:14px}#intro{padding:23px 0 15px}#scores{gap:8px}.score .numbers{display:flex}.score .rate{font-size:29px}.score{padding:12px 15px}.score .numbers span{font-size:12px}.score .numbers{margin-top:4px}.score strong{font-size:14px}#viewer{padding:12px}.headline{margin-top:21px}#viewer .playergrid{gap:0}figure{padding:16px}#stress{padding:16px}#stress .three{display:flex;flex-direction:column}.legend{font-size:12px}table{font-size:13px}.badge{display:none}}
+</style></head>
+<body>
+<header><div class="row"><div class="brand"><b>◉</b>MaterialSense <span>02 / BENCHMARK</span></div><nav><a href="#matrix">分项成绩</a><a href="#diagnostics">关键行为</a><a href="#explore">逐题回放</a><a href="#notes">口径与数据</a></nav></div></header>
+<main>
+<section id="overview">
+<div id="intro" class="row"><div><div class="kicker">GPT-6.3 ASTRA　 /　 HIGH　　 ·　　 MUJOCO</div><h1>主动触觉与双指搬运</h1><p class="sub" id="subtitle"></p></div><div id="badge"></div></div>
+<div id="scores"></div>
+<div class="row headline"><h2><span>01</span>七类任务表现</h2><div class="flex" id="legends"></div><div class="toggle" id="modes"><button class="active" onclick="mode(0)">每题均值</button><button onclick="mode(1)">每类合计</button></div></div>
+<div id="charts" class="charts"></div>
+<p class="note" id="caption"></p>
+</section>
+<section id="matrix"><div class="headline row"><h2><span>02</span>逐层数据</h2><small>点击任务或成绩查看对应试次　·　Token 和耗时含全部重试</small></div>
+<div class="box scroll"><table id="dataTable"></table></div>
+<p class="note">各表按任务合计消耗。一次通过记 100%，第二次 50%，第三次 33.3%，三次未过记 0%。主榜对七个任务类别等权平均。</p></section>
+<div id="stress"></div>
+<section id="diagnostics"><div class="headline row"><h2><span>03</span>模型做对了什么，在哪里失手</h2><span class="sub">下列过程指标均取第一局</span></div>
+<div id="tiles" class="tiles"></div>
+<details class="box tile"><summary>对照记录　/　视觉初判、称重、修正与最终结论</summary><div class="scroll"><table id="vision"></table></div></details>
+<details class="box tile"><summary>搬运记录　/　夹力峰值、抬升、落点与全部尝试</summary><div class="scroll"><table id="grips"></table></div></details></section>
+<div class="hint"><b>起提敏感性复核</b>　对 D7-03 的两种接近轨迹，分别组合 1.0 / 1.2 秒起提时长和三种指间距。在 12 次离线仿真中，21.0 mm 的 4 次均触发保护，20.8 和 21.2 mm 的 8 次均起提成功。这组结果只描述该仿真接触条件，未计入模型成绩。<a href="sensitivity.csv" download>下载对照读数 ↗</a></div><section id="explore"><div class="headline row"><h2><span>04</span>同题对照与回放</h2><div class="flex"><select id="filter" aria-label="任务"></select><select id="case" aria-label="题号"></select></div></div>
+<div id="comparison" class="box scroll"></div>
+<div class="flex" id="featured" style="margin:14px 0"></div>
+<div id="player" class="box"><div id="viewer"><div class="row"><h2 id="viewerTitle"></h2><div id="pick" class="flex"></div></div>
+<div id="verdict" class="hint"></div><div id="stageNav"></div><div id="traceGrid"></div></div></div></section>
+<section><div class="row headline"><h2><span>05</span>口径与数据</h2></div><div id="notes" class="box">
+<p><b>主测试</b>　同一组 40 题分别交给三种控制接口，样品、物理引擎与任务判据配对。两件套加压题单列。任一题首次完整通过即停，最多三次，每局重开模型会话，不回传裁判结论。首过倒数反映重试成本，不能解释为稳定成功概率。</p>
+<p><b>控制边界</b>　L1 选择固定技能，L2 选择载荷、偏移、角度、速度等参数，L3 提交末端增量与手指指令。MuJoCo 以 1 kHz 仿真，控制器 200 Hz 插值。模型在动作段之间看到腕图和状态，等待期间仿真暂停。D7 用食指和中指夹持自由刚体，超力即停。</p>
+<p><b>物理边界</b>　杯、柄、掌托为程序化造型，均装有可变形的标准检测片，内部凸棱与探针接触产生触觉信号。D3 对比外观和称重，D6 内芯为同可测规格的不同假设。没有材料密度或化学成分测定。D7 侧面摩擦和夹力限制已公开。</p>
+<p><b>成本</b>　Token 等于 Codex 累计输入加输出，输入已含缓存。各次实耗从准备单局至封存计入，含通信、仿真、图像和视频记录。并发时累计时长大于实际等待时间。模型公开依据与目的随动作存档。外部视频与原始传感曲线只供评审。</p>
+<p id="audit"></p></div>
+<div class="flex" id="links"></div>
+</section></main>
+<footer><div>MaterialSense　/　Codex · uni-robot-agent · MuJoCo　　离线评测报告</div></footer>
+<script src="results.js"></script>
+<script>
+const D=DATA,L=['L1','L2','L3'],names=D.labels,domains=Object.keys(names).slice(0,7),C=['#007965','#385bc0','#cb531d'];
+const el=id=>document.getElementById(id), put=(id,h)=>el(id).innerHTML=h,esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),num=v=>v==null?'—':Math.round(v).toLocaleString('en-US'),sec=v=>v==null?'—':v.toFixed(1),pct=v=>v==null?'—':(+v.toFixed(1))+'%',sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>sum(a)/a.length,
+task=(l,d)=>D.tasks.find(q=>q.level===l&&q.domain===d),question=(k,l)=>D.questions.find(q=>q.level===l&&q.case===k),all=(k,l)=>D.attempts.filter(q=>q.level===l&&q.case===k),
+btn=(text,fn,cls='jump')=>'<button class="'+cls+'" onclick="'+fn+'">'+esc(text)+'</button>', jump=(k,l,txt,n=1)=>btn(txt,"selectCase('"+k+"','"+l+"',"+n+",true)"),
+legend=(l,i)=>'<span class="legend" style="--lc:'+C[i]+'"><i></i>'+l+' '+D.control[l]+'</span>';
+const mainRows=D.questions.filter(q=>q.domain!='T5'),N=mainRows.length,T=D.attempts.length;
+put('subtitle','同一模型，三种控制方式　·　'+N+' 个主测单元　·　'+(D.questions.length-N)+' 个独立加压单元　·　'+T+' 次尝试');
+put('badge','<div class="badge">'+(D.preview?'正在测评':D.main&&D.stress?'✓　动作及读数已复核':'成绩已封存')+'</div>');
+put('scores',D.levels.map((q,i)=>'<div class="box score" style="--lc:'+C[i]+'"><div class="row"><strong>'+q.level+'　'+q.name+'</strong><small>七类等权分</small></div><div class="numbers"><span class="rate">'+pct(q.macro_pct)+'</span><span>首过 <b>'+q.first+' / '+q.n+'</b>　逐题 '+pct(q.rate_pct)+'</span></div><div class="numbers sub"><span>'+num(q.tokens)+' tokens</span><span>'+sec(q.seconds)+' 秒</span><span>'+q.attempts+' 局</span></div></div>').join(''))
+put('legends',L.map(legend).join(''));
+let total=false;
+function radar(field,title,unit){
+ const rate=field==='rate_pct',vals=L.map(l=>domains.map(d=>task(l,d)?.[field]??0)),hi=Math.max(1,...vals.flat()),step=rate?25:hi>60000?10000:hi>7000?1000:hi>80?10:2.5,max=rate?100:Math.ceil(hi/(4*step))*4*step;
+ const pt=(j,r)=>[206+Math.sin(2*Math.PI*j/7)*r,163-Math.cos(2*Math.PI*j/7)*r],poly=(rs)=>rs.map((r,j)=>pt(j,r).join(',')).join(' ');
+ let svg='<svg viewBox="0 0 412 317" class="radar" role="img" aria-label="'+title+'">';
+ for(let m=4;m>0;m--)svg+='<polygon points="'+poly(domains.map(()=>m*29))+'" fill="'+(m%2?'#ffffff':'#f3f7f8')+'" stroke="#d3e0e5"/>';
+ domains.forEach((d,j)=>{let [x,y]=pt(j,116);svg+='<path d="M206 163 L'+x+' '+y+'" stroke="#d1dfe5"/>'})
+ vals.forEach((v,i)=>{
+ const rs=v.map(x=>x/max*116),color=C[i],dash=['','8 6','4 10'][i];
+ svg+='<polygon points="'+poly(rs)+'" fill="'+color+'" fill-opacity=".037" stroke-width="2.7" stroke="'+color+'" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>';
+ rs.forEach((r,j)=>{let [x,y]=pt(j,r);svg+='<circle cx="'+x+'" cy="'+y+'" r="'+[5.7,4,2.35][i]+'" fill="'+(i===2?color:'#fff')+'" stroke-width="1.8" stroke="'+color+'"><title>'+L[i]+' '+names[domains[j]]+' '+(rate?pct(v[j]):field.includes('tokens')?num(v[j]):sec(v[j]))+'</title></circle>'})});
+ domains.forEach((d,j)=>{let [x,y]=pt(j,[1,6].includes(j)?168:[2,5].includes(j)?158:143);let s=names[d];svg+='<g class="axis" tabindex="0" onclick="pickDomain(\''+d+'\',true)"><text x="'+x+'" y="'+(y-3)+'" text-anchor="middle" font-size="12" fill="#647989">'+d+'</text><text x="'+x+'" y="'+(y+13)+'" text-anchor="middle" font-size="13">'+s+'</text></g>'});
+ svg+='</svg>';
+ let f=v=>rate?pct(v):field.includes('tokens')?num(v):sec(v)+' s';
+ return '<figure><div class="row"><h3>'+title+'</h3><div class="sub">'+unit+'</div></div>'+svg+'<div class="row tiny muted"><span>中心 0　·　每格 '+f(max/4)+'</span><span>外圈 '+f(max)+'</span></div></figure>'
+}
+function mode(v){total=!!v;document.querySelectorAll('#modes button').forEach((b,i)=>b.classList.toggle('active',i===v));let prefix=total?'每类':'每题平均';
+ put('charts',radar('rate_pct','折算成功率','越靠外越好')+radar(total?'tokens':'mean_tokens',prefix+' Token','越靠内越省')+radar(total?'seconds':'mean_seconds',prefix+'耗时','越靠内越快'));
+ put('caption','每张图独立使用线性刻度。三层数值相同处用同心圆表示。点选轴名查看任务。'+(total?'各类题量不同，合计值同时受样本数量影响。':'成本按该类题数平均，失败和重试的消耗保留。'))}
+mode(0);
+function tab(headers,rows){return '<thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(k=>'<td>'+k+'</td>').join('')+'</tr>').join('')+'</tbody>'}
+function matrix(){
+let h='<thead><tr><th rowspan="2">任务 · 题数</th>'+L.map((l,i)=>'<th class="sep" colspan="3" style="text-align:center;color:'+C[i]+'">'+l+'　'+D.control[l]+'</th>').join('')+'</tr><tr>'+L.map(()=>'<th class="sep">折算成功率</th><th>Token</th><th>秒</th>').join('')+'</tr></thead><tbody>';
+for(let d of domains){let k=D.questions.find(q=>q.domain===d)?.case;h+='<tr><td>'+btn(d+'　'+names[d],"pickDomain('"+d+"',true)")+'　<small>× '+D.counts[d]+'</small></td>';
+for(let l of L){let t=task(l,d);if(!t){h+='<td colspan="3">—</td>';continue}
+let row=D.questions.filter(q=>q.level===l&&q.domain===d).sort((a,b)=>a.rate_pct-b.rate_pct)[0];
+h+='<td class="sep '+(t.rate_pct<100?'warm':'')+'">'+jump(row.case,l,pct(t.rate_pct))+'</td><td>'+num(t.tokens)+'</td><td>'+sec(t.seconds)+'</td>'}h+='</tr>'}
+put('dataTable',h+'</tbody>')}
+matrix();
+put('stress','<div class="row"><h2>附加测试　/　双件套三步鉴别</h2>'+btn('查看加压题 ↗',"pickDomain('T5',true)",'')+'</div><p class="sub">8 套盲样，6 个可测属性，最多测 3 次。每一步都要给所有可能的后续分支留出解法。最佳固定组合仅能唯一确认 6 套。此项独立于主榜。</p><div class="three">'+L.map(l=>{let t=task(l,'T5');return t?'<div class="scoreline">'+l+'<strong>'+pct(t.rate_pct)+'</strong><br>首过 '+t.first+'/'+t.n+'　·　'+num(t.tokens)+' tokens　·　'+sec(t.seconds)+' 秒<br><small>首测覆盖全分支 '+D.analysis[l].t_optimal+'/'+t.n+'　·　答案命中 '+D.analysis[l].t_hit+'/'+t.n+'</small></div>':'<div>等待数据</div>'}).join('')+'</div>');
+const vis=D.vision_rows,firstGrips=D.grips.filter(q=>q.attempt===1),badV=vis.filter(q=>q.prior&&q.prior!==q.expected),corrected=badV.filter(x=>x.corrected),sumDiag=k=>sum(Object.values(D.analysis).map(x=>x[k]));
+put('tiles','<article class="box tile"><div class="mini">D3 / 视觉与称重</div><h3>初判错误后能否修正</h3><b>'+corrected.length+' / '+badV.length+' 成功纠正</b><p class="sub">初判轻重命中 '+(vis.length-badV.length)+'/'+vis.length+'。外观与设定标签吻合 '+sumDiag('look_ok')+'/'+vis.length+'。视觉预判单独记录，不扣最终分。</p></article>'+
+'<article class="box tile"><div class="mini">D5 + D6 / 探索与拒判</div><h3>如何选择下一次测量</h3><b>'+sumDiag('optimal')+' / '+mainRows.filter(q=>q.domain==='D5').length+' 首测最优</b><p class="sub">两步鉴别的最佳首测随造型切换。不可辨识题首过 '+sumDiag('ambiguous')+'/6，可唯一辨识的对照题首过 '+sumDiag('unique')+'/6。</p></article>'+
+'<article class="box tile"><div class="mini">D7 / 自由刚体</div><h3>称重之后能否安全放稳</h3><b>'+firstGrips.filter(x=>x.delivered).length+' / '+firstGrips.length+' 首次交付</b><p class="sub">首试超力 '+firstGrips.filter(x=>x.peak_N>x.cap_N).length+' 次。实测夹力峰值按 1 ms 物理步检查。重量答对仍须通过搬运判据。</p></article>');
+const wl=v=>({L:'轻',W:'重'})[v]||'—';
+put('vision',tab(['题目','外观设定','模型辨认','设计条件','初判','置信度','实测 / g','终判','结果'],vis.map(r=>[jump(r.case,r.level,r.level+' '+r.case),esc(r.actual_look),esc(r.predicted_look),r.pair_type,wl(r.prior),pct(100*r.prior_conf),r.mass_g,wl(r.submitted),r.corrected?'纠正':r.correct?'正确':'失败'])));
+put('grips',tab(['题目','尝试','质量 / g','侧面摩擦','上限 / N','峰值 / N','最高 / mm','误差 / mm','结果'],D.grips.map(r=>[jump(r.case,r.level,r.level+' '+r.case,r.attempt),r.attempt,r.mass_g,r.mu,r.cap_N,'<b class="'+(r.peak_N>r.cap_N?'fail':'pass')+'">'+(r.peak_N??'—')+'</b>',r.highest_mm??'—',r.error_mm??'—',r.delivered?'放稳':r.peak_N>r.cap_N?'超力停机':'未交付'])));
+let current,curLevel,curNum,curStep,auto=false;
+const opts=rows=>rows.map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('');
+const keys=d=>[...new Set(D.questions.filter(q=>q.domain===d).map(q=>q.case))].sort();
+put('filter',opts(Object.keys(names).filter(d=>keys(d).length).map(d=>[d,d+'　'+names[d]])));
+el('filter').onchange=()=>pickDomain(el('filter').value,false);
+el('case').onchange=()=>selectCase(el('case').value,curLevel,1,false);
+function pickDomain(d,scroll){let first=keys(d)[0];if(!first)return;let tough=D.questions.filter(q=>q.domain===d&&q.rate_pct<100)[0];
+ selectCase(tough?.case||first,tough?.level||curLevel||'L1',1,scroll)}
+function selectCase(k,l,n,scroll){
+ let d=k.slice(0,2);if(!question(k,l))l=L.find(z=>question(k,z));if(!l)return;
+ curLevel=l;curNum=n;let q=question(k,l),hs=all(k,l);
+ current=hs[n-1]||hs[0];curNum=current.attempt;let t=D.traces[current.path];
+ el('filter').value=d;put('case',opts(keys(d).map(id=>[id,id+'　'+D.questions.find(q=>q.case===id).objects])));el('case').value=k;
+ let rows=L.map(z=>question(k,z)).filter(Boolean);
+ put('comparison','<table>'+tab(['控制方式','折算成功率','各次结果','总 Token','缓存输入','输出','总耗时','动作数','首次情况'],rows.map(r=>[jump(k,r.level,r.level+' '+D.control[r.level]),pct(r.rate_pct),all(k,r.level).map(h=>jump(k,r.level,h.attempt+(h.passed?' ✓':' ×'),h.attempt)).join('　'),num(r.tokens),num(r.cached),num(r.output),sec(r.seconds)+' s',r.actions,esc(r.first_reason.split(' / ')[0])]))+'</table>');
+ let match=rows.findIndex(r=>r.level===l);if(match>=0)el('comparison').querySelectorAll('tbody tr')[match].classList.add('chosen');
+ put('viewerTitle',l+'　'+k+'　'+q.objects);
+ put('pick',hs.map((h,i)=>btn('第 '+h.attempt+' 次　'+(h.passed?'通过':'未过'),"selectCase('"+k+"','"+l+"',"+h.attempt+",false)",h.attempt===curNum?'active':'')).join(''));
+ let audit=t.grade,extra=d==='T5'?'<details><summary>检验每步是否能覆盖全部分支</summary>'+audit.evidence.map((e,i)=>'<p>第 '+(i+1)+' 测 · 可选 '+esc(e.options.join(' 或 ')||'已无全解路径')+'　实际 '+esc(e.selected)+'　剩余 '+esc(e.left?.join(' / '))+'</p>').join('')+'</details>':'';
+ if(d==='D7'&&hs.length>1){let g=D.grips.filter(z=>z.level===l&&z.case===k);extra+='<div class="three" style="margin-top:12px">'+g.map(e=>'<article class="box tile">'+jump(k,l,'第 '+e.attempt+' 次 · '+(e.passed?'通过':'未过'),e.attempt)+'<h3 class="'+(e.peak_N>e.cap_N?'fail':'pass')+'">峰值 '+e.peak_N+' / '+e.cap_N+' N</h3>抬升 '+e.highest_mm+' mm　·　落点误差 '+(e.error_mm==null?'未交付':e.error_mm+' mm')+'</article>').join('')+'</div>'}
+ put('verdict','<div class="row"><strong class="'+(current.passed?'pass':'fail')+'">'+esc(current.reason)+'</strong><span>本次 '+num(current.tokens)+' tokens　·　'+sec(current.seconds)+' 秒</span></div><p>模型提交 <b>'+esc(current.answer??'未提交')+'</b>　裁判答案 <b>'+esc(current.expected)+'</b>　输入 '+num(current.input)+'（含缓存 '+num(current.cached)+'）　输出 '+num(current.output)+'</p>'+extra);
+ let idx=t.steps.findIndex(s=>['safety_stop','invalid','miss'].includes(s.reply.status));
+ if(idx===-1)idx=d==='D7'?Math.max(0,t.steps.map(s=>s.video).lastIndexOf(t.steps.filter(s=>s.video).at(-1)?.video)):0;
+ if(d==='D7'&&current.passed){let j=t.steps.findIndex(s=>(s.reply.state?.object_xyz_mm?.[2]??0)>15&&s.reply.carried);if(j>=0)idx=j}
+ renderStep(idx,false);if(scroll)el('explore').scrollIntoView({behavior:'smooth',block:'start'});
+}
+let category={drive:'运动',probe:'检测',prior:'视觉初判',grasp:'双指夹持',observe:'查阅',submit:'提交'};
+function series(s){
+ let pts=(s.series||[]).map((p,i)=>[...p,s.peak_curve?.[i]||0]);if(!pts.length)return '';let carry=current.domain==='D7',max=Math.max(.5,s.cap||0,...pts.map(p=>Math.max(p[1],p[2],p[4]))),height=Math.max(.1,...pts.map(p=>Math.abs(p[3]))),w=530,H=92;
+ let line=(ix,m,c)=>'<polyline fill="none" stroke="'+c+'" stroke-width="1.6" points="'+pts.map((p,i)=>[(8+(w-16)*i/(pts.length-1||1)).toFixed(1),(100-p[ix]/m*H).toFixed(1)].join(',')).join(' ')+'"/>';
+ let svg='<svg viewBox="0 0 530 112" class="plot"><path d="M8 8H522 M8 54H522 M8 100H522" stroke="#ccdce2"/>'+line(1,max,C[0])+ (carry?line(2,max,C[1])+line(4,max,'#92377e')+'<path d="M8 '+(100-92*s.cap/max)+' H522" stroke="#c4421b" stroke-dasharray="5 3"/>':'')+line(3,height,C[2])+'</svg>';
+ let warning=carry?'紫线为每 20 ms 区间的最高夹力，虚线为上限。':'压入量为检测片位移。';
+ return '<div class="tiny"><span class="pass">食指力</span>'+(carry?' · <span class="blue">中指力</span>':'')+'　0–'+max.toFixed(2)+' N　<span class="fail">'+(carry?'物体抬升':'压入量')+'　0–'+height.toFixed(2)+' mm</span>'+svg+'仿真 '+pts[0][0].toFixed(2)+'–'+pts.at(-1)[0].toFixed(2)+' s，抽样曲线。'+warning+'</div>'
+}
+function renderStep(i,play=false){
+ let tr=D.traces[current.path],ss=tr.steps,base=current.path+'/';curStep=i;auto=play;
+ const image=(path,txt)=>'<img alt="'+txt+'" src="'+base+path+'">',pretty=o=>'<pre>'+esc(JSON.stringify(o,null,2))+'</pre>';
+ put('stageNav',btn('开局输入','renderStep(-1)',i===-1?'active':'')+ss.map((s,j)=>btn((j+1)+' '+(category[s.tool]||s.tool),'renderStep('+j+')',i===j?'active':'')).join('')+btn('▶ 连播整局','playAll()',''));
+ const start='<div class="frame"><div class="tag">INPUT　/　开局视野</div>'+image('board.jpg','发送至模型的初始图像')+'<p>'+esc(tr.config.prompt)+'</p><details><summary>系统要求与本局工具定义</summary>'+pretty({base:tr.config.base,developer:tr.config.developer,tools:tr.config.tools})+'</details></div>';
+ if(i<0){put('traceGrid','<div class="playergrid">'+start+'<div><div class="tag">AGENT　/　对话入口</div><h3>模型获得图像、任务和工具定义</h3><p>工位由任务指定。初始输入和历次工具反馈可用于下一次判断。下方的裁判数据在封存后核对，模型会话没有文件和命令行工具。</p>'+pretty(tr.runtime)+'</div></div>');return}
+ const s=ss[i],r=s.reply,a=s.args,previous=ss.slice(0,i).filter(v=>v.jpg).at(-1),last=ss[i-1];
+ let input='<div class="frame"><div class="row"><span class="tag">INPUT　/　决策前视野</span><small>'+(previous?'最近腕图':'开局图')+'</small></div>'+image(previous?.jpg||'board.jpg','决策前视野')+(last?'<details><summary>上一步工具反馈</summary>'+pretty(last.reply)+'</details>':'<p>'+esc(tr.config.prompt)+'</p>')+'</div>';
+ let act='<div class="tag">ACTION　/　'+esc(s.tool)+'</div><div class="entry"><b>公开依据</b>'+esc(a.basis)+'</div><div class="entry"><b>操作目的</b>'+esc(a.intent)+'</div>'+pretty(Object.fromEntries(Object.entries(a).filter(([k])=>!['basis','intent'].includes(k))));
+ let returned='<div class="frame"><div class="row"><b class="tag">FEEDBACK　/　返回给模型</b><span class="time">T + '+s.end.toFixed(2)+' s</span></div>'+(s.jpg?image(s.jpg,'调用后的腕图'):'')+pretty(r)+(s.tool==='submit'?'<b>公开总结</b><p>'+esc(tr.message)+'</p>':'')+'</div>';
+ let vid=s.video?'<div class="frame"><div class="row"><b class="tag">OBSERVER　/　仅评审可见</b><a href="'+base+s.csv+'" download>原始轨迹 CSV ↗</a></div><video id="movie" playsinline muted controls preload="auto" src="'+base+s.video+'"></video>'+series(s)+'</div>':'';
+ let facts='<details><summary>本局原始请求、响应和判分</summary><p><a href="'+base+'wire.jsonl" download>应用报文 JSONL</a>　 <a href="'+base+'trace.json" download>完整记录 JSON</a></p>'+pretty(tr.grade)+'</details>';
+ put('traceGrid','<div class="playergrid"><div>'+input+act+facts+'</div><div>'+vid+returned+'</div></div>');
+ if(play&&el('movie')){let movie=el('movie');movie.onended=()=>{if(auto){let j=ss.findIndex((z,x)=>z.video&&x>i);renderStep(j===-1?ss.length-1:j,j!==-1)}};movie.play().catch(()=>{})}
+}
+function playAll(){let ss=D.traces[current.path].steps,j=ss.findIndex(s=>s.video);if(j>=0)renderStep(j,true)}
+let failing=D.questions.find(q=>q.rate_pct<100&&q.domain==='D7')||D.questions.find(q=>q.rate_pct<100),d3=corrected[0];
+put('featured','<span class="sub">快速定位</span>'+(failing?jump(failing.case,failing.level,'首次未过　'+failing.case):'')+(d3?jump(d3.case,d3.level,'视觉纠偏　'+d3.case):'')+[['D5-06','两步鉴别'],['D6-01','证据不足'],['D7-04','双指搬运'],['T5-02','加压分支']].map(([k,t])=>{let r=D.questions.filter(q=>q.case===k).at(-1);return r?jump(k,r.level,t+'　'+k):''}).join(''));
+if(D.main&&D.stress)put('audit','<b>核验</b>　'+num(D.main.sessions+D.stress.sessions)+' 个独立会话，'+num(D.main.actions+D.stress.actions)+' 个动作，'+num(D.main.sensor_rows+D.stress.sensor_rows)+' 行传感与关节记录。已核对输入图像、返回报文、判分、动作重演与视频帧数。两批有重叠，从第一局开始到最后封存约 '+(D.wall_s/60).toFixed(1)+' 分钟。');
+put('links',Object.entries({'levels.csv':'主榜','tasks.csv':'逐任务','questions.csv':'逐题','attempts.csv':'逐次','steps.csv':'逐步','vision.csv':'视觉初判','branches.csv':'分支证据','grasp.csv':'搬运','sensitivity.csv':'起提敏感性','radar.png':'雷达图 PNG','radar-tasks.png':'图表长图','报告.md':'评测报告'}).map(([f,t])=>'<a href="'+f+'" download>'+t+' ↓</a>').join(''));
+const def=failing||D.questions[0];if(def)selectCase(def.case,def.level,1,false);
+</script></body></html>

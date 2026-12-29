@@ -1,0 +1,260 @@
+{
+ "kind": "local_force_motion_replay",
+ "catalog": {
+  "specimens": 100,
+  "conditions": 15,
+  "trials": 4500,
+  "h5_in_archive": 0
+ },
+ "n_specimens": 3,
+ "n_records": 135,
+ "n_valid": 103,
+ "n_missing_complete_flag": 45,
+ "valid_by_mode": {
+  "S": 68,
+  "P": 18,
+  "T": 17,
+  "L": 0
+ },
+ "reasons": {
+  "sequence_not_segmented": 27,
+  "contact_low": 2,
+  "contact_count": 2,
+  "rotation": 1
+ },
+ "missing": [],
+ "slide_pairs": [
+  {
+   "sample": "A",
+   "low": "S01",
+   "high": "S03",
+   "n_low": 3,
+   "n_high": 3,
+   "ratio_low": 0.92119,
+   "ratio_high": 0.58559,
+   "drag_low_N": 0.48264,
+   "drag_high_N": 2.34624,
+   "normal_low_N": 0.54583,
+   "normal_high_N": 4.05328,
+   "strict_n_low": 3,
+   "strict_n_high": 3,
+   "strict_ratio_drop": true
+  },
+  {
+   "sample": "A",
+   "low": "S02",
+   "high": "S04",
+   "n_low": 3,
+   "n_high": 3,
+   "ratio_low": 1.00756,
+   "ratio_high": 0.59017,
+   "drag_low_N": 0.34196,
+   "drag_high_N": 2.41804,
+   "normal_low_N": 0.33939,
+   "normal_high_N": 4.0972,
+   "strict_n_low": 1,
+   "strict_n_high": 3,
+   "strict_ratio_drop": null
+  },
+  {
+   "sample": "A",
+   "low": "S05",
+   "high": "S07",
+   "n_low": 3,
+   "n_high": 3,
+   "ratio_low": 0.81901,
+   "ratio_high": 0.54748,
+   "drag_low_N": 0.40667,
+   "drag_high_N": 2.24348,
+   "normal_low_N": 0.47882,
+   "normal_high_N": 4.09341,
+   "strict_n_low": 2,
+   "strict_n_high": 3,
+   "strict_ratio_drop": true
+  },
+  {
+   "sample": "A",
+   "low": "S06",
+   "high": "S08",
+   "n_low": 2,
+   "n_high": 3,
+   "ratio_low": 0.85548,
+   "ratio_high": 0.55546,
+   "drag_low_N": 0.32027,
+   "drag_high_N": 2.23081,
+   "normal_low_N": 0.3744,
+   "normal_high_N": 4.01614,
+   "strict_n_low": 1,
+   "strict_n_high": 2,
+   "strict_ratio_drop": null
+  },
+  {
+   "sample": "B",
+   "low": "S01",
+   "high": "S03",
+   "n_low": 3,
+   "n_high": 3,
+   "ratio_low": 1.12683,
+   "ratio_high": 0.56521,
+   "drag_low_N": 0.63982,
+   "drag_high_N": 2.28644,
+   "normal_low_N": 0.56781,
+   "normal_high_N": 4.02786,
+   "strict_n_low": 2,
+   "strict_n_high": 3,
+   "strict_ratio_drop": true
+  },
+  {
+   "sample": "B",
+   "low": "S02",
+   "high": "S04",
+   "n_low": 3,
+   "n_high": 3,
+   "ratio_low": 1.18211,
+   "ratio_high": 0.59032,
+   "drag_low_N": 0.6803,
+   "drag_high_N": 2.37208,
+   "normal_low_N": 0.57549,
+   "normal_high_N": 4.01831,
+   "strict_n_low": 3,
+   "strict_n_high": 3,
+   "strict_ratio_drop": true
+  },
+  {
+   "sample": "B",
+   "low": "S05",
+   "high": "S07",
+   "n_low": 3,
+   "n_high": 3,
+   "ratio_low": 1.0705,
+   "ratio_high": 0.56053,
+   "drag_low_N": 0.66982,
+   "drag_high_N": 2.31757,
+   "normal_low_N": 0.60229,
+   "normal_high_N": 4.14116,
+   "strict_n_low": 2,
+   "strict_n_high": 3,
+   "strict_ratio_drop": true
+  },
+  {
+   "sample": "B",
+   "low": "S06",
+   "high": "S08",
+   "n_low": 3,
+   "n_high": 3,
+   "ratio_low": 1.06429,
+   "ratio_high": 0.59334,
+   "drag_low_N": 0.72468,
+   "drag_high_N": 2.45212,
+   "normal_low_N": 0.6809,
+   "normal_high_N": 4.12892,
+   "strict_n_low": 1,
+   "strict_n_high": 3,
+   "strict_ratio_drop": null
+  },
+  {
+   "sample": "C",
+   "low": "S01",
+   "high": "S03",
+   "n_low": 2,
+   "n_high": 2,
+   "ratio_low": 0.90189,
+   "ratio_high": 0.60657,
+   "drag_low_N": 0.59448,
+   "drag_high_N": 2.42799,
+   "normal_low_N": 0.65923,
+   "normal_high_N": 4.00093,
+   "strict_n_low": 0,
+   "strict_n_high": 2,
+   "strict_ratio_drop": null
+  },
+  {
+   "sample": "C",
+   "low": "S02",
+   "high": "S04",
+   "n_low": 3,
+   "n_high": 3,
+   "ratio_low": 0.99797,
+   "ratio_high": 0.66712,
+   "drag_low_N": 0.69362,
+   "drag_high_N": 2.67891,
+   "normal_low_N": 0.69503,
+   "normal_high_N": 4.0088,
+   "strict_n_low": 0,
+   "strict_n_high": 3,
+   "strict_ratio_drop": null
+  },
+  {
+   "sample": "C",
+   "low": "S05",
+   "high": "S07",
+   "n_low": 3,
+   "n_high": 3,
+   "ratio_low": 0.74553,
+   "ratio_high": 0.62438,
+   "drag_low_N": 0.43016,
+   "drag_high_N": 2.4458,
+   "normal_low_N": 0.47274,
+   "normal_high_N": 3.92222,
+   "strict_n_low": 2,
+   "strict_n_high": 3,
+   "strict_ratio_drop": true
+  },
+  {
+   "sample": "C",
+   "low": "S06",
+   "high": "S08",
+   "n_low": 2,
+   "n_high": 3,
+   "ratio_low": 0.9344,
+   "ratio_high": 0.66808,
+   "drag_low_N": 0.50183,
+   "drag_high_N": 2.61539,
+   "normal_low_N": 0.53895,
+   "normal_high_N": 3.91585,
+   "strict_n_low": 1,
+   "strict_n_high": 3,
+   "strict_ratio_drop": null
+  }
+ ],
+ "press_pairs": [
+  {
+   "sample": "A",
+   "delta_mm": 0.5276,
+   "n_low": 3,
+   "n_high": 3
+  },
+  {
+   "sample": "B",
+   "delta_mm": 0.562,
+   "n_low": 3,
+   "n_high": 3
+  },
+  {
+   "sample": "C",
+   "delta_mm": 0.4894,
+   "n_low": 3,
+   "n_high": 3
+  }
+ ],
+ "ratio_drop_count": 12,
+ "drag_rise_count": 12,
+ "strict_pairs": 6,
+ "strict_drop_count": 6,
+ "speed_medians": [
+  {
+   "target_mm_s": 2,
+   "actual_mm_s": 1.32363
+  },
+  {
+   "target_mm_s": 4,
+   "actual_mm_s": 1.624
+  }
+ ],
+ "warnings": [
+  "本地采集记录与发布目录未作身份映射，目录行数不计入可回放数。",
+  "仅限本地样本探索性回放，不支持未见皮革泛化或模型排名。",
+  "ratio 是轴向阻力与法向力之比。深度按同件做载荷差，均非标定材料常数。",
+  "条件编号指名义工况。控制速度、载荷存在实测偏差。"
+ ]
+}

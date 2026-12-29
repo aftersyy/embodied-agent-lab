@@ -1,0 +1,3451 @@
+{
+  "source_sha256": "1a2015cf36195d552f34d7459cb91089ec3b1933990983cefc8eccf0dc1deff5",
+  "policy": "adaptive",
+  "episodes": 1248,
+  "domains": [
+    {
+      "domain": "D1",
+      "label": "重量与软硬",
+      "split": "all",
+      "level": "all",
+      "n": 8,
+      "paired_n": 24,
+      "t3_n": 8,
+      "attribute_need": {
+        "mass": 8,
+        "press": 8,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 12,
+        "pairs_resolved": 12
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 18,
+          "loss": 0,
+          "tie": 6
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 12
+        },
+        "VT": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 12
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 24
+        }
+      }
+    },
+    {
+      "domain": "D2",
+      "label": "跨形态验样",
+      "split": "all",
+      "level": "all",
+      "n": 32,
+      "paired_n": 96,
+      "t3_n": 32,
+      "attribute_need": {
+        "mass": 0,
+        "press": 32,
+        "pitch": 32
+      },
+      "vm_twins": {
+        "witness_pairs": 576,
+        "pairs_resolved": 576
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 72,
+          "loss": 0,
+          "tie": 24
+        },
+        "VM": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 72,
+          "loss": 0,
+          "tie": 24
+        },
+        "VT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 96
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 96
+        }
+      }
+    },
+    {
+      "domain": "D3",
+      "label": "视触冲突",
+      "split": "all",
+      "level": "all",
+      "n": 8,
+      "paired_n": 24,
+      "t3_n": 0,
+      "attribute_need": {
+        "mass": 8,
+        "press": 0,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 0,
+        "pairs_resolved": 0
+      },
+      "status": "称重已充分",
+      "arms": {
+        "V": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 12
+        },
+        "VM": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 24
+        },
+        "VT": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 12
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 24
+        }
+      }
+    },
+    {
+      "domain": "D4",
+      "label": "复合底垫",
+      "split": "all",
+      "level": "all",
+      "n": 8,
+      "paired_n": 24,
+      "t3_n": 8,
+      "attribute_need": {
+        "mass": 0,
+        "press": 8,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 36,
+        "pairs_resolved": 36
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 18,
+          "loss": 0,
+          "tie": 6
+        },
+        "VM": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 18,
+          "loss": 0,
+          "tie": 6
+        },
+        "VT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 24
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 24
+        }
+      }
+    },
+    {
+      "domain": "D5",
+      "label": "限次签样匹配",
+      "split": "all",
+      "level": "all",
+      "n": 24,
+      "paired_n": 72,
+      "t3_n": 20,
+      "attribute_need": {
+        "mass": 12,
+        "press": 12,
+        "pitch": 12
+      },
+      "vm_twins": {
+        "witness_pairs": 48,
+        "pairs_resolved": 48
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 54,
+          "loss": 0,
+          "tie": 18
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.16666666666666666,
+          "strict": 0.5,
+          "certified": 0.16666666666666666,
+          "evidence": 0.16666666666666666,
+          "win": 36,
+          "loss": 0,
+          "tie": 36
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.6666666666666666,
+          "certified": 0.4166666666666667,
+          "evidence": 0.4166666666666667,
+          "win": 24,
+          "loss": 0,
+          "tie": 48
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 72
+        }
+      }
+    },
+    {
+      "domain": "D6",
+      "label": "不可辨识内芯",
+      "split": "all",
+      "level": "all",
+      "n": 8,
+      "paired_n": 24,
+      "t3_n": 6,
+      "attribute_need": {
+        "mass": 4,
+        "press": 4,
+        "pitch": 4
+      },
+      "vm_twins": {
+        "witness_pairs": 18,
+        "pairs_resolved": 18
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 18,
+          "loss": 0,
+          "tie": 6
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.25,
+          "strict": 0.5,
+          "certified": 0.25,
+          "evidence": 0.25,
+          "win": 12,
+          "loss": 0,
+          "tie": 12
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.75,
+          "certified": 0.5,
+          "evidence": 0.5,
+          "win": 6,
+          "loss": 0,
+          "tie": 18
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 24
+        }
+      }
+    },
+    {
+      "domain": "D8",
+      "label": "皮面件分流",
+      "split": "all",
+      "level": "all",
+      "n": 16,
+      "paired_n": 48,
+      "t3_n": 16,
+      "attribute_need": {
+        "mass": 8,
+        "press": 16,
+        "pitch": 4
+      },
+      "vm_twins": {
+        "witness_pairs": 54,
+        "pairs_resolved": 54
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 24,
+          "loss": 0,
+          "tie": 24
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 24,
+          "loss": 0,
+          "tie": 24
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.75,
+          "certified": 0.5,
+          "evidence": 0.5,
+          "win": 12,
+          "loss": 0,
+          "tie": 36
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 48
+        }
+      }
+    },
+    {
+      "domain": "ALL",
+      "label": "按配置合计",
+      "split": "all",
+      "level": "all",
+      "n": 104,
+      "paired_n": 312,
+      "t3_n": 90,
+      "attribute_need": {
+        "mass": 40,
+        "press": 80,
+        "pitch": 52
+      },
+      "vm_twins": {
+        "witness_pairs": 744,
+        "pairs_resolved": 744
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.3076923076923077,
+          "coverage": 0.0,
+          "strict": 0.3076923076923077,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 216,
+          "loss": 0,
+          "tie": 96
+        },
+        "VM": {
+          "upper": 0.4423076923076923,
+          "coverage": 0.1346153846153846,
+          "strict": 0.4423076923076923,
+          "certified": 0.1346153846153846,
+          "evidence": 0.1346153846153846,
+          "win": 174,
+          "loss": 0,
+          "tie": 138
+        },
+        "VT": {
+          "upper": 0.8076923076923077,
+          "coverage": 0.6153846153846154,
+          "strict": 0.7884615384615384,
+          "certified": 0.5961538461538461,
+          "evidence": 0.5961538461538461,
+          "win": 66,
+          "loss": 0,
+          "tie": 246
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 312
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "domain": "D1",
+      "label": "重量与软硬",
+      "split": "dev",
+      "level": "L1",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 4,
+      "attribute_need": {
+        "mass": 4,
+        "press": 4,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 2,
+        "pairs_resolved": 2
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VT": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D2",
+      "label": "跨形态验样",
+      "split": "dev",
+      "level": "L1",
+      "n": 16,
+      "paired_n": 16,
+      "t3_n": 16,
+      "attribute_need": {
+        "mass": 0,
+        "press": 16,
+        "pitch": 16
+      },
+      "vm_twins": {
+        "witness_pairs": 96,
+        "pairs_resolved": 96
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 4
+        },
+        "VM": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 16
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 16
+        }
+      }
+    },
+    {
+      "domain": "D3",
+      "label": "视触冲突",
+      "split": "dev",
+      "level": "L1",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 0,
+      "attribute_need": {
+        "mass": 4,
+        "press": 0,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 0,
+        "pairs_resolved": 0
+      },
+      "status": "称重已充分",
+      "arms": {
+        "V": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VM": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D4",
+      "label": "复合底垫",
+      "split": "dev",
+      "level": "L1",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 4,
+      "attribute_need": {
+        "mass": 0,
+        "press": 4,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 6,
+        "pairs_resolved": 6
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D5",
+      "label": "限次签样匹配",
+      "split": "dev",
+      "level": "L1",
+      "n": 12,
+      "paired_n": 12,
+      "t3_n": 10,
+      "attribute_need": {
+        "mass": 6,
+        "press": 6,
+        "pitch": 6
+      },
+      "vm_twins": {
+        "witness_pairs": 8,
+        "pairs_resolved": 8
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 9,
+          "loss": 0,
+          "tie": 3
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.16666666666666666,
+          "strict": 0.5,
+          "certified": 0.16666666666666666,
+          "evidence": 0.16666666666666666,
+          "win": 6,
+          "loss": 0,
+          "tie": 6
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.6666666666666666,
+          "certified": 0.4166666666666667,
+          "evidence": 0.4166666666666667,
+          "win": 4,
+          "loss": 0,
+          "tie": 8
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 12
+        }
+      }
+    },
+    {
+      "domain": "D6",
+      "label": "不可辨识内芯",
+      "split": "dev",
+      "level": "L1",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 3,
+      "attribute_need": {
+        "mass": 2,
+        "press": 2,
+        "pitch": 2
+      },
+      "vm_twins": {
+        "witness_pairs": 3,
+        "pairs_resolved": 3
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.25,
+          "strict": 0.5,
+          "certified": 0.25,
+          "evidence": 0.25,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.75,
+          "certified": 0.5,
+          "evidence": 0.5,
+          "win": 1,
+          "loss": 0,
+          "tie": 3
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D8",
+      "label": "皮面件分流",
+      "split": "dev",
+      "level": "L1",
+      "n": 8,
+      "paired_n": 8,
+      "t3_n": 8,
+      "attribute_need": {
+        "mass": 4,
+        "press": 8,
+        "pitch": 2
+      },
+      "vm_twins": {
+        "witness_pairs": 9,
+        "pairs_resolved": 9
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 4,
+          "loss": 0,
+          "tie": 4
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 4,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.75,
+          "certified": 0.5,
+          "evidence": 0.5,
+          "win": 2,
+          "loss": 0,
+          "tie": 6
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 8
+        }
+      }
+    },
+    {
+      "domain": "ALL",
+      "label": "按配置合计",
+      "split": "dev",
+      "level": "L1",
+      "n": 52,
+      "paired_n": 52,
+      "t3_n": 45,
+      "attribute_need": {
+        "mass": 20,
+        "press": 40,
+        "pitch": 26
+      },
+      "vm_twins": {
+        "witness_pairs": 124,
+        "pairs_resolved": 124
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.3076923076923077,
+          "coverage": 0.0,
+          "strict": 0.3076923076923077,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 36,
+          "loss": 0,
+          "tie": 16
+        },
+        "VM": {
+          "upper": 0.4423076923076923,
+          "coverage": 0.1346153846153846,
+          "strict": 0.4423076923076923,
+          "certified": 0.1346153846153846,
+          "evidence": 0.1346153846153846,
+          "win": 29,
+          "loss": 0,
+          "tie": 23
+        },
+        "VT": {
+          "upper": 0.8076923076923077,
+          "coverage": 0.6153846153846154,
+          "strict": 0.7884615384615384,
+          "certified": 0.5961538461538461,
+          "evidence": 0.5961538461538461,
+          "win": 11,
+          "loss": 0,
+          "tie": 41
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 52
+        }
+      }
+    },
+    {
+      "domain": "D1",
+      "label": "重量与软硬",
+      "split": "dev",
+      "level": "L2",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 4,
+      "attribute_need": {
+        "mass": 4,
+        "press": 4,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 2,
+        "pairs_resolved": 2
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VT": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D2",
+      "label": "跨形态验样",
+      "split": "dev",
+      "level": "L2",
+      "n": 16,
+      "paired_n": 16,
+      "t3_n": 16,
+      "attribute_need": {
+        "mass": 0,
+        "press": 16,
+        "pitch": 16
+      },
+      "vm_twins": {
+        "witness_pairs": 96,
+        "pairs_resolved": 96
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 4
+        },
+        "VM": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 16
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 16
+        }
+      }
+    },
+    {
+      "domain": "D3",
+      "label": "视触冲突",
+      "split": "dev",
+      "level": "L2",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 0,
+      "attribute_need": {
+        "mass": 4,
+        "press": 0,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 0,
+        "pairs_resolved": 0
+      },
+      "status": "称重已充分",
+      "arms": {
+        "V": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VM": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D4",
+      "label": "复合底垫",
+      "split": "dev",
+      "level": "L2",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 4,
+      "attribute_need": {
+        "mass": 0,
+        "press": 4,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 6,
+        "pairs_resolved": 6
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D5",
+      "label": "限次签样匹配",
+      "split": "dev",
+      "level": "L2",
+      "n": 12,
+      "paired_n": 12,
+      "t3_n": 10,
+      "attribute_need": {
+        "mass": 6,
+        "press": 6,
+        "pitch": 6
+      },
+      "vm_twins": {
+        "witness_pairs": 8,
+        "pairs_resolved": 8
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 9,
+          "loss": 0,
+          "tie": 3
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.16666666666666666,
+          "strict": 0.5,
+          "certified": 0.16666666666666666,
+          "evidence": 0.16666666666666666,
+          "win": 6,
+          "loss": 0,
+          "tie": 6
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.6666666666666666,
+          "certified": 0.4166666666666667,
+          "evidence": 0.4166666666666667,
+          "win": 4,
+          "loss": 0,
+          "tie": 8
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 12
+        }
+      }
+    },
+    {
+      "domain": "D6",
+      "label": "不可辨识内芯",
+      "split": "dev",
+      "level": "L2",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 3,
+      "attribute_need": {
+        "mass": 2,
+        "press": 2,
+        "pitch": 2
+      },
+      "vm_twins": {
+        "witness_pairs": 3,
+        "pairs_resolved": 3
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.25,
+          "strict": 0.5,
+          "certified": 0.25,
+          "evidence": 0.25,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.75,
+          "certified": 0.5,
+          "evidence": 0.5,
+          "win": 1,
+          "loss": 0,
+          "tie": 3
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D8",
+      "label": "皮面件分流",
+      "split": "dev",
+      "level": "L2",
+      "n": 8,
+      "paired_n": 8,
+      "t3_n": 8,
+      "attribute_need": {
+        "mass": 4,
+        "press": 8,
+        "pitch": 2
+      },
+      "vm_twins": {
+        "witness_pairs": 9,
+        "pairs_resolved": 9
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 4,
+          "loss": 0,
+          "tie": 4
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 4,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.75,
+          "certified": 0.5,
+          "evidence": 0.5,
+          "win": 2,
+          "loss": 0,
+          "tie": 6
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 8
+        }
+      }
+    },
+    {
+      "domain": "ALL",
+      "label": "按配置合计",
+      "split": "dev",
+      "level": "L2",
+      "n": 52,
+      "paired_n": 52,
+      "t3_n": 45,
+      "attribute_need": {
+        "mass": 20,
+        "press": 40,
+        "pitch": 26
+      },
+      "vm_twins": {
+        "witness_pairs": 124,
+        "pairs_resolved": 124
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.3076923076923077,
+          "coverage": 0.0,
+          "strict": 0.3076923076923077,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 36,
+          "loss": 0,
+          "tie": 16
+        },
+        "VM": {
+          "upper": 0.4423076923076923,
+          "coverage": 0.1346153846153846,
+          "strict": 0.4423076923076923,
+          "certified": 0.1346153846153846,
+          "evidence": 0.1346153846153846,
+          "win": 29,
+          "loss": 0,
+          "tie": 23
+        },
+        "VT": {
+          "upper": 0.8076923076923077,
+          "coverage": 0.6153846153846154,
+          "strict": 0.7884615384615384,
+          "certified": 0.5961538461538461,
+          "evidence": 0.5961538461538461,
+          "win": 11,
+          "loss": 0,
+          "tie": 41
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 52
+        }
+      }
+    },
+    {
+      "domain": "D1",
+      "label": "重量与软硬",
+      "split": "dev",
+      "level": "L3",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 4,
+      "attribute_need": {
+        "mass": 4,
+        "press": 4,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 2,
+        "pairs_resolved": 2
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VT": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D2",
+      "label": "跨形态验样",
+      "split": "dev",
+      "level": "L3",
+      "n": 16,
+      "paired_n": 16,
+      "t3_n": 16,
+      "attribute_need": {
+        "mass": 0,
+        "press": 16,
+        "pitch": 16
+      },
+      "vm_twins": {
+        "witness_pairs": 96,
+        "pairs_resolved": 96
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 4
+        },
+        "VM": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 16
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 16
+        }
+      }
+    },
+    {
+      "domain": "D3",
+      "label": "视触冲突",
+      "split": "dev",
+      "level": "L3",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 0,
+      "attribute_need": {
+        "mass": 4,
+        "press": 0,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 0,
+        "pairs_resolved": 0
+      },
+      "status": "称重已充分",
+      "arms": {
+        "V": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VM": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D4",
+      "label": "复合底垫",
+      "split": "dev",
+      "level": "L3",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 4,
+      "attribute_need": {
+        "mass": 0,
+        "press": 4,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 6,
+        "pairs_resolved": 6
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D5",
+      "label": "限次签样匹配",
+      "split": "dev",
+      "level": "L3",
+      "n": 12,
+      "paired_n": 12,
+      "t3_n": 10,
+      "attribute_need": {
+        "mass": 6,
+        "press": 6,
+        "pitch": 6
+      },
+      "vm_twins": {
+        "witness_pairs": 8,
+        "pairs_resolved": 8
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 9,
+          "loss": 0,
+          "tie": 3
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.16666666666666666,
+          "strict": 0.5,
+          "certified": 0.16666666666666666,
+          "evidence": 0.16666666666666666,
+          "win": 6,
+          "loss": 0,
+          "tie": 6
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.6666666666666666,
+          "certified": 0.4166666666666667,
+          "evidence": 0.4166666666666667,
+          "win": 4,
+          "loss": 0,
+          "tie": 8
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 12
+        }
+      }
+    },
+    {
+      "domain": "D6",
+      "label": "不可辨识内芯",
+      "split": "dev",
+      "level": "L3",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 3,
+      "attribute_need": {
+        "mass": 2,
+        "press": 2,
+        "pitch": 2
+      },
+      "vm_twins": {
+        "witness_pairs": 3,
+        "pairs_resolved": 3
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.25,
+          "strict": 0.5,
+          "certified": 0.25,
+          "evidence": 0.25,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.75,
+          "certified": 0.5,
+          "evidence": 0.5,
+          "win": 1,
+          "loss": 0,
+          "tie": 3
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D8",
+      "label": "皮面件分流",
+      "split": "dev",
+      "level": "L3",
+      "n": 8,
+      "paired_n": 8,
+      "t3_n": 8,
+      "attribute_need": {
+        "mass": 4,
+        "press": 8,
+        "pitch": 2
+      },
+      "vm_twins": {
+        "witness_pairs": 9,
+        "pairs_resolved": 9
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 4,
+          "loss": 0,
+          "tie": 4
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 4,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.75,
+          "certified": 0.5,
+          "evidence": 0.5,
+          "win": 2,
+          "loss": 0,
+          "tie": 6
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 8
+        }
+      }
+    },
+    {
+      "domain": "ALL",
+      "label": "按配置合计",
+      "split": "dev",
+      "level": "L3",
+      "n": 52,
+      "paired_n": 52,
+      "t3_n": 45,
+      "attribute_need": {
+        "mass": 20,
+        "press": 40,
+        "pitch": 26
+      },
+      "vm_twins": {
+        "witness_pairs": 124,
+        "pairs_resolved": 124
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.3076923076923077,
+          "coverage": 0.0,
+          "strict": 0.3076923076923077,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 36,
+          "loss": 0,
+          "tie": 16
+        },
+        "VM": {
+          "upper": 0.4423076923076923,
+          "coverage": 0.1346153846153846,
+          "strict": 0.4423076923076923,
+          "certified": 0.1346153846153846,
+          "evidence": 0.1346153846153846,
+          "win": 29,
+          "loss": 0,
+          "tie": 23
+        },
+        "VT": {
+          "upper": 0.8076923076923077,
+          "coverage": 0.6153846153846154,
+          "strict": 0.7884615384615384,
+          "certified": 0.5961538461538461,
+          "evidence": 0.5961538461538461,
+          "win": 11,
+          "loss": 0,
+          "tie": 41
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 52
+        }
+      }
+    },
+    {
+      "domain": "D1",
+      "label": "重量与软硬",
+      "split": "transfer",
+      "level": "L1",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 4,
+      "attribute_need": {
+        "mass": 4,
+        "press": 4,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 2,
+        "pairs_resolved": 2
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VT": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D2",
+      "label": "跨形态验样",
+      "split": "transfer",
+      "level": "L1",
+      "n": 16,
+      "paired_n": 16,
+      "t3_n": 16,
+      "attribute_need": {
+        "mass": 0,
+        "press": 16,
+        "pitch": 16
+      },
+      "vm_twins": {
+        "witness_pairs": 96,
+        "pairs_resolved": 96
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 4
+        },
+        "VM": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 16
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 16
+        }
+      }
+    },
+    {
+      "domain": "D3",
+      "label": "视触冲突",
+      "split": "transfer",
+      "level": "L1",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 0,
+      "attribute_need": {
+        "mass": 4,
+        "press": 0,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 0,
+        "pairs_resolved": 0
+      },
+      "status": "称重已充分",
+      "arms": {
+        "V": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VM": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D4",
+      "label": "复合底垫",
+      "split": "transfer",
+      "level": "L1",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 4,
+      "attribute_need": {
+        "mass": 0,
+        "press": 4,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 6,
+        "pairs_resolved": 6
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D5",
+      "label": "限次签样匹配",
+      "split": "transfer",
+      "level": "L1",
+      "n": 12,
+      "paired_n": 12,
+      "t3_n": 10,
+      "attribute_need": {
+        "mass": 6,
+        "press": 6,
+        "pitch": 6
+      },
+      "vm_twins": {
+        "witness_pairs": 8,
+        "pairs_resolved": 8
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 9,
+          "loss": 0,
+          "tie": 3
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.16666666666666666,
+          "strict": 0.5,
+          "certified": 0.16666666666666666,
+          "evidence": 0.16666666666666666,
+          "win": 6,
+          "loss": 0,
+          "tie": 6
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.6666666666666666,
+          "certified": 0.4166666666666667,
+          "evidence": 0.4166666666666667,
+          "win": 4,
+          "loss": 0,
+          "tie": 8
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 12
+        }
+      }
+    },
+    {
+      "domain": "D6",
+      "label": "不可辨识内芯",
+      "split": "transfer",
+      "level": "L1",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 3,
+      "attribute_need": {
+        "mass": 2,
+        "press": 2,
+        "pitch": 2
+      },
+      "vm_twins": {
+        "witness_pairs": 3,
+        "pairs_resolved": 3
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.25,
+          "strict": 0.5,
+          "certified": 0.25,
+          "evidence": 0.25,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.75,
+          "certified": 0.5,
+          "evidence": 0.5,
+          "win": 1,
+          "loss": 0,
+          "tie": 3
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D8",
+      "label": "皮面件分流",
+      "split": "transfer",
+      "level": "L1",
+      "n": 8,
+      "paired_n": 8,
+      "t3_n": 8,
+      "attribute_need": {
+        "mass": 4,
+        "press": 8,
+        "pitch": 2
+      },
+      "vm_twins": {
+        "witness_pairs": 9,
+        "pairs_resolved": 9
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 4,
+          "loss": 0,
+          "tie": 4
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 4,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.75,
+          "certified": 0.5,
+          "evidence": 0.5,
+          "win": 2,
+          "loss": 0,
+          "tie": 6
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 8
+        }
+      }
+    },
+    {
+      "domain": "ALL",
+      "label": "按配置合计",
+      "split": "transfer",
+      "level": "L1",
+      "n": 52,
+      "paired_n": 52,
+      "t3_n": 45,
+      "attribute_need": {
+        "mass": 20,
+        "press": 40,
+        "pitch": 26
+      },
+      "vm_twins": {
+        "witness_pairs": 124,
+        "pairs_resolved": 124
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.3076923076923077,
+          "coverage": 0.0,
+          "strict": 0.3076923076923077,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 36,
+          "loss": 0,
+          "tie": 16
+        },
+        "VM": {
+          "upper": 0.4423076923076923,
+          "coverage": 0.1346153846153846,
+          "strict": 0.4423076923076923,
+          "certified": 0.1346153846153846,
+          "evidence": 0.1346153846153846,
+          "win": 29,
+          "loss": 0,
+          "tie": 23
+        },
+        "VT": {
+          "upper": 0.8076923076923077,
+          "coverage": 0.6153846153846154,
+          "strict": 0.7884615384615384,
+          "certified": 0.5961538461538461,
+          "evidence": 0.5961538461538461,
+          "win": 11,
+          "loss": 0,
+          "tie": 41
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 52
+        }
+      }
+    },
+    {
+      "domain": "D1",
+      "label": "重量与软硬",
+      "split": "transfer",
+      "level": "L2",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 4,
+      "attribute_need": {
+        "mass": 4,
+        "press": 4,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 2,
+        "pairs_resolved": 2
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VT": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D2",
+      "label": "跨形态验样",
+      "split": "transfer",
+      "level": "L2",
+      "n": 16,
+      "paired_n": 16,
+      "t3_n": 16,
+      "attribute_need": {
+        "mass": 0,
+        "press": 16,
+        "pitch": 16
+      },
+      "vm_twins": {
+        "witness_pairs": 96,
+        "pairs_resolved": 96
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 4
+        },
+        "VM": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 16
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 16
+        }
+      }
+    },
+    {
+      "domain": "D3",
+      "label": "视触冲突",
+      "split": "transfer",
+      "level": "L2",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 0,
+      "attribute_need": {
+        "mass": 4,
+        "press": 0,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 0,
+        "pairs_resolved": 0
+      },
+      "status": "称重已充分",
+      "arms": {
+        "V": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VM": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D4",
+      "label": "复合底垫",
+      "split": "transfer",
+      "level": "L2",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 4,
+      "attribute_need": {
+        "mass": 0,
+        "press": 4,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 6,
+        "pairs_resolved": 6
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D5",
+      "label": "限次签样匹配",
+      "split": "transfer",
+      "level": "L2",
+      "n": 12,
+      "paired_n": 12,
+      "t3_n": 10,
+      "attribute_need": {
+        "mass": 6,
+        "press": 6,
+        "pitch": 6
+      },
+      "vm_twins": {
+        "witness_pairs": 8,
+        "pairs_resolved": 8
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 9,
+          "loss": 0,
+          "tie": 3
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.16666666666666666,
+          "strict": 0.5,
+          "certified": 0.16666666666666666,
+          "evidence": 0.16666666666666666,
+          "win": 6,
+          "loss": 0,
+          "tie": 6
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.6666666666666666,
+          "certified": 0.4166666666666667,
+          "evidence": 0.4166666666666667,
+          "win": 4,
+          "loss": 0,
+          "tie": 8
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 12
+        }
+      }
+    },
+    {
+      "domain": "D6",
+      "label": "不可辨识内芯",
+      "split": "transfer",
+      "level": "L2",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 3,
+      "attribute_need": {
+        "mass": 2,
+        "press": 2,
+        "pitch": 2
+      },
+      "vm_twins": {
+        "witness_pairs": 3,
+        "pairs_resolved": 3
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.25,
+          "strict": 0.5,
+          "certified": 0.25,
+          "evidence": 0.25,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.75,
+          "certified": 0.5,
+          "evidence": 0.5,
+          "win": 1,
+          "loss": 0,
+          "tie": 3
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D8",
+      "label": "皮面件分流",
+      "split": "transfer",
+      "level": "L2",
+      "n": 8,
+      "paired_n": 8,
+      "t3_n": 8,
+      "attribute_need": {
+        "mass": 4,
+        "press": 8,
+        "pitch": 2
+      },
+      "vm_twins": {
+        "witness_pairs": 9,
+        "pairs_resolved": 9
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 4,
+          "loss": 0,
+          "tie": 4
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 4,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.75,
+          "certified": 0.5,
+          "evidence": 0.5,
+          "win": 2,
+          "loss": 0,
+          "tie": 6
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 8
+        }
+      }
+    },
+    {
+      "domain": "ALL",
+      "label": "按配置合计",
+      "split": "transfer",
+      "level": "L2",
+      "n": 52,
+      "paired_n": 52,
+      "t3_n": 45,
+      "attribute_need": {
+        "mass": 20,
+        "press": 40,
+        "pitch": 26
+      },
+      "vm_twins": {
+        "witness_pairs": 124,
+        "pairs_resolved": 124
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.3076923076923077,
+          "coverage": 0.0,
+          "strict": 0.3076923076923077,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 36,
+          "loss": 0,
+          "tie": 16
+        },
+        "VM": {
+          "upper": 0.4423076923076923,
+          "coverage": 0.1346153846153846,
+          "strict": 0.4423076923076923,
+          "certified": 0.1346153846153846,
+          "evidence": 0.1346153846153846,
+          "win": 29,
+          "loss": 0,
+          "tie": 23
+        },
+        "VT": {
+          "upper": 0.8076923076923077,
+          "coverage": 0.6153846153846154,
+          "strict": 0.7884615384615384,
+          "certified": 0.5961538461538461,
+          "evidence": 0.5961538461538461,
+          "win": 11,
+          "loss": 0,
+          "tie": 41
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 52
+        }
+      }
+    },
+    {
+      "domain": "D1",
+      "label": "重量与软硬",
+      "split": "transfer",
+      "level": "L3",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 4,
+      "attribute_need": {
+        "mass": 4,
+        "press": 4,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 2,
+        "pairs_resolved": 2
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VT": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D2",
+      "label": "跨形态验样",
+      "split": "transfer",
+      "level": "L3",
+      "n": 16,
+      "paired_n": 16,
+      "t3_n": 16,
+      "attribute_need": {
+        "mass": 0,
+        "press": 16,
+        "pitch": 16
+      },
+      "vm_twins": {
+        "witness_pairs": 96,
+        "pairs_resolved": 96
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 4
+        },
+        "VM": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 12,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 16
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 16
+        }
+      }
+    },
+    {
+      "domain": "D3",
+      "label": "视触冲突",
+      "split": "transfer",
+      "level": "L3",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 0,
+      "attribute_need": {
+        "mass": 4,
+        "press": 0,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 0,
+        "pairs_resolved": 0
+      },
+      "status": "称重已充分",
+      "arms": {
+        "V": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VM": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D4",
+      "label": "复合底垫",
+      "split": "transfer",
+      "level": "L3",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 4,
+      "attribute_need": {
+        "mass": 0,
+        "press": 4,
+        "pitch": 0
+      },
+      "vm_twins": {
+        "witness_pairs": 6,
+        "pairs_resolved": 6
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D5",
+      "label": "限次签样匹配",
+      "split": "transfer",
+      "level": "L3",
+      "n": 12,
+      "paired_n": 12,
+      "t3_n": 10,
+      "attribute_need": {
+        "mass": 6,
+        "press": 6,
+        "pitch": 6
+      },
+      "vm_twins": {
+        "witness_pairs": 8,
+        "pairs_resolved": 8
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 9,
+          "loss": 0,
+          "tie": 3
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.16666666666666666,
+          "strict": 0.5,
+          "certified": 0.16666666666666666,
+          "evidence": 0.16666666666666666,
+          "win": 6,
+          "loss": 0,
+          "tie": 6
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.6666666666666666,
+          "certified": 0.4166666666666667,
+          "evidence": 0.4166666666666667,
+          "win": 4,
+          "loss": 0,
+          "tie": 8
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 12
+        }
+      }
+    },
+    {
+      "domain": "D6",
+      "label": "不可辨识内芯",
+      "split": "transfer",
+      "level": "L3",
+      "n": 4,
+      "paired_n": 4,
+      "t3_n": 3,
+      "attribute_need": {
+        "mass": 2,
+        "press": 2,
+        "pitch": 2
+      },
+      "vm_twins": {
+        "witness_pairs": 3,
+        "pairs_resolved": 3
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.25,
+          "coverage": 0.0,
+          "strict": 0.25,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 3,
+          "loss": 0,
+          "tie": 1
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.25,
+          "strict": 0.5,
+          "certified": 0.25,
+          "evidence": 0.25,
+          "win": 2,
+          "loss": 0,
+          "tie": 2
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.75,
+          "certified": 0.5,
+          "evidence": 0.5,
+          "win": 1,
+          "loss": 0,
+          "tie": 3
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 4
+        }
+      }
+    },
+    {
+      "domain": "D8",
+      "label": "皮面件分流",
+      "split": "transfer",
+      "level": "L3",
+      "n": 8,
+      "paired_n": 8,
+      "t3_n": 8,
+      "attribute_need": {
+        "mass": 4,
+        "press": 8,
+        "pitch": 2
+      },
+      "vm_twins": {
+        "witness_pairs": 9,
+        "pairs_resolved": 9
+      },
+      "status": "条件 T3 · 全部",
+      "arms": {
+        "V": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 4,
+          "loss": 0,
+          "tie": 4
+        },
+        "VM": {
+          "upper": 0.5,
+          "coverage": 0.0,
+          "strict": 0.5,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 4,
+          "loss": 0,
+          "tie": 4
+        },
+        "VT": {
+          "upper": 0.75,
+          "coverage": 0.5,
+          "strict": 0.75,
+          "certified": 0.5,
+          "evidence": 0.5,
+          "win": 2,
+          "loss": 0,
+          "tie": 6
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 8
+        }
+      }
+    },
+    {
+      "domain": "ALL",
+      "label": "按配置合计",
+      "split": "transfer",
+      "level": "L3",
+      "n": 52,
+      "paired_n": 52,
+      "t3_n": 45,
+      "attribute_need": {
+        "mass": 20,
+        "press": 40,
+        "pitch": 26
+      },
+      "vm_twins": {
+        "witness_pairs": 124,
+        "pairs_resolved": 124
+      },
+      "status": "条件 T3 · 部分",
+      "arms": {
+        "V": {
+          "upper": 0.3076923076923077,
+          "coverage": 0.0,
+          "strict": 0.3076923076923077,
+          "certified": 0.0,
+          "evidence": 0.0,
+          "win": 36,
+          "loss": 0,
+          "tie": 16
+        },
+        "VM": {
+          "upper": 0.4423076923076923,
+          "coverage": 0.1346153846153846,
+          "strict": 0.4423076923076923,
+          "certified": 0.1346153846153846,
+          "evidence": 0.1346153846153846,
+          "win": 29,
+          "loss": 0,
+          "tie": 23
+        },
+        "VT": {
+          "upper": 0.8076923076923077,
+          "coverage": 0.6153846153846154,
+          "strict": 0.7884615384615384,
+          "certified": 0.5961538461538461,
+          "evidence": 0.5961538461538461,
+          "win": 11,
+          "loss": 0,
+          "tie": 41
+        },
+        "VMT": {
+          "upper": 1.0,
+          "coverage": 1.0,
+          "strict": 1.0,
+          "certified": 1.0,
+          "evidence": 1.0,
+          "win": 0,
+          "loss": 0,
+          "tie": 52
+        }
+      }
+    }
+  ],
+  "d4": [
+    {
+      "split": "dev",
+      "min_gap_mm": {
+        "1.45": 0.079167,
+        "2.4": 0.0
+      },
+      "overlaps": {
+        "1.45": 0,
+        "2.4": 2
+      }
+    },
+    {
+      "split": "transfer",
+      "min_gap_mm": {
+        "1.45": 0.075,
+        "2.4": 0.004167
+      },
+      "overlaps": {
+        "1.45": 0,
+        "2.4": 2
+      }
+    }
+  ],
+  "same_opening_checks": 60,
+  "scope": "均匀公开物理配置、理想属性可见、无其他侧信道。T3 为确定正确所需的信息条件，T1/T2/T4 待证。"
+}

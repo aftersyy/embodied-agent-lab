@@ -1,0 +1,326 @@
+[
+  {
+    "id": "cup",
+    "title": "雾面竖棱杯",
+    "desc": "杯身有纵向凸棱，杯底有一枚回弹垫。",
+    "spot": "杯底垫",
+    "cards": [
+      {
+        "code": "C7",
+        "material": "常规玻璃杯，硬底垫",
+        "read": {
+          "weigh": 250.0,
+          "deep": 1.32,
+          "light": 0.6,
+          "along": null,
+          "cross": 6.0
+        },
+        "keys": {
+          "weigh": "w250",
+          "deep": "deep0",
+          "light": "light0",
+          "along": "along6",
+          "cross": "cross6"
+        }
+      },
+      {
+        "code": "C2",
+        "material": "配平树脂杯，软底垫",
+        "read": {
+          "weigh": 250.0,
+          "deep": 2.0,
+          "light": 0.6,
+          "along": null,
+          "cross": 6.0
+        },
+        "keys": {
+          "weigh": "w250",
+          "deep": "deep1",
+          "light": "light1",
+          "along": "along6",
+          "cross": "cross6"
+        }
+      },
+      {
+        "code": "C9",
+        "material": "金属内胆，玻璃感外壳",
+        "read": {
+          "weigh": 460.0,
+          "deep": 1.32,
+          "light": 0.6,
+          "along": null,
+          "cross": 6.0
+        },
+        "keys": {
+          "weigh": "w460",
+          "deep": "deep0",
+          "light": "light0",
+          "along": "along6",
+          "cross": "cross6"
+        }
+      },
+      {
+        "code": "C4",
+        "material": "配重玻璃杯，细棱外壳",
+        "read": {
+          "weigh": 460.0,
+          "deep": 1.32,
+          "light": 0.6,
+          "along": null,
+          "cross": 3.0
+        },
+        "keys": {
+          "weigh": "w460",
+          "deep": "deep0",
+          "light": "light0",
+          "along": "along3",
+          "cross": "cross3"
+        }
+      }
+    ],
+    "checks": {
+      "adaptive": {
+        "weigh": {
+          "250": {
+            "row_indices": [
+              0,
+              1
+            ],
+            "next": [
+              "deep"
+            ]
+          },
+          "460": {
+            "row_indices": [
+              2,
+              3
+            ],
+            "next": [
+              "cross"
+            ]
+          }
+        }
+      },
+      "fixed_best_classes": 3,
+      "fixed_best_unique": 2,
+      "total": 4,
+      "fixed_test_count": 10
+    }
+  },
+  {
+    "id": "grip",
+    "title": "木纹弧柄",
+    "desc": "顺着长轴有仿木凸纹，拇指位有独立按压垫。",
+    "spot": "拇指垫",
+    "cards": [
+      {
+        "code": "H3",
+        "material": "原木握柄，宽纹硬垫",
+        "read": {
+          "weigh": 230.0,
+          "deep": 1.32,
+          "light": 0.6,
+          "along": null,
+          "cross": 6.0
+        },
+        "keys": {
+          "weigh": "w230",
+          "deep": "deep0",
+          "light": "light0",
+          "along": "along6",
+          "cross": "cross6"
+        }
+      },
+      {
+        "code": "H8",
+        "material": "轻塑料握柄，宽纹硬垫",
+        "read": {
+          "weigh": 110.0,
+          "deep": 1.32,
+          "light": 0.6,
+          "along": null,
+          "cross": 6.0
+        },
+        "keys": {
+          "weigh": "w110",
+          "deep": "deep0",
+          "light": "light0",
+          "along": "along6",
+          "cross": "cross6"
+        }
+      },
+      {
+        "code": "H1",
+        "material": "实心复合柄，细纹硬垫",
+        "read": {
+          "weigh": 230.0,
+          "deep": 1.32,
+          "light": 0.6,
+          "along": null,
+          "cross": 3.0
+        },
+        "keys": {
+          "weigh": "w230",
+          "deep": "deep0",
+          "light": "light0",
+          "along": "along3",
+          "cross": "cross3"
+        }
+      },
+      {
+        "code": "H6",
+        "material": "配重包胶柄，细纹软垫",
+        "read": {
+          "weigh": 230.0,
+          "deep": 2.0,
+          "light": 0.6,
+          "along": null,
+          "cross": 3.0
+        },
+        "keys": {
+          "weigh": "w230",
+          "deep": "deep1",
+          "light": "light1",
+          "along": "along3",
+          "cross": "cross3"
+        }
+      }
+    ],
+    "checks": {
+      "adaptive": {
+        "cross": {
+          "6": {
+            "row_indices": [
+              0,
+              1
+            ],
+            "next": [
+              "weigh"
+            ]
+          },
+          "3": {
+            "row_indices": [
+              2,
+              3
+            ],
+            "next": [
+              "deep"
+            ]
+          }
+        }
+      },
+      "fixed_best_classes": 3,
+      "fixed_best_unique": 2,
+      "total": 4,
+      "fixed_test_count": 10
+    }
+  },
+  {
+    "id": "pad",
+    "title": "压纹皮面掌托",
+    "desc": "拱面带细小皮纹和定向压棱，中央下方有支承层。",
+    "spot": "中央支承层",
+    "cards": [
+      {
+        "code": "P5",
+        "material": "常规发泡底，宽纹",
+        "read": {
+          "weigh": 180.0,
+          "deep": 2.0,
+          "light": 0.6,
+          "along": null,
+          "cross": 6.0
+        },
+        "keys": {
+          "weigh": "w180",
+          "deep": "deep1",
+          "light": "light1",
+          "along": "along6",
+          "cross": "cross6"
+        }
+      },
+      {
+        "code": "P3",
+        "material": "轻量发泡底，宽纹",
+        "read": {
+          "weigh": 140.0,
+          "deep": 2.0,
+          "light": 0.6,
+          "along": null,
+          "cross": 6.0
+        },
+        "keys": {
+          "weigh": "w140",
+          "deep": "deep1",
+          "light": "light1",
+          "along": "along6",
+          "cross": "cross6"
+        }
+      },
+      {
+        "code": "P8",
+        "material": "刚性底托，宽纹",
+        "read": {
+          "weigh": 180.0,
+          "deep": 1.32,
+          "light": 0.6,
+          "along": null,
+          "cross": 6.0
+        },
+        "keys": {
+          "weigh": "w180",
+          "deep": "deep0",
+          "light": "light0",
+          "along": "along6",
+          "cross": "cross6"
+        }
+      },
+      {
+        "code": "P1",
+        "material": "刚性底托，细纹",
+        "read": {
+          "weigh": 180.0,
+          "deep": 1.32,
+          "light": 0.6,
+          "along": null,
+          "cross": 3.0
+        },
+        "keys": {
+          "weigh": "w180",
+          "deep": "deep0",
+          "light": "light0",
+          "along": "along3",
+          "cross": "cross3"
+        }
+      }
+    ],
+    "checks": {
+      "adaptive": {
+        "deep": {
+          "2": {
+            "row_indices": [
+              0,
+              1
+            ],
+            "next": [
+              "weigh"
+            ]
+          },
+          "1.32": {
+            "row_indices": [
+              2,
+              3
+            ],
+            "next": [
+              "cross"
+            ]
+          }
+        }
+      },
+      "fixed_best_classes": 3,
+      "fixed_best_unique": 2,
+      "total": 4,
+      "fixed_test_count": 10
+    }
+  }
+]

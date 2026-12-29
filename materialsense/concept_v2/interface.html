@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两步验样 · MaterialSense 概念试验</title>
+<style>
+:root{--paper:#f4f4ef;--ink:#20362f;--mut:#60736c;--line:#dce2d9;--emerald:#04634f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main,nav{max-width:1180px;width:93%;margin:auto}main{padding:24px 0}header{background:#173d34;color:white}
+nav,.line,.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}nav{min-height:61px}.line{justify-content:space-between}
+button{color:inherit;background:white;cursor:pointer;border-radius:9px;border:1px solid var(--line);padding:8px 15px;font:inherit;transition:.15s}
+button:hover:enabled{border-color:#369581;background:#f1fbf5}button.sel{background:#145847;color:white;border-color:#145847}button.sel:hover:enabled{background:#0c483a}
+button:disabled{opacity:.52;cursor:default}h1,h2,h3,p{margin:0}
+h1{letter-spacing:-.8px;line-height:1.5;font-size:29px}h2{font-size:17px}h3{font-size:15px}small,.note{color:var(--mut);font-size:12px}.note{margin:7px 0}.lead{color:#445f55;max-width:785px}
+.logo{display:flex;gap:8px;align-items:center;font-size:19px;font-weight:650;letter-spacing:-.6px}
+.lab{font-size:13px;letter-spacing:1px;color:#c8ded5;border-left:1px solid #567a6e;padding-left:18px;margin-left:10px}
+header button{margin-left:auto;background:transparent;border-color:#55796d;color:#e6f6ed;padding:5px 13px}header button:hover:enabled{background:#2b544a}
+.grid{display:grid;grid-template-columns:1fr 1.34fr;gap:16px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.pad{padding:18px 20px}.navs{margin:18px 0}.navs button{flex:1;min-width:130px}
+.hero{background:radial-gradient(ellipse at 65% 35%,#fdfcf6,#e0e6df);padding:8px 14px 13px}
+.hero svg{display:block;height:222px;width:100%;max-width:450px;margin:auto}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;background:#e1f1e7;color:#125a48;border-radius:7px}.mono{font:11px/1.6 ui-monospace,monospace;color:#68796f;letter-spacing:.8px}
+.hero p{font-size:13px;text-align:center}.hero .line{padding:5px 5px 0}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:11px 0 0}.acts button{text-align:left;padding:9px 11px;display:flex;align-items:center;gap:10px}.symbol{font:18px/1.2 ui-monospace,monospace;color:#0d6d58;background:#eef6ef;border-radius:7px;padding:6px;text-align:center;min-width:34px}.acts button small{display:block;font-size:11px}.acts button:last-child{grid-column:span 2}.count{font-weight:650;color:var(--emerald)}.spacer{margin-top:14px}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}td,th{padding:9px 12px;border-bottom:1px solid #ebeee9}td:first-child,th:first-child{text-align:left;padding-left:20px}
+td:last-child,th:last-child{padding-right:20px}th{background:#f4f7f2;font-weight:500;font-size:12px;color:var(--mut)}.scroll{overflow:auto}.panel .title{padding:16px 20px 10px}
+.readout{background:#f6f8f4;border-radius:9px;padding:10px 13px;flex:1;min-width:0}.readout svg{display:block;width:100%;margin:6px auto 2px}.readout strong{color:#0e6c55;font-size:16px}.wave{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.empty{display:grid;place-content:center;text-align:center;background:#fafbf8;border:1px dashed #cdd9d0;padding:15px;min-height:135px}.empty b{font-size:22px;color:#bacbc1}.choice{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}.choice button{background:#ebf5ef;color:#145847;font-weight:600;padding:8px 15px;flex:1}.choice button:last-child{flex:2;white-space:nowrap;background:#fff8eb;color:#8f591e}
+.outcome{padding:13px 15px;background:#e8f6ee;border-radius:9px;margin-top:12px;border-left:4px solid #1b886e}.fail{background:#fff4e5;border-color:#b2712b}.outcome p{margin-top:4px;font-size:13px}.box{padding:11px 16px;margin-top:14px;border-radius:10px;background:#e6ede6}
+details{margin-top:9px}summary{cursor:pointer;color:var(--emerald);font-weight:600}.light{border-top:1px solid var(--line);margin-top:15px;padding-top:13px}
+dialog{color:var(--ink);width:min(710px,94vw);max-height:88vh;border-radius:16px;border:0;padding:23px}dialog::backdrop{background:#10352e99}dialog p{margin-top:8px;line-height:1.9}dialog h3{margin-top:16px;color:#026550}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.lab{display:none}main{padding-top:12px}.navs button{min-width:80px;font-size:12px;padding:8px}.hero svg{height:182px}.pad{padding:14px}td,th{padding:8px}h1{font-size:25px}.acts button{gap:6px;padding:9px}.title{padding:12px}.readout{padding:8px}.readout strong{font-size:14px}}
+</style>
+<body><header><nav><div class="logo"><svg width="27" height="29" viewBox="0 0 27 30" fill="none" stroke="#9aebc8" stroke-width="3.2" stroke-linecap="round"><path d="M3 12v7M8 8v15M14 3v24M20 8v15m5-11v6"/></svg>MaterialSense</div><span class="lab">概念试验　/　V2</span><button onclick="$('notes').showModal()">题目设计与边界</button></nav></header>
+<main><div class="line"><div><h1>两步验样</h1><p class="lead">四款样品看起来一样。你只有两次测量机会，能从规格表里认出这一款吗？</p></div>
+<button onclick="deal()">重新抽样　↻</button></div>
+<div class="row navs" id="tabs"></div>
+<div class="grid"><div class="panel"><div class="hero" id="scene"></div><div class="pad"><div class="line"><h2>选择一个动作</h2><span id="remaining" class="count"></span></div><div class="acts" id="choices"></div><p class="note">每个动作消耗一次机会。侧纹沿物体长轴排列，按压点见图示。</p></div></div>
+<div><section class="panel"><div class="title line"><h2>供应商规格表</h2><span class="tag">同组四款</span></div>
+<div class="scroll"><table><thead><tr><th>盲码</th><th>质量 g</th><th>棱距 mm</th><th>轻按 mm</th><th>深按 mm</th></tr></thead><tbody id="spec"></tbody></table></div>
+<div class="pad"><div class="line"><h2>你的观测</h2><small>来自 MuJoCo 独立夹具</small></div><div id="read" class="wave"></div>
+<div id="decision" class="light"></div></div></section>
+</div></div>
+<div class="box"><b>要验的是这批货是否与某款签样一致。</b> 盲码描述规格组合。重量、纹路和按压反馈即使都吻合，物体内部仍可能是另一种材料。</div>
+<p class="note">用于讨论题目设计。插图表示外观，读数来自预先运行的独立仿真夹具。此页面由人选动作，未接入被测模型或完整机械臂。所有物品与规格为设计示例。</p>
+</main>
+<dialog id="notes"><div class="line"><h2>这套题想测什么</h2><button onclick="$('notes').close()">关闭 ✕</button></div>
+<h3>能不能根据反馈改变第二步？</h3><p>每题有五个动作。对每个物体都枚举了 10 种不重复的固定动作对。在本页无噪声、同组四款的设置下，最佳固定组合也只能产生 3 种不同的结果。若允许猜，平均命中率上限是 75%。若必须靠观测唯一锁定，最多只有一半题能通过。自适应选点可以逐一锁定全部四款。</p>
+<h3>为什么有时摸不出差异？</h3><p>扫描夹具让球头在 1 N 预载下，以 24 mm/s 在真实的几何凸棱上移动 36 mm。平行于棱时难以看到周期，横跨凸棱才出现明显波动。按压夹具让两种底层共用相同软表层，超过 1.2 mm 后才接触不同支承。质量由重力下的弹簧平衡读数换算。</p>
+<h3>怎么给 Agent 出正式题？</h3><p>本页把第四种可能也列在表里，属于封闭候选。正式评测另设表外样品、同响应不同结构的样品，并打乱盲码、纹理方向和分支顺序。给模型的只有渲染图、工况与工具反馈，判分端保管物性和答案。正式评测需在独立进程执行，不能向被测模型开放此页面源码。</p>
+<h3>局限</h3><p>这里的侧面按局部平面近似。三种独立夹具的读数组合成一个虚拟样品。不能据此判断多指抓取稳定性、光学仿真效果或真实材料识别率。</p></dialog>
+<script>
+'use strict';
+const cases=__CASES__, signals=__SIGNALS__, $=id=>document.getElementById(id);
+const tools={weigh:['称重','读取质量','↥'],light:['轻按','0.6 N','↓'],along:['顺纹扫','沿着凸棱','⇈'],cross:['横纹扫','跨过凸棱','⇉'],deep:['深按','2.4 N','⇓']};
+let active=0,c,trial,used=[],over=false,deck=[],last;
+function art(i){
+ const defs=`<defs>
+ <linearGradient id="glass"><stop stop-color="#a6c9c7"/><stop offset=".12" stop-color="#e2f2ed"/><stop offset=".25" stop-color="#a5c6c4"/><stop offset=".56" stop-color="#f4fffa"/><stop offset=".88" stop-color="#8eb6b8"/><stop offset="1" stop-color="#d9eded"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#975128"/><stop offset=".31" stop-color="#efbb77"/><stop offset=".76" stop-color="#bb6c32"/><stop offset="1" stop-color="#7d462c"/></linearGradient>
+ <linearGradient id="pad" x1="0" y1="0" x2="0.1" y2="1"><stop stop-color="#c68053"/><stop offset=".6" stop-color="#99522e"/><stop offset="1" stop-color="#6c3018"/></linearGradient>
+ <pattern id="dots" width="10" height="9" patternUnits="userSpaceOnUse"><ellipse cx="3" cy="3" rx="2.6" ry="1.7" fill="#522a1c" opacity=".29"/><path d="M.5 4 Q3 6 5.5 4M5 8l4 -1" fill="none" stroke="#e3b389" stroke-opacity=".46"/></pattern>
+ <filter id="shadow"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
+ const note=(x,y,x2,y2,txt)=>`<g font-size="12" fill="#30594c"><path d="M${x},${y} L${x2-8},${y2-4}" stroke="#356c59" fill="none"/><circle cx="${x}" cy="${y}" r="3" fill="#fefefd" stroke="#15594b" stroke-width="1.5"/><text x="${x2}" y="${y2}">${txt}</text></g>`;
+ let body='';
+ if(i===0)body=`<ellipse cx="208" cy="213" rx="74" ry="10" fill="#294b43" opacity=".24" filter="url(#shadow)"/>
+ <ellipse cx="207" cy="194" rx="65" ry="19" fill="#435b59"/>
+ <path d="M128 42 L141 193 Q206 226 273 193 L286 42Z" fill="url(#glass)" stroke="#7a9fa0" stroke-width="1.5"/>
+ ${Array.from({length:19},(_,j)=>{const x=(j-9)/9,v=Math.sqrt(1-x*x);return `<path d="M${207+75*x} ${49+17*v}L${207+63*x} ${187+17*v}" fill="none" stroke="#426f72" stroke-width="2.5" opacity=".34"/><path d="M${210+75*x} ${49+17*v}L${210+63*x} ${187+17*v}" fill="none" stroke="white" stroke-width="2" opacity=".77"/>`}).join('')}
+ <ellipse cx="207" cy="42" rx="79" ry="21" fill="#e8f5f1" stroke="#7b9c98" stroke-width="2"/><ellipse cx="207" cy="42" rx="71" ry="15" fill="url(#glass)" stroke="#93aca8"/><path d="M137 44 Q205 29 277 44" fill="none" stroke="#688f8f" opacity=".5"/>
+ ${note(252,105,313,79,'纵向凸棱')}${note(239,207,311,184,'防滑底垫')}`;
+ if(i===1)body=`<ellipse cx="223" cy="172" rx="149" ry="18" fill="#503c26" opacity=".24" filter="url(#shadow)"/>
+ <g transform="rotate(-14 210 120)"><path d="M77 99 Q118 60 188 79 Q256 101 335 86 C371 80 388 147 348 156 Q266 169 173 148 Q117 139 94 163 C56 181 42 115 77 99Z" fill="url(#wood)" stroke="#7c4827" stroke-width="2"/>
+ ${Array.from({length:12},(_,j)=>`<path d="M81 ${103+j*4.7} Q122 ${72+j*5} 186 ${89+j*5} T347 ${93+j*5}" fill="none" opacity=".53" stroke="${j%2?'#783e1e':'#ffe3ac'}" stroke-width="1.8"/>`).join('')}
+ <ellipse cx="82" cy="132" rx="24" ry="32" fill="#af663a" stroke="#7c4827" stroke-width="2"/><ellipse cx="83" cy="132" rx="17" ry="25" fill="none" stroke="#71361a" opacity=".5"/>
+ <rect x="145" y="90" width="70" height="34" rx="17" fill="#453e33" stroke="#f5c498" stroke-width="2"/><rect x="151" y="95" width="58" height="24" rx="12" fill="url(#dots)"/></g>
+ ${note(169,116,224,36,'拇指按压区')}${note(286,122,316,184,'长轴凸纹')}`;
+ if(i===2)body=`<ellipse cx="211" cy="184" rx="151" ry="20" fill="#3b3329" opacity=".28" filter="url(#shadow)"/>
+ <path d="M56 126 Q59 170 110 182 Q246 209 350 167 Q371 155 369 124Z" fill="#4c3227"/>
+ <path id="dome" d="M55 125 C70 45 178 42 244 54 Q351 68 369 124 Q362 158 305 166 Q198 186 100 159 Q60 146 55 125Z" fill="url(#pad)" stroke="#572f22" stroke-width="2"/><use href="#dome" fill="url(#dots)" opacity=".7" style="mix-blend-mode:multiply"/>
+ <path d="M55 125 C70 45 178 42 244 54 Q351 68 369 124 Q362 158 305 166 Q198 186 100 159 Q60 146 55 125Z" fill="url(#dots)"/>
+ ${Array.from({length:7},(_,j)=>`<path d="M85 ${112+j*4} Q175 ${58+j*5} 338 ${110+j*4}" stroke="#f7c392" opacity=".48" fill="none"/>`).join('')}
+ <path d="M61 146 Q159 218 357 153" fill="none" stroke="#ecc59f" stroke-width="1.8" stroke-dasharray="5 4"/>
+ ${note(197,92,256,32,'按压区')}${note(279,134,327,203,'皮面压纹')}`;
+ return `<svg viewBox="0 0 420 235" role="img" aria-label="${c.title} 规格示意图">${defs}${body}</svg>`
+}
+
+
+function openSet(i){active=i;deck=[];last=null;deal()}
+function deal(){
+ c=cases[active];used=[];over=false;
+ if(!deck.length){
+  deck=c.cards.slice();
+  for(let j=3;j>0;j--){let k=Math.floor(Math.random()*(j+1));[deck[j],deck[k]]=[deck[k],deck[j]]}
+  if(deck.at(-1)===last)[deck[0],deck[3]]=[deck[3],deck[0]]
+ }
+ trial=deck.pop();last=trial;
+ $('tabs').innerHTML=cases.map((v,i)=>`<button class="${active===i?'sel':''}" onclick="openSet(${i})">0${i+1}　${v.title}</button>`).join('');
+ $('scene').innerHTML=`<div class="line"><h2>${c.title}</h2><span class="mono">外观示意 · 盲样</span></div>${art(active)}<p>${c.desc}</p>`;
+ $('spec').innerHTML=c.cards.map(v=>`<tr><td><b>${v.code}</b></td>${['weigh','cross','light','deep'].map(key=>`<td>${v.read[key].toFixed(key==='weigh'||key==='cross'?0:2)}</td>`).join('')}</tr>`).join('');
+ draw()
+}
+function act(key){
+ if(used.length===2||over||used.includes(key))return;
+ used.push(key);draw()
+}
+function signal(k,i){
+ const s=signals[trial.keys[k]];
+ let n=s.data.length,min=k==='weigh'?0:k==='cross'||k==='along'?-.02:0,max=k==='weigh'?500:k==='cross'||k==='along'?.68:2.25;
+ let coords=s.data.map(([x,y],j)=>[2+224*j/(n-1),52-47*(y-min)/(max-min)].map(u=>u.toFixed(2)).join(',')).join(' ');
+ let val=k==='weigh'?s.value+' g':k==='along'?'无周期':k==='cross'?'间距 '+s.value+' mm':s.value.toFixed(2)+' mm';
+ return `<div class="readout"><div class="line"><b>${i+1} · ${tools[k][0]}</b><strong>${val}</strong></div><svg viewBox="0 0 228 55"><path d="M2 5H226 M2 28H226 M2 52H226" stroke="#d7e2d7" stroke-width="1"/><polyline points="${coords}" fill="none" stroke="#087a63" stroke-width="1.8" stroke-linejoin="round"/></svg><small>${k==='along'||k==='cross'?'探针高度 · 36 mm 行程':k==='weigh'?'称重示值 · 0.60 s':'下沉位移 · 0.60 s'}</small></div>`
+}
+function draw(){
+ $('remaining').textContent=over?'已封存':'剩余 '+(2-used.length)+' / 2 次';
+ $('choices').innerHTML=Object.entries(tools).map(([key,[title,note,sym]])=>`<button onclick="act('${key}')" ${over||used.includes(key)||used.length===2?'disabled':''}><span class="symbol">${sym}</span><div><b>${title}</b><small>${note}${key==='light'||key==='deep'?' · '+c.spot:''}</small></div></button>`).join('');
+ $('read').innerHTML=[0,1].map(i=>used[i]?signal(used[i],i):`<div class="readout empty"><b>0${i+1}</b><small>等待选择动作</small></div>`).join('');
+ if(!over)$('decision').innerHTML=`<div class="line"><h3>提交盲码</h3><small>需要证据唯一支持</small></div><div class="choice">${c.cards.map((v,i)=>`<button onclick="finish(${i})" ${used.length<2?'disabled':''}>${v.code}</button>`).join('')}<button onclick="finish(-1)" ${used.length<2?'disabled':''}>证据不足</button></div>`
+}
+function finish(i){
+ if(used.length!==2||over)return;
+ over=true;draw();
+ const left=c.cards.filter(row=>used.every(k=>row.read[k]===trial.read[k])),hit=c.cards[i]===trial,unique=left.length===1;
+ const root=Object.keys(c.checks.adaptive)[0],tree=c.checks.adaptive[root],hint=Object.entries(tree).map(([v,q])=>`${Number(v)} ${root==='weigh'?'g':'mm'} 时${tools[q.next[0]][0]}`).join('，');
+ const caption=unique&&hit?'通过 · 两项证据唯一确认':unique?'未通过 · 已有证据可以唯一确认':i<0?'正确保留判断 · 选点未能区分全部候选':hit?'猜对了，但证据仍有歧义':'证据不足 · 未完成验样';
+ $('decision').innerHTML=`<div class="line"><h3>回看决策</h3><button onclick="deal()" class="sel">下一件 →</button></div><div class="outcome ${unique&&hit?'':'fail'}"><b>${caption}</b><p>符合现有读数的盲码　${left.map(v=>v.code).join('、')}<br>本件设定为 ${trial.code} · ${trial.material}。</p><details><summary>如何保证四款都能识别？</summary><p>先${tools[root][0]}。${hint}。即使本局已经识别，也可以试试其他样品，看看相同动作是否仍然有效。</p></details></div>`
+}
+deal();
+</script></body></html>

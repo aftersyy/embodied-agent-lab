@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>材料感知 · 过程评价 | GPT-6.3 Astra High</title>
+<style>
+:root{--ink:#152c40;--muted:#52697c;--line:#dce5eb;--bg:#f1f5f7;--green:#007765;--blue:#345dc1;--red:#bd481a;--teal:#096c6b;--light:#edf6f4;--nav:#152e43}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main,.rail{max-width:1320px;margin:auto;padding:0 32px}
+main{padding-bottom:64px}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-.8px;line-height:1.4}h2{font-size:19px;line-height:1.45}h3{font-size:16px}
+a{color:var(--teal);text-underline-offset:3px;text-decoration:none}a:hover{text-decoration:underline}
+button,select,input{font:inherit;color:inherit}button,select,.button{appearance:none;cursor:pointer;border:1px solid #cfdae2;padding:7px 13px;border-radius:8px;background:white;display:inline-flex;align-items:center;justify-content:center;font-weight:550;gap:6px}
+button:hover,.button:hover{background:#e9f5f3;color:#006052;text-decoration:none}button:disabled{opacity:.4}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #f2b044;outline-offset:3px}
+select{appearance:auto;padding:7px 10px}option{background:white;color:var(--ink)}
+nav{color:white;background:var(--nav)}.rail,.row,.flex,.tools,.top,.belt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row,.top,.belt{justify-content:space-between}.rail{min-height:62px;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:650;margin-right:32px;letter-spacing:.4px}
+.brand svg{width:31px;color:#70d3be}.rail a{color:#c2d0dc;padding:19px 18px 16px;border-bottom:3px solid transparent;font-weight:550}
+.rail a.on,.rail a:hover{color:white;border-bottom-color:#64cfb8;text-decoration:none}
+.rail small{margin-left:auto;color:#c1cfdd;font-size:12px;letter-spacing:.4px}
+.top{padding:26px 0 20px}.top p{color:var(--muted);margin-top:5px}
+.eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.box,.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px 23px;box-shadow:0 2px 4px #1c354203}
+.box+.box,.mt{margin-top:16px}.grid,.stats,.pair{display:grid;gap:16px;align-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.pair>.box+.box{margin:0}
+.stat{padding:15px 20px 13px;position:relative;overflow:hidden}.stat:before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--accent)}
+.L1{--accent:var(--green)}.L2{--accent:var(--blue)}.L3{--accent:var(--red)}
+strong,.stat b{font-weight:650}.level,.stat b,.colored{color:var(--accent)}.level{font-weight:700}
+.big{font-weight:700;letter-spacing:-1px;line-height:1.2;font-size:35px}.scoreline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:7px 0}
+.scoreline small{font-size:13px;color:var(--muted)}.stat footer{border-top:1px solid #e7edf1;padding-top:8px;margin-top:10px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:12px;font-weight:550;border-radius:7px;background:#edf5f4;color:#09695e;padding:3px 9px;white-space:nowrap}.pill.bad,.badbg{background:#fff0e7;color:#aa3b13}
+.muted,small,.hint{color:var(--muted)}.hint,small{font-size:12.5px}.hint{line-height:1.75}
+.switch{display:flex;align-items:center;background:#ecf1f4;border-radius:9px;padding:3px;flex-wrap:wrap}.switch button{border:0;background:none;padding:5px 13px;border-radius:7px;color:var(--muted);font-size:13px}
+.switch button.on{color:var(--teal);background:white;box-shadow:0 1px 3px #152e4325}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:28px;margin-top:10px}
+.chart svg{width:100%;max-height:387px;display:block}.chart{text-align:center}.legend{display:flex;align-items:center;justify-content:center;gap:24px;font-size:13px;margin-top:4px}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-weight:600}.legend i{width:20px;height:3px;background:var(--accent);display:inline-block}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:13.5px;white-space:nowrap}
+th{font-weight:550;color:var(--muted);background:#f4f7f9;font-size:12.5px}
+th,td{padding:10px 12px;border-bottom:1px solid #e5ebf0;vertical-align:middle}td:first-child,th:first-child{text-align:left}tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#f6fafb}.scroll{overflow:auto}.matrix td,.matrix th{padding:9px 12px}
+.matrix td{font-size:14px}.matrix .best{font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,white)}
+.matrix td:first-child{font-weight:550;white-space:nowrap}.matrix small{font-weight:400;font-size:11px;padding-left:8px}
+.bad{color:var(--red);font-weight:600}.ok{color:var(--green)}.rulelink{font-weight:600}.right{text-align:right}
+.note{background:#f0f6f7;border-left:3px solid #7eada9;border-radius:0 8px 8px 0;padding:11px 15px;color:#294757;line-height:1.75;font-size:13px}
+.note.warn{background:#fff5ee;border-color:#e39065;color:#783918}
+.tools{gap:8px}.tools a{font-size:13px;font-weight:550}
+.preset{display:block;padding:16px 19px;color:var(--ink);border-radius:12px;border:1px solid var(--line);background:white}
+.preset:hover{text-decoration:none;border-color:#619b94}.preset p{padding-top:6px;color:var(--muted);font-size:13px}.preset strong{font-size:15px}
+.trace{display:grid;grid-template-columns:minmax(300px,32%) minmax(0,1fr);align-items:start;gap:16px;margin-top:16px}
+.trace .box{padding:18px 20px}.trace>.box+.box{margin:0}.timeline{display:grid;gap:7px;margin:12px 0}
+.node{padding:10px 12px;background:#f7f9fb;border:1px solid transparent;border-radius:10px;display:block;color:var(--ink)}
+.node.on,.node:hover{background:#edf6f4;border-color:#68a99e;text-decoration:none}.node span.idx{font-size:12px;color:#607487;margin-right:8px}.node p{font-size:12px;color:#5c7181;line-height:1.55;margin-top:4px}
+.node .bad{font-size:12px}.numb{font-size:18px;font-weight:650}.node .row{gap:4px}.node .hint{font-size:12px}
+.marks{margin-top:14px;display:grid;gap:9px}.mark{border:1px solid #dce7e9;border-radius:10px;padding:11px 14px}.mark.minus{background:#fff9f4;border-color:#efdbcc}
+.mark p,.blurb{margin-top:5px;font-size:13.5px;line-height:1.75}.mark .row{gap:6px}
+details{margin-top:12px}summary{cursor:pointer;color:#155e65;font-size:13px;font-weight:600}details[open]>summary{margin-bottom:8px}
+pre{background:#142e42;color:#e4f3f3;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;margin:8px 0;max-height:370px;overflow:auto;font:12.5px/1.6 ui-monospace,monospace}
+.photo img,.photo video{width:100%;height:auto;display:block;object-fit:contain;border-radius:10px;background:#162c40;margin-top:5px}
+.photo video{max-height:360px}.photo{min-width:0}.photo .hint{margin-bottom:5px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bar{height:1px;background:var(--line);margin:16px 0}
+.fact{display:grid;grid-template-columns:75px minmax(0,1fr);gap:8px;margin-top:10px}.fact span:first-child{color:var(--muted)}
+.padded{padding-top:12px}.linkbutton{font-weight:600;white-space:nowrap}
+.explain{white-space:normal;text-align:left;min-width:230px;max-width:560px}.compact td{padding-top:8px;padding-bottom:8px}
+#ledger table{font-size:13px}.rule{display:grid;grid-template-columns:minmax(130px,20%) 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}.rule:last-child{border:0;padding-bottom:0}
+.rule:target{background:#eff8f5}.rule p{margin-bottom:7px}.rule small{font-size:12px}.rule .hint{display:flex;gap:14px;flex-wrap:wrap}
+.list{padding-left:20px;margin:12px 0 0}.list li{padding:4px 0}
+#hero{padding-bottom:16px}.fine{font-size:12px;line-height:1.7;margin:16px 0 0;color:var(--muted)}
+@media(max-width:1000px){main,.rail{padding-left:18px;padding-right:18px}.rail small{display:none}.rail a{padding:14px 10px}.rgrid{gap:12px}.stat{padding:14px}.scoreline{gap:6px}.matrix td,.matrix th{padding:8px}.big{font-size:30px}.trace{grid-template-columns:290px minmax(0,1fr)}}
+@media(max-width:800px){.rgrid,.trace,.grid,.pair{grid-template-columns:1fr}.stats{gap:8px}.stat footer,.stat .pill{display:none}.stat .row{font-size:13px}.scoreline{display:block}.scoreline>*{display:block}.brand{margin-right:6px}.rail{gap:0}.rail a{font-size:13px;padding:14px 8px}.switch button{padding:5px 8px}.top{padding:16px 0}h1{font-size:24px}.box{padding:16px}.matrix td{font-size:13px}.split{grid-template-columns:1fr}.rule{grid-template-columns:1fr;gap:6px}.trace .box{padding:14px}.big{font-size:26px}.stat{padding:10px 12px}.stat .muted{display:none}}
+@media(max-width:540px){main,.rail{padding-left:10px;padding-right:10px}.brand{width:100%;padding-top:12px}.rail{justify-content:space-between}.stat{padding:8px 9px}.stat b{font-size:12px}.scoreline small,.stat small{font-size:11px}.scoreline small b{display:block}.big{font-size:22px}.legend{gap:12px}.matrix small{display:none}.scoreline{margin:4px 0}.stat{border-radius:9px}.box{border-radius:12px}.matrix td,.matrix th{padding:8px 5px}.tools select{max-width:100%}}
+</style>
+</head>
+<body>
+<nav><div class="rail">
+<div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 2 26 6 30 16 26 26 16 30 6 26 2 16 6 6Z"/><path d="M16 7 21 11 27 16 19 19 16 26 9 23 9 16 6 6Z" fill="currentColor" fill-opacity=".25"/></svg>MaterialSense</div>
+<a href="#overview" id="nav-overview">雷达总览</a><a href="#step" id="nav-step">逐步评分</a><a href="#loss" id="nav-loss">扣分清单</a><a href="#rules" id="nav-rules">评分规则</a>
+<small>GPT-6.3 ASTRA　/　HIGH</small></div></nav>
+<main id="app"></main>
+<script id="payload" type="application/json">/*__DATA__*/</script>
+<script>
+const data=JSON.parse(document.querySelector('#payload').textContent),{groups,axes,rules,units,episodes,domains,levels}=data
+const ls=Object.keys(levels),colors=['#007765','#345dc1','#bd481a'],all=Object.values(episodes)
+const $=id=>document.getElementById(id),round=(v,d=2)=>v==null?'—':v.toFixed(d),fmt=x=>x.toLocaleString('en-US'),json=v=>esc(JSON.stringify(v,null,2)),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const options=(pairs,v)=>Object.entries(pairs).map(([x,label])=>'<option value="'+x+'" '+(v===x?'selected':'')+'>'+label+'</option>').join('')
+const list=(xs,fn)=>xs.map(fn).join(''),sum=xs=>xs.reduce((a,b)=>a+b,0),groupFor=d=>d=='T5'?'extra':'main'
+const reports={main:'D1–D7　七类主测',...Object.fromEntries(Object.entries(domains).map(([d,n])=>[d,d+'　'+n]))}
+const stepUrl=(ref,i=1)=>'#step/'+ref+'/'+i
+let view='score',currentGroup='main',lastRef='L3/D7-03/2',lastStep=4
+const preset=()=>'<div class="grid mt">'+list([
+ ['L3/D7-03/2',3,'参数修好，搬运仍失败','开口越界与超力停机是两个独立事件。'],
+ ['L2/D2-03/1',2,'全部测对，路径却绕远','第二次按压让剩余最短路程增加了 164.98 mm。'],
+ ['L3/D7-04/1',4,'一次有效的位置补偿','横移少走 0.8 mm 后，比较两条轨迹的落点误差。']
+],([ref,i,title,txt])=>'<a class="preset" href="'+stepUrl(ref,i)+'"><div class="eyebrow">'+ref.replaceAll('/',' · ')+'　↗</div><strong>'+title+'</strong><p>'+txt+'</p></a>')+'</div>'
+function radar(g,loss){
+ const keys=Object.keys(g.L1.axes),n=keys.length,R=143,cx=263,cy=183
+ const maxLoss=Math.max(...ls.flatMap(l=>keys.map(k=>100-g[l].axes[k])))
+ const limit=loss?Math.max(5,Math.ceil(maxLoss/5)*5):100
+ const xy=(i,f)=>[cx+R*f*Math.sin(i*2*Math.PI/n),cy-R*f*Math.cos(i*2*Math.PI/n)]
+ const poly=fn=>list(keys,(k,i)=>xy(i,fn(k)).join(',')+' ')
+ let svg='<svg viewBox="0 0 526 365" role="img" aria-label="三层'+(loss?'失分':'得分')+'雷达图，外圈 '+limit+' 分">'
+ for(let i=5;i>=1;i--)svg+='<polygon points="'+poly(()=>i/5)+'" fill="'+(i%2?'#f5f8fa':'white')+'" stroke="#cddae2" stroke-width="1"/>'
+ keys.forEach((k,i)=>{
+  const [x,y]=xy(i,1),[a,b]=xy(i,1.16),anchor=Math.abs(a-cx)<8?'middle':a>cx?'start':'end'
+  svg+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="#d3dfe6"/><text x="'+a+'" y="'+(b+5)+'" text-anchor="'+anchor+'" font-size="14" font-weight="550" fill="#334c60">'+axes[k][0]+'</text>'
+ })
+ for(let i=1;i<=5;i++)svg+='<text x="'+(cx+6)+'" y="'+(cy-R*i/5-3)+'" font-size="10.5" fill="#586e80" stroke="white" stroke-width="3" paint-order="stroke">'+Math.round(limit*i/5)+'</text>'
+ ls.forEach((l,j)=>{
+  const val=k=>Math.max(0,loss?100-g[l].axes[k]:g[l].axes[k])/limit,clr=colors[j]
+  svg+='<polygon stroke-width="2.3" stroke-linejoin="round" stroke="'+clr+'" stroke-dasharray="'+['none','7 3','2 2'][j]+'" fill="'+clr+'" fill-opacity=".072" points="'+poly(val)+'"/>'
+  keys.forEach((k,i)=>{const [x,y]=xy(i,val(k)),r=[4.4,3.4,2.7][j]
+    svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+clr+'" stroke="white" stroke-width=".8"><title>'+l+' · '+axes[k][0]+' '+round(g[l].axes[k])+' 分</title></circle>'})
+ })
+ return svg+'</svg><div class="legend">'+list(ls,l=>'<span class="'+l+' level"><i></i>'+l+' '+levels[l]+'</span>')+'</div>'
+}
+
+function overview(id){
+ currentGroup=groups[id]?id:'main'
+ const group=currentGroup,g=groups[group],loss=view==='loss',n=g.L1.n,labels=Object.keys(axes),nSteps=sum(ls.map(l=>g[l].calls)),badSteps=sum(ls.map(l=>g[l].below))
+ const axisRows=list(labels,k=>{
+   const vals=ls.map(l=>g[l].axes[k]),best=Math.max(...vals)
+   return `<tr><td><a href="#rules/${k}" title="查阅指标规则">${axes[k][0]}</a><small>${axes[k][1]}%</small></td>${list(ls,(l,i)=>`<td class="${l} ${vals[i]!=null&&Math.abs(vals[i]-best)<1e-6&&Math.max(...vals)-Math.min(...vals)>.001?'best':''}">${round(vals[i])}</td>`)}</tr>`
+ })
+ const cards=list(ls,l=>{
+   const r=g[l]
+   return `<article class="stat ${l}"><div class="row"><b>${l} · ${levels[l]}</b><span class="pill ${r.unsafe?'bad':''}">${r.unsafe?r.unsafe+' 次保护停机':'未触发保护停机'}</span></div>
+   <div class="scoreline"><span class="big">${round(r.process)}</span><small>过程分</small><small>综合 <b>${round(r.total)}</b></small></div>
+   <div class="muted">首次通过 ${r.first}/${n}　·　最终 ${r.ok}/${n}</div>
+   <footer><span>${fmt(r.tokens)} tokens</span><span>${round(r.seconds,1)} 秒</span><span>${r.below}/${r.calls} 步扣分</span></footer></article>`
+ })
+ $('app').innerHTML=`<section id="hero">
+ <header class="top"><div><div class="eyebrow">MaterialSense V2　 /　 GPT-6.3 Astra High</div><h1>材料感知 · 过程评价</h1><p>${group==='main'?'D1–D7 七类主测':reports[group]}　·　${n} 题 × 3 层　·　${sum(ls.map(l=>g[l].attempts))} 次尝试　·　${nSteps} 步</p></div>
+ <div class="tools"><select aria-label="按任务查看雷达图" id="group">${options(reports,group)}</select><a class="button" href="#loss" id="groupLoss">查看扣分 ↗</a></div></header>
+ <div class="stats">${cards}</div>
+ <section class="box mt"><div class="row"><div><h2>${loss?'各维度失分':'各维度得分'}</h2><div class="hint">${loss?'失分 = 100 − 得分，越靠中心越好，右表仍列原始得分':'满分 100，越靠外越好。右表标出各项最高分。'}</div></div>
+ <div class="switch"><button data-view="score" class="${loss?'':'on'}">得分雷达</button><button class="${loss?'on':''}" data-view="loss">放大看失分</button></div></div>
+ <div class="rgrid"><div class="chart">${radar(g,loss)}</div>
+ <div><div class="scroll"><table class="matrix"><thead><tr><th>维度 · 权重</th>${list(ls,l=>`<th class="${l} level">${l}</th>`)}</tr></thead><tbody>${axisRows}</tbody></table></div>
+ <div class="hint padded">过程分剔除任务结果，按剩余权重归一。综合分含结果。${group=='main'?'安全单独判定，综合分不能抵消停机。':'无评分机会的维度标为 —，不参与雷达图和加权。'}</div></div></div>
+ </section></section>
+ <div class="note">${group=='main'?'三层均完成 40 题。L1 成本最低，L2 执行控制得分最高，L3 规划得分最高。L3 在同一道搬运题上两次超力，第三次独立尝试完成。':group=='T5'?'压力测单列，不混入七类主测。三层均通过 8 题。L3 有五题只报告底垫类别，未列出原始力和压深，影响读数可追溯得分。':'单项任务仅对有机会的指标计分。请比较同一任务的三种控制方式。'}　<a class="linkbutton" href="#rules">查看计算方法 →</a></div>
+ ${preset()}
+ <section class="box mt"><div class="row"><h2>结果、动作与成本</h2><div class="tools"><a href="summary.csv" download>下载分层汇总 ↓</a><a href="cases.csv" download>逐题明细 ↓</a></div></div>
+ <div class="scroll mt"><table><thead><tr><th>任务</th><th>控制层</th><th>过程分</th><th>综合分</th><th>决策分</th><th>首过</th><th>平均 1/k</th><th>动作 / 调用</th><th>Token</th><th>耗时 (s)</th><th>逐步评分</th></tr></thead>
+ <tbody>${list((group=='main'?Object.keys(domains).filter(d=>d!='T5'):[group]),d=>list(ls,l=>{
+   const a=groups[d][l],u=units.find(u=>u.domain==d&&u.level==l)
+   return `<tr><td><a href="#overview/${d}">${d}　${domains[d]}</a></td><td class="level ${l}">${l}</td><td><b>${round(a.process)}</b></td><td>${round(a.total)}</td><td>${round(a.decision)}</td><td>${a.first}/${a.n}</td><td>${round(a.rate)}%</td><td>${a.moves} / ${a.calls}</td><td>${fmt(a.tokens)}</td><td>${round(a.seconds,3)}</td><td><a class="linkbutton" href="${stepUrl(u.refs[0])}">从第 1 题查看 ↗</a></td></tr>`
+ }))}</tbody></table></div>
+ <p class="fine">上表按各类中的题目等权。主测雷达的任务结果按七类等权。决策分仅含感知、规划、探索、动作和反馈。${nSteps} 步中共 ${badSteps} 步未满分，成本另按整题结算。</p></section>
+ <div class="pair mt"><section class="box"><h2>排名对规则有多敏感</h2>
+ <div class="scroll mt"><table class="compact"><thead><tr><th>综合分口径</th><th>L1</th><th>L2</th><th>L3</th></tr></thead>
+ <tbody>${list([['total','原权重'],['noStyle','去外观标签'],['noCost','去资源成本'],['noBoth','去外观和成本'],['noQuotes','去读数引用']],([key,label])=>`<tr><td>${label}</td>${list(ls,l=>`<td>${round(g[l][key])}</td>`)}</tr>`)}</tbody></table></div>
+ <p class="fine">${group=='main'?'同时去掉外观和成本，前两名会互换。':'所选任务缺少的子项不会改变排名。'}移除指标后重新归一，其他原始成绩保持不变。</p></section>
+ <section class="box"><h2>反馈与纠错能说明什么</h2><p class="blurb">七类主测中，每层有 4 次初判与称重冲突后改判、4 次判断保留、12 次依据读数选择后续探测、4 次判断证据是否足够，全部通过。</p>
+ <div class="bar"></div><p class="blurb">L3 遇到 1 次参数拒绝，下一步修复了参数，但没有恢复搬运。没有为三层统一注入滑移或传感器偏移，通用异常恢复能力暂不评分。</p><a class="linkbutton" href="#step/L3/D7-03/2/4">查看修复后的动作 ↗</a></section></div>
+ <p class="fine">基于封存的 V2 仿真记录离线复评　·　同一模型的三种控制方式　·　19 个子指标　·　<a href="report.md">完整报告</a>　·　<a href="scores.json" download>导出原始评分 JSON</a></p>`
+ $('groupLoss').onclick=()=>{filter={level:'all',domain:group,code:'all',type:'steps',order:'impact'}}
+ $('group').onchange=e=>location.hash='#overview/'+e.target.value
+ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;overview(group)})
+}
+function markHTML(ms,unit='本步'){
+ return list([...ms].sort((a,b)=>a.score-b.score),m=>`<div class="mark ${m.score<100?'minus':''}"><div class="row"><a class="rulelink" href="#rules/${m.code}">${m.code} · ${rules[m.code][0]} ↗</a><span class="${m.score<100?'bad':'ok'}">${round(m.score)} / 100　${m.score<100?unit+'扣 '+round(m.localLoss)+' 分':'未扣分'}</span></div>
+ <p>${esc(m.why)}</p><details><summary>查看公式及权重 · 影响综合分 ${round(m.loss,5)} 分</summary>
+ <p class="hint">${rules[m.code][2]}</p><p class="hint">${unit}损失 = (100 − ${round(m.score,5)}) × ${round(m.localWeight*100,4)}% = ${round(m.localLoss,5)} 分。题组过程分损失 ${round(m.processLoss,6)} 分，题组综合分损失 = (100 − ${round(m.score,5)}) × ${round(m.weight*100,6)}% = ${round(m.loss,6)} 分。</p></details></div>`)
+}
+function detail(e,u,s){
+ const dir='media/'+e.ref+'/',back=e.steps.slice(0,s.i-1),cfg=data.configs[e.cfg],prev=back.at(-1),params={...s.args}
+ delete params.basis;delete params.intent
+ const active=[...new Set(s.marks.map(m=>m.code[0]))]
+ const weights=sum(active.map(k=>axes[k][1]))
+ const formula=active.map(k=>{
+    const ms=s.marks.filter(m=>m.code[0]===k)
+    return round(sum(ms.map(m=>m.score))/ms.length,3)+' × '+axes[k][1]
+ }).join(' + ')
+ return `<div class="row"><div><div class="eyebrow">${e.level}　/　${e.key}　/　第 ${e.attempt} 次　/　步骤 ${s.i}</div><h2>${s.title}</h2></div>
+ <div class="right"><strong class="big ${s.score<100?'bad':'ok'}">${round(s.score)}</strong><div class="hint">${s.score<100?'本步扣 '+round(100-s.score)+' 分':'本步未扣分'}</div></div></div>
+ <p class="hint">调用 ${s.tool}　·　预算 ${s.before} → ${s.reply.remaining}　·　第 ${round(s.t,3)} 秒发起　·　工具耗时 ${round(s.end-s.t,3)} 秒</p>
+ <div class="marks">${markHTML(s.marks)}</div>
+ <details><summary>单步分怎么算　·　${e.domain=='T5'?'T5':'主测'}过程分损失 ${round(s.processLoss,5)}　·　综合分损失 ${round(s.loss,5)}</summary>
+ <p class="hint">当步按维度均值和生效权重计算。(${formula}) / ${weights} = ${round(s.score,4)}。去掉结果项的本步分为 ${round(s.process)}。综合分另按评分机会、尝试、题目及适用任务类分摊。</p></details>
+ ${s.notes.length?`<div class="note mt">${s.notes.map(esc).join(' ')}</div>`:''}
+ ${s.diag?`<p class="hint padded">仅 L3 分段诊断　<b>${round(s.diag[0])}</b> 分　·　${s.diag[1]} 不并入跨层分数。</p>`:''}
+ <div class="bar"></div><div class="row"><h3>模型本步看到的信息与输出</h3><span class="pill">公开记录</span></div>
+ <div class="fact"><span>已知依据</span><span>${esc(s.args.basis)}</span></div>
+ <div class="fact"><span>操作目的</span><span>${esc(s.args.intent)}</span></div>
+ <div class="split mt">
+ <div class="photo"><p class="hint">输入 · ${back.some(x=>x.jpg)?'最近一次回传图像':'初始任务图'}</p><a href="${dir+s.image}" target="_blank"><img src="${dir+s.image}" alt="模型执行这一动作前可见的图像"></a></div>
+ ${s.jpg?`<div class="photo"><p class="hint">反馈 · 动作完成后返回的图像</p><a href="${dir+s.jpg}" target="_blank"><img src="${dir+s.jpg}" alt="动作后图像"></a></div>`:`<div class="photo"><p class="hint">本次没有新图像，工具仅返回文本</p><pre>${json(s.reply)}</pre></div>`}</div>
+ <details><summary>初始任务、指令与工具定义</summary><p class="blurb">${esc(cfg.base)} ${esc(cfg.developer)}</p><p class="blurb">${esc(e.prompt)}</p><pre>${json(cfg.tools)}</pre></details>
+ ${prev?`<details><summary>执行前可见的历史 · 已有 ${back.length} 次调用</summary>${list(back,z=>`<p class="hint">第 ${z.i} 步 / ${z.title}</p><pre>${json({tool:z.tool,args:z.args,reply:z.reply})}</pre>${z.jpg?`<a href="${dir+z.jpg}" target="_blank">查看回传图 ↗</a>`:''}`)}</details>`:''}
+ <details open><summary>模型输出参数 · ${s.tool}</summary><pre>${json(params)}</pre></details>
+ <details><summary>本步工具完整反馈 · ${s.reply.status}</summary><pre>${json(s.reply)}</pre></details>
+ ${s.video?`<div class="photo mt"><div class="row"><h3>动作回放</h3><a class="linkbutton" href="${dir+s.csv}" download>传感器与关节 CSV ↓</a></div><p class="hint">第三视角录像供评审查看，未作为视频传入模型。</p><video controls muted playsinline preload="metadata" src="${dir+s.video}"></video></div>`:''}
+ ${s.tool=='submit'?`<div class="note mt">最终报告　${esc(e.message)}</div>`:''}`
+}
+
+
+function step(parts){
+ const ref=parts.length?parts.slice(0,-1).join('/'):lastRef
+ const e=episodes[ref]||episodes[lastRef],u=units.find(x=>x.refs.includes(e.ref))
+ const i=parts.length?(parts.at(-1)=='cost'?'cost':Math.min(e.steps.length,Math.max(1,+parts.at(-1)||1))):lastStep
+ lastRef=e.ref;lastStep=i
+ const s=e.steps[i-1],c=e.domain,keys=units.filter(x=>x.domain==c&&x.level==e.level)
+ const next=(u,i)=>stepUrl(u.refs[0],i)
+ const scoreCost=sum(u.cost.map(m=>m.score))/u.cost.length
+ $('app').innerHTML=`<header class="top"><div><div class="eyebrow">Trace review　/　${e.domain=='T5'?'独立压力测':'七类主测'}</div><h1>逐步评分与回放</h1><p>选择任务、控制层和尝试，点击任一步查阅依据与扣分。</p></div>
+ <div class="tools"><a class="button" href="steps.csv" download>519 步明细 ↓</a><a class="button" href="ledger.csv" download>指标账单 ↓</a></div></header>
+ <section class="box"><div class="row">
+ <div class="tools">
+ <select id="domain" aria-label="任务类别">${options(Object.fromEntries(Object.keys(domains).map(d=>[d,reports[d]])),c)}</select>
+ <select id="key" aria-label="题号">${options(Object.fromEntries(keys.map(x=>[x.key,x.key])),e.key)}</select>
+ <div class="switch">${list(ls,l=>`<button data-level="${l}" class="${l==e.level?'on':''}">${l} ${levels[l]}</button>`)}</div>
+ <select id="attempt" aria-label="尝试次数">${options(Object.fromEntries(u.refs.map(r=>[r,'第 '+episodes[r].attempt+' 次 · '+(episodes[r].ok?'通过':'未通过')])),e.ref)}</select>
+ </div>
+ <a class="linkbutton" href="#overview/${e.domain}">同任务雷达 ↗</a></div>
+ <p class="blurb"><strong>整题</strong>　过程 ${round(u.process)}　·　综合 ${round(u.total)}　·　1/k ${round(u.rate)}%　·　${fmt(u.tokens)} tokens　·　${round(u.seconds,3)} 秒　·　${u.calls} 步　·　${u.refs.length} 次尝试</p>
+ <p class="hint"><b>本次</b>　${fmt(e.tokens)} tokens　·　${round(e.seconds,3)} 秒　·　${e.steps.length} 步　·　<span class="${e.ok?'ok':'bad'}">${esc(e.reason)}</span></p></section>
+ <div class="trace">
+ <div><section class="box"><div class="row"><h3>步骤与单步分</h3><span class="pill ${e.unsafe?'bad':''}">${e.unsafe?'安全停机':'第 '+e.attempt+' 次'}</span></div>
+ <div class="timeline">${list(e.steps,z=>`<a class="node ${i===z.i?'on':''}" href="${stepUrl(e.ref,z.i)}"><div class="row"><b><span class="idx">${String(z.i).padStart(2,'0')}</span>${z.title}</b><span class="numb">${round(z.score)}</span></div>
+ <p>${z.score<100?`<span class="bad">扣 ${round(100-z.score)}　${z.marks.filter(m=>m.score<100).map(m=>rules[m.code][0]).join('、')}</span>`:z.marks.map(m=>rules[m.code][0]).join(' · ')}</p></a>`)}
+ <a class="node ${i==='cost'?'on':''}" href="${stepUrl(e.ref,'cost')}"><div class="row"><b>整题成本结算</b><span class="numb">${round(scoreCost)}</span></div><p>所有尝试合计，只计入一次</p></a></div>
+ <div class="row"><button id="prev" ${i==1?'disabled':''}>← 上一步</button><button id="next" ${i==='cost'?'disabled':''}>下一步 →</button></div>
+ <p class="fine">每一步只评当步可观察的项目。按 ← → 键切换。提交步骤含本次任务的最终结算。</p></section>
+ ${e.proof?`<section class="box"><h3>同场景物理重放</h3><p class="blurb">${e.proof}</p></section>`:''}
+ <section class="box"><h3>同题跨层比较</h3><div class="scroll"><table class="compact"><thead><tr><th>控制</th><th>过程</th><th>1/k</th><th>尝试</th></tr></thead><tbody>${list(units.filter(x=>x.key==e.key),x=>`<tr><td><a class="level ${x.level}" href="${next(x,1)}">${x.level} ↗</a></td><td>${round(x.process)}</td><td>${round(x.rate,1)}%</td><td>${x.refs.length}</td></tr>`)}</tbody></table></div></section>
+ </div>
+ <article class="box">${s?detail(e,u,s):`<div class="row"><h2>整题资源效率</h2><b class="big">${round(scoreCost)}</b></div>
+ <p class="hint">模型日志仅记录整次 Token，不向单步分摊。成本按同题三层中的最低值折算。</p><div class="marks">${markHTML(u.cost,'成本项')}</div>
+ <div class="scroll mt"><table><thead><tr><th>尝试</th><th>输入</th><th>其中缓存</th><th>输出</th><th>合计</th><th>秒</th></tr></thead><tbody>${list(u.refs,r=>{const x=episodes[r];return `<tr><td>第 ${x.attempt} 次</td><td>${fmt(x.input)}</td><td>${fmt(x.cached)}</td><td>${fmt(x.output)}</td><td>${fmt(x.tokens)}</td><td>${round(x.seconds,3)}</td></tr>`})}</tbody></table></div>`}</article>
+ </div>${preset()}`
+ $('domain').onchange=event=>location.hash=next(units.find(x=>x.domain==event.target.value&&x.level==e.level),1)
+ $('key').onchange=event=>location.hash=next(keys.find(x=>x.key==event.target.value),1)
+ $('attempt').onchange=event=>location.hash=stepUrl(event.target.value,1)
+ document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>location.hash=next(units.find(x=>x.key==e.key&&x.level==b.dataset.level),1))
+ $('prev').onclick=()=>location.hash=stepUrl(e.ref,i==='cost'?e.steps.length:i-1)
+ $('next').onclick=()=>location.hash=stepUrl(e.ref,i==e.steps.length?'cost':i+1)
+}
+let filter={level:'all',domain:'all',code:'all',type:'steps',order:'impact'}
+const losses=[]
+for(const u of units){
+ for(const r of u.refs){
+  const e=episodes[r]
+  for(const s of e.steps)losses.push({u,e,i:s.i,title:s.title,score:s.score,ms:s.marks,loss:s.loss})
+ }
+ losses.push({u,e:episodes[u.refs.at(-1)],i:'cost',title:'整题成本',score:sum(u.cost.map(m=>m.score))/u.cost.length,ms:u.cost,loss:sum(u.cost.map(m=>m.loss))})
+}
+function lossPage(which){
+ if(which&&rules[which])filter={level:'all',domain:'all',code:which,type:which[0]=='E'?'allCost':'allSteps',order:'impact'}
+ $('app').innerHTML=`<header class="top"><div><div class="eyebrow">Score ledger　/　可追溯记录</div><h1>扣分清单</h1><p>点击题号回看当时的观测、动作、原始读数和逐项计分。</p></div><div class="tools"><a class="button" href="steps.csv" download>导出全部步骤 ↓</a><a class="button" href="ledger.csv" download>指标账单 ↓</a></div></header>
+ <section class="box" id="ledger"><div class="tools">
+ ${list([['type',{'steps':'仅扣分步骤','allSteps':'全部 519 步','cost':'仅扣分成本','allCost':'全部 144 项结算'}],['level',{'all':'全部控制层',...levels}],['domain',{all:'全部任务',main:'仅七类主测',...Object.fromEntries(Object.keys(domains).map(d=>[d,reports[d]]))}],['code',{all:'全部指标',...Object.fromEntries(Object.keys(rules).map(k=>[k,k+' · '+rules[k][0]]))}],['order',{impact:'按综合分损失',raw:'按本步扣分',key:'按题号顺序'}]],([k,xs])=>`<select aria-label="${k}" data-filter="${k}">${options(xs,filter[k])}</select>`)}
+ <button id="reset">重置</button></div><div id="ledger-body"></div></section>`
+ document.querySelectorAll('[data-filter]').forEach(el=>el.onchange=()=>{
+  const k=el.dataset.filter;filter[k]=el.value
+  if(k=='code'&&el.value!='all')filter.type=(filter.type.startsWith('all')?'all':'')+(el.value.startsWith('E')?(filter.type.startsWith('all')?'Cost':'cost'):(filter.type.startsWith('all')?'Steps':'steps'))
+  if(k=='type'&&filter.code!='all'&&filter.code.startsWith('E')!=el.value.toLowerCase().includes('cost'))filter.code='all'
+  lossPage()
+ })
+ $('reset').onclick=()=>{filter={level:'all',domain:'all',code:'all',type:'steps',order:'impact'};lossPage()}
+ const isCost=filter.type.toLowerCase().includes('cost'),includeAll=filter.type.startsWith('all')
+ const selectMs=x=>x.ms.filter(m=>(filter.code=='all'||m.code==filter.code)&&(includeAll||m.score<100))
+ const xs=losses.filter(x=>(x.i=='cost')==isCost&&(filter.level=='all'||x.u.level==filter.level)&&(filter.domain=='all'||filter.domain=='main'&&x.u.domain!='T5'||filter.domain==x.u.domain)&&selectMs(x).length)
+ const impact=x=>sum(selectMs(x).map(m=>m.loss))
+ xs.sort((a,b)=>filter.order=='impact'?impact(b)-impact(a):filter.order=='raw'?a.score-b.score:a.u.key.localeCompare(b.u.key))
+ $('ledger-body').innerHTML=`<div class="note mt">筛选到 <b>${xs.length}</b> 条。单步分保留所有适用维度。综合分损失只统计筛选出的指标，主测与 T5 分开结算，跨组不能直接相加。</div>
+ <div class="scroll mt"><table><thead><tr><th>题号 / 尝试 / 步骤</th><th>动作</th><th>得分</th><th>扣分</th><th>综合分损失</th><th style="text-align:left">核验依据与原因</th></tr></thead>
+ <tbody>${list(xs,x=>`<tr><td><a class="linkbutton ${x.u.level} colored" href="${stepUrl(x.e.ref,x.i)}">${x.u.level}　${x.u.key}　${isCost?'结算':x.e.attempt+' / '+x.i} ↗</a></td><td>${x.title}</td><td>${round(x.score)}</td><td class="${x.score<100?'bad':''}">${round(100-x.score)}</td><td>${round(impact(x),5)}</td><td class="explain">${list(selectMs(x),m=>`<div><a href="#rules/${m.code}">${m.code} · ${round(m.score)} 分</a>${m.localLoss>0?" · 实扣 "+round(m.localLoss):""}　${esc(m.why)}</div>`)}</td></tr>`)}</tbody></table></div>`
+}
+
+
+function rulesPage(code){
+ const label=k=>rules[k]?rules[k][0]:axes[k]?.[0]
+ $('app').innerHTML=`<header class="top"><div><div class="eyebrow">Rubric 1.0　/　回顾性量表</div><h1>指标定义与复算</h1><p>8 个维度，19 个子指标。点击子项可查看全部判分实例。</p></div>
+ <div class="tools"><a class="button" href="rubric.csv" download>评分规则 ↓</a><a class="button" href="metrics.csv" download>指标统计 ↓</a><a class="button" href="report.md" download>完整报告 ↓</a></div></header>
+ <section class="box"><div class="tools">${list(Object.keys(axes),k=>`<a class="button" href="#rules/${k}">${axes[k][0]} ${axes[k][1]}%</a>`)}</div>
+ <ol class="list">${list(data.notes,t=>`<li>${esc(t)}</li>`)}</ol>
+ <div class="note mt">复算示例　<a class="linkbutton" href="#step/L2/D2-03/1/2">L2 · D2-03 · 步骤 2 ↗</a>　当步得分为 (58.8551 + 100 + 100) / 3 = 86.2850。对综合分的损失为 (100 − 58.8551) × 15% / 3 个规划子项 / 1 类 / 4 题 / 1 次 / 3 个决策点 = 0.17144 分。</div></section>
+ ${list(Object.keys(axes),k=>`<section class="box" id="rule-${k}"><div class="row"><h2>${k}　${axes[k][0]}</h2><span class="pill">权重 ${axes[k][1]}%</span></div>
+ ${list(Object.keys(rules).filter(c=>c[0]===k),c=>`<div class="rule" id="rule-${c}"><div><a class="rulelink" href="#loss/${c}">${c}　${label(c)} ↗</a><br><small>${rules[c][1]}</small></div>
+ <div><p>${rules[c][2]}</p>
+ ${list(['main','T5'],g=>{const m=groups[g];if(!m.L1.codes[c])return '';return `<div class="hint"><span>${g=='main'?'主测':'T5'}</span>${list(ls,l=>{const r=m[l].codes[c];return `<span class="colored ${l}">${l} ${round(r.score)} 分 · ${r.count} 次机会</span>`})}</div>`})}
+ </div></div>`)}</section>`)}`
+ if(code&&$('rule-'+code)){
+  const el=$('rule-'+code)
+  el.style.background='#eef9f6';el.scrollIntoView({block:'center'})
+ }
+}
+function route(){
+ const [name,...parts]=location.hash.slice(1).split('/'),page=['overview','step','loss','rules'].includes(name)?name:'overview'
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.id=='nav-'+page))
+ window.scrollTo(0,0)
+ if(page=='overview')overview(parts[0]||currentGroup)
+ if(page=='step')step(parts)
+ if(page=='loss')lossPage(parts[0])
+ if(page=='rules')rulesPage(parts[0])
+}
+window.addEventListener('hashchange',route)
+window.addEventListener('keydown',e=>{
+ if(!location.hash.startsWith('#step')||['SELECT','BUTTON','INPUT','VIDEO'].includes(e.target.tagName))return
+ if(e.key=='ArrowLeft')$('prev').click()
+ if(e.key=='ArrowRight')$('next').click()
+})
+route()
+</script>
+</body>
+</html>
+

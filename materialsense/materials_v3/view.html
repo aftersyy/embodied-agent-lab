@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MaterialSense 03 · 主动触觉评测实验室</title>
+<style>
+*{box-sizing:border-box} :root{--bg:#f3f5f4;--text:#142d32;--sub:#53696e;--accent:#007664;--rule:#dde6e4;--dark:#112f33;--warn:#b44c1e}
+body{margin:0;background:var(--bg);font:15px/1.66 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
+header{background:var(--dark);color:#fff;padding:30px 0 21px}main,.wrap{max-width:1216px;margin:auto;padding-inline:24px}
+h1{font-size:clamp(24px,3.5vw,38px);letter-spacing:-.04em;line-height:1.3;margin:9px 0}h2{font-size:21px;margin:0 0 9px;line-height:1.4}h3{font-size:16px;margin:10px 0 6px}
+p{margin:5px 0 10px}header p{color:#c2d5d3} small,.muted,details,footer{color:var(--sub);font-size:13px}b{font-weight:620}strong{color:var(--accent)}.eyebrow{font:600 12px/1.3 ui-monospace,monospace;letter-spacing:.14em;color:#66d7c0}
+nav{background:white;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:3}nav .wrap{display:flex;overflow:auto;gap:20px}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{border:1px solid #d1dfdd;border-radius:7px;background:white;padding:6px 11px;font-size:14px}button:hover{background:#edf7f4}nav button{background:none;border:0;white-space:nowrap;border-bottom:3px solid transparent;border-radius:0;padding:14px 3px 12px;font-weight:600}nav button.on{color:var(--accent);border-color:var(--accent)}
+a{color:#006c62;text-underline-offset:3px}article{background:white;border:1px solid var(--rule);border-radius:15px;padding:21px 23px;margin-top:17px;min-width:0}.flex{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.split{justify-content:space-between}.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}.scorecards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.kpi{border:1px solid var(--rule);border-radius:12px;background:#fff;padding:15px 18px}
+.kpi b{display:block;font-size:27px;line-height:1.55;letter-spacing:-.04em}.kpi small{display:block}.kpi:first-child{background:#dcf3ea;border-color:#c3e9db}
+.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}th,td{padding:10px 9px;border-bottom:1px solid #e6edeb;white-space:nowrap} th{font-weight:500;color:#52686c;background:#f6f9f8;font-size:13px}td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f1f8f6}
+.wraptext{white-space:normal;text-align:left;min-width:160px}.callout{background:#eff7f3;border-left:3px solid #159071;border-radius:0 7px 7px 0;padding:10px 14px;margin:13px 0 6px;font-size:14px}
+.warn{color:var(--warn)}.badge{display:inline-block;color:var(--accent);font-weight:600;padding:2px 9px;border-radius:5px;background:#e5f6ee;font-size:12px}
+svg{display:block;margin:auto;width:100%;max-height:310px}summary{cursor:pointer}details{padding:9px 0}pre{padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-all;background:#f5f7f6;color:#294446;font:13px/1.6 ui-monospace,monospace} .legend{display:flex;flex-wrap:wrap;gap:13px;justify-content:center;font-size:12px;margin:4px auto}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px}
+hr{border:0;border-top:1px solid var(--rule);margin:15px 0}.image{width:240px;max-width:100%;border-radius:9px}.case{display:grid;grid-template-columns:240px 1fr;gap:20px;margin-top:15px;align-items:center}.case>div{min-width:0}.event{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:12px 0;border-top:1px solid var(--rule)}.event>div{min-width:0}.dot{color:var(--accent);font:600 14px/2 ui-monospace,monospace}.event p{font-size:14px;margin:4px 0}.bar{background:#edf2f0;border-radius:6px;display:flex;height:15px;overflow:hidden}.bar>div{background:#239887}.row{display:grid;grid-template-columns:100px 1fr 65px;align-items:center;gap:12px;margin:12px 0;font-size:14px}.ref{padding:13px 0;border-top:1px solid var(--rule)}.ref p{font-size:14px}.ref b{color:#506a6b;margin-right:10px}
+footer{padding:26px 0 40px;overflow-wrap:anywhere} .links{display:flex;flex-wrap:wrap;gap:7px 17px;font-size:13px;margin-top:12px}.tag{font-size:12px;color:#556c69} .title{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.title h2{margin:0}
+@media(max-width:800px){.columns,.case{grid-template-columns:1fr;gap:0}.scorecards{grid-template-columns:1fr 1fr}.kpi{padding:12px}.kpi b{font-size:22px}article{padding:16px}main,.wrap{padding-inline:13px}nav .wrap{gap:15px}.case{gap:8px}.image{width:200px}.event{grid-template-columns:28px 1fr}select{max-width:100%}h2{font-size:19px}.row{grid-template-columns:86px 1fr 59px;gap:8px}}
+</style>
+<header><div class="wrap"><div class="eyebrow">MATERIALSENSE　/　03　　 MUJOCO · RUA</div><h1>同样答对，谁更会探索？</h1><p>对照传感通道，检查每一次检测的价值，再看它能否帮助机械手完成交付。</p></div></header>
+<nav><div class="wrap" id="tabs"></div></nav>
+<main><div id="body"></div><footer>本地离线看板 · V3 为规则策略校准，V2 为历史模型复核。不同版本分数不可拼接。<div class="links"><a href="../../../materials_v3/README.md">完整评测协议</a><a href="../../../materials_v3/host.md">接入方法</a><a href="../../../materials_v3/sources.md">原始工作对照表</a><a href="boards/audit.json">开局一致性校验</a></div></footer></main>
+<script>
+const data=/*DATA*/;
+const $=x=>document.getElementById(x),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),fmt=x=>x==null?'—':Number(x).toFixed(2),pct=x=>x==null?'—':(x*100).toFixed(1)+'%',sum=(rs,k)=>rs.reduce((a,r)=>a+r[k],0),mean=(rs,k)=>rs.length?sum(rs,k)/rs.length:null;
+const colors=['#72868d','#dd7b34','#5574c8','#00836e'],arms=['V','VM','VT','VMT'],domains=['D1','D2','D3','D4','D5','D6','D8'],Ls={L1:'L1 · 技能',L2:'L2 · 参数',L3:'L3 · 分段运动'},splits={dev:'开发配置',transfer:'迁移配置'},modes={V:'V · 屏蔽检测值',VM:'VM · 称重',VT:'VT · 按压和扫纹',VMT:'VMT · 全部',REC:'REC · 等预算对照',DROP:'DROP · 丢一次回执'};
+function select(id,items,val){return `<select aria-label="${id}" id="${id}">${Object.entries(items).map(([v,t])=>`<option value="${esc(v)}" ${v===val?'selected':''}>${esc(t)}</option>`).join('')}</select>`}
+const options=xs=>Object.fromEntries(xs.map(x=>[x,x])), json=x=>`<pre>${esc(JSON.stringify(x,null,2))}</pre>`, kpis=xs=>'<div class="scorecards">'+xs.map(([a,b,c])=>`<div class="kpi">${a}<b>${b}</b><small>${c}</small></div>`).join('')+'</div>';
+const tbl=(h,rows)=>`<div class="scroll"><table><thead><tr>${h.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+const links=xs=>'<div class="links">'+Object.entries(xs).map(([k,v])=>`<a href="${v}">${k} ↗</a>`).join('')+'</div>';
+function radar(labels,series,limit=1){
+ let n=labels.length,xy=(i,r)=>[236+r*Math.sin(i*2*Math.PI/n),150-r*Math.cos(i*2*Math.PI/n)];
+ let pts=(k,vals)=>labels.map((_,i)=>xy(i,k*(vals?vals[i]/limit:1)).join(',')).join(' ');
+ let s='<svg viewBox="0 0 472 300" role="img" aria-label="各维度比例雷达图">';
+ for(let k=1;k<=4;k++)s+=`<polygon points="${pts(k*26)}" fill="none" stroke="#d7e1df"/>`;
+ labels.forEach((x,i)=>{let [a,b]=xy(i,128);s+=`<line x1="236" y1="150" x2="${xy(i,104)[0]}" y2="${xy(i,104)[1]}" stroke="#d7e1df"/><text x="${a}" y="${b+5}" text-anchor="${a>290?'start':a<182?'end':'middle'}" font-size="14" fill="#385255">${x}</text>`});
+ [...series].reverse().forEach(([name,vals,c])=>{s+=`<polygon points="${pts(104,vals)}" stroke="${c}" fill="${c}" stroke-width="2.4" fill-opacity=".055"><title>${name}　${vals.map(pct).join(' / ')}</title></polygon>`});
+ return s+'</svg><div class="legend">'+series.map(([k,v,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')+'</div>'
+}
+let split='dev',level='L1',arm='VMT',policy='goal',key='D8-01',page=0,sub='strict',motion='D7-01-both-11',v2L='全部',oldkey='deepseek/L3/D7-01/1';
+const filtered=()=>data.records.filter(r=>r.split===split&&r.level===level);
+function scope(title){return `<article class="flex split"><div class="title"><h2>${title}</h2><span class="badge">规则策略 · 仿真校准</span></div><div class="flex">${select('split',splits,split)}${select('level',Ls,level)}</div></article>`}
+function bind(){ $('split').onchange=e=>{split=e.target.value;render()};$('level').onchange=e=>{level=e.target.value;render()} }
+let curveTask='D5';
+function curveView(){
+ const series=arms.map((arm,i)=>{
+  const records=filtered().filter(r=>r.arm===arm&&r.domain===curveTask&&r.policy==='adaptive');
+  return [arm,records[0].correct_curve.map((_,j)=>records.reduce((n,r)=>n+r.correct_curve[j],0)/records.length),colors[i],records.length]
+ });
+ const ticks=series[0][1].map((_,i)=>i?'第 '+i+' 次':'开局');
+ let x=i=>54+390*i/(ticks.length-1),y=a=>205-184*a;
+ let b='<svg viewBox="0 0 500 248" role="img" aria-label="检测次数和答案正确率">';
+ for(const f of [0,.25,.5,.75,1])b+=`<path stroke="#e5ebe9" d="M54 ${y(f)}H444"/><text x="44" y="${y(f)+4}" font-size="12" text-anchor="end" fill="#52686c">${Math.round(100*f)}%</text>`;
+ ticks.forEach((t,i)=>{b+=`<text x="${x(i)}" y="231" font-size="13" text-anchor="middle" fill="#52686c">${t}</text>`});
+ series.slice().reverse().forEach(([k,v,c],i)=>{b+=`<polyline stroke="${c}" fill="none" stroke-width="${i?2:4}" stroke-dasharray="${i===2?'5 3':'none'}" points="${v.map((a,j)=>[x(j),y(a)].join(',')).join(' ')}"/>`;v.forEach((a,j)=>{b+=`<circle cx="${x(j)}" cy="${y(a)}" r="${6-i}" fill="${c}"><title>${k} · ${ticks[j]}　${pct(a)}</title></circle>`})});
+ $('chart').innerHTML=b+'</svg>';
+ $('numbers').innerHTML=tbl(['通道',...ticks],series.map(([k,v,c])=>[`<b style="color:${c}">${k}</b>`,...v.map(pct)]))+`<p class="muted">每个通道 ${series[0][3]} 个配置。曲线记录到第 k 次检测为止的判断，提前提交后沿用终答。预测碰巧正确的时间可能早于证据充分的时间。</p>`;
+ $('curve').onchange=e=>{curveTask=e.target.value;curveView()}
+}
+function overview(){
+ let rows=filtered(),base=rows.filter(r=>r.policy==='adaptive'),f=(a,d)=>base.filter(r=>r.arm===a&&(!d||r.domain===d)),values=a=>domains.map(d=>mean(f(a,d),sub)),mixed=a=>data.macro.find(r=>r.arm===a&&r.split===split&&r.level===level);
+ const pp=(x,y)=>((x-y)>0?'+':'')+((x-y)*100).toFixed(1);
+ let route=rows.filter(r=>r.domain==='D8'&&r.arm==='VMT'),a=route.filter(r=>r.policy==='adaptive'),b=route.filter(r=>r.policy==='goal'),n=f('VMT').length;
+ $('body').innerHTML=scope('主动验样')+kpis([['全通道首过',sum(f('VMT'),'strict')+'/'+n,'七类任务 · 每配置一次'],['接触增益',pp(mixed('VMT').strict,mixed('VM').strict)+' pp','有称重时增加按压和扫纹'],['称重增益',pp(mixed('VMT').strict,mixed('VT').strict)+' pp','有按压和扫纹时增加称重'],['分流减少检测',pct(1-mean(b,'touches')/mean(a,'touches')),'D8 · 两种策略均全部确证']])+
+ `<div class="columns"><article><div class="flex split"><h2>哪些题依赖触觉？</h2>${select('metric',{strict:'首过率',certified:'确证通过率'},sub)}</div>${radar(['D1 轻重软硬','D2 跨形态','D3 外观冲突','D4 复合底垫','D5 限次匹配','D6 内芯','D8 分流'],arms.map((a,i)=>[a,values(a),colors[i]]))}<p class="muted">每圈 25%。V 组屏蔽材料检测值，保留安全和协议状态。脚本只用公开表和回执，不解析图像。图中重合时请查下表。</p></article>
+ <article><h2>把答对和证据分开看</h2>${tbl(['通道','首过','其中确证','类均首过'],arms.map(a=>[modes[a],sum(f(a),'strict')+'/'+n,sum(f(a),'certified')+'/'+n,pct(mixed(a).strict)]))}<div class="callout">D3 同外观仅改重量。对照中，屏蔽称重时按压与扫纹无法区分两种重量。D2 则相反，称重无法判定纹路和底垫是否匹配。</div><small>每类先平均，再对七类等权。pp 表示百分点。下表展示不同通道下的原始分子，按配置配对比较。</small></article></div>
+ <article><h2>同一配置，切换可见读数</h2>${tbl(['任务','配置','V','VM','VT','VMT','接触增益 pp','称重增益 pp'],domains.map(d=>{let v=arms.map(a=>mean(f(a,d),sub));return [d+'　'+data.labels[d],f('V',d).length,...arms.map((a,i)=>`<span style="color:${colors[i]}">${sum(f(a,d),sub)}</span>`),pp(v[3],v[1]),pp(v[3],v[2])]}))}<small>本表当前为${sub==='strict'?'首过数。用首过差评估传感通道对决策的贡献。':'确证通过数。屏蔽必要读数会直接阻断确证，不能将此差值作为模型触觉能力的因果估计。'} 上方增益卡片始终按类均首过率计算。</small>
+ ${links({'配对差值':'probe/contrasts.csv','通道交互':'probe/factorial.csv','各类等权':'probe/macro.csv','逐项诊断':'probe/diagnostics.csv','逐步正确率':'probe/curves.csv'})}</article>
+ <div class="columns"><article><h2>都能分对，为什么少测一次？</h2><p>皮面件先按压，若为软垫就能直接进入缓冲线。硬垫才需要称重，只有轻硬件需要扫纹。</p>${[[a,'先称重'],[b,'先按压']].map(([x,label],i)=>`<div class="row"><span>${label}</span><div class="bar"><div style="width:${mean(x,'touches')/3*100}%;background:${i?colors[3]:colors[1]}"></div></div><b>${fmt(mean(x,'touches'))} 次</b></div>`).join('')}<small>八种配置各跑一次。始终报 P 也可猜对 4/8，四条线的平均召回率只有 25%。</small><hr><button id="route">查看逐步对照 →</button></article>
+ <article><h2>第一份回执丢失后</h2>${tbl(['同预算','首过','确证','平均检测'],[['REC','adaptive','无丢包'],['DROP','adaptive','重测'],['DROP','skip','跳过该项']].map(([c,k,t])=>{let x=rows.filter(r=>r.arm===c&&r.policy===k);return x.length?[t,sum(x,'strict')+'/'+x.length,sum(x,'certified')+'/'+x.length,fmt(mean(x,'touches'))]:[t,'未跑','—','—']}))}<p class="muted">REC 和 DROP 均比常规组多一次检测机会。跳过策略只校准了 L1。重测可以补救成功率，同时消耗剩余预算。</p></article></div>
+ <article><div class="flex split"><h2>判断在哪一次检测后改善？</h2>${select('curve',Object.fromEntries(domains.map(d=>[d,d+' · '+data.labels[d]])),curveTask)}</div><div class="columns"><div id="chart"></div><div id="numbers"></div></div></article><article><b>覆盖范围</b>　2 套配置 × 52 个物理设置 × 3 种权限 × 6 组读数，另有 L1 固定顺序、跳过重测及三层 D8 策略对照。共 2,128 回合，10,090 次工具调用。D7 单独统计。迁移组已用于校准，正式盲测需冻结新样本。<div class="links"><a href="plan/pilot.csv">52 局试跑清单</a><a href="plan/full.csv">全量条件表</a><a href="plan/hashes.json">版本摘要</a></div></article>`;
+ bind();curveView();$('metric').onchange=e=>{sub=e.target.value;render()};$('route').onclick=()=>{key='D8-01';arm='VMT';policy='goal';go(1)}
+}
+
+function trace(){
+ let rows=filtered(),candidate=rows.filter(r=>r.key===key&&r.arm===arm);
+ let titles={adaptive:'按属性区分度',fixed:'固定顺序',skip:'跳过丢失项',goal:'按分流目标'};
+ if(!candidate.some(r=>r.policy===policy))policy='adaptive';
+ let r=candidate.find(r=>r.policy===policy),c=data.cards[split+'/'+r.block];
+ const act=([name,args,rep])=>({prior:'开局初判',submit:'提交',observe:'查询历史'}[name]||(rep.site||'')+' · '+({press:'按压',weigh:'称重',scan:'扫纹'}[rep.mode]||name));
+ const read=o=>[o.mass_g!=null?o.mass_g+' g':'',o.depth_mm!=null?o.depth_mm+' mm 压深':'',o.hold_N!=null?o.hold_N+' N 保持力':'',o.interval_mm!=null?o.interval_mm+' mm 节距':''].filter(Boolean).join(' / ')||({unavailable:'回执缺失',masked:'通道已屏蔽',sealed:'已封存',recorded:'已记录'}[o.status]||o.status);
+ $('body').innerHTML=scope('逐步诊断')+`<article><div class="flex">${select('case',options([...new Set(rows.map(x=>x.key))]),key)}${select('arm',modes,arm)}${select('policy',Object.fromEntries(candidate.map(x=>[x.policy,titles[x.policy]])),policy)}<button id="compare">切换 D8 两种策略</button><button id="mistake">看 D5 失败样例</button></div>
+ <div class="case"><img alt="本局传给策略的开局图" class="image" src="boards/${split}/${r.block}.jpg"><div><small>公开输入　/　共 ${c.rows.length} 种等可能配置　·　最多 ${c.budget+Number(['REC','DROP'].includes(arm))} 次检测</small><h2>${data.labels[r.domain]}</h2><p>${c.task}</p><details><summary>查看实际候选表、工位和交叉轴</summary>${json({rows:c.rows,fixture:c.fixture})}</details></div></div>
+ <div class="callout"><b>封卷后</b>　提交 ${r.answer}　真值 ${r.expected}　·　${r.strict?'首过':'未通过'}　·　${r.certified?'证据充分且通过':'未确证通过'}　·　检测 ${r.touches} 次　·　Brier ${fmt(r.brier)}</div>
+ </article><article><h2>决策与反馈</h2><p class="muted">黑字为策略的动作与回执。绿色为裁判事后诊断，橙色提示可避免的损失。点开可查看动作参数。初判、提交及无适用基线的动作不虚构得分。</p>
+ ${r.events.map((s,i)=>{let [name,a,o,n,m,g,loss,cost,why,ch]=s,score=loss==null||!ch?'':`　机会保留 ${+(100-loss).toFixed(1)}/100`;return `<div class="event"><span class="dot">${String(i+1).padStart(2,'0')}</span><div><div class="flex split"><b>${act(s)}　·　${read(o)}</b><small>${name==='submit'?'最终':'操作前'}判断 ${esc(a.guess||a.answer)}　${pct(a.confidence)}</small></div>
+ <p><strong>候选 ${n} → ${m}　·　答案熵减少 ${g} bit ${score}</strong></p><p class="${loss>0||cost>0||(!r.certified&&name==='submit')?'warn':'muted'}">${esc(why)}</p><details><summary>公开请求与回执</summary>${json({tool:name,args:a,reply:o})}</details></div></div>`}).join('')}
+ <small>机会保留分 = 100 − 本次选择造成的最优确证概率损失（百分点）。等成功机会时，另报比最佳策略多用的期望检测数。只适用于 VMT 离散读数任务，D4 的连续压深不套用。单次少量或零信息可能仍有必要。</small>
+ ${links({'全部决策诊断':'probe/decisions.csv','常规回执':'probe/steps.csv','D8 策略对照':'probe/routing.csv','D8 目标策略回执':'probe/goal.jsonl'})}</article>`;
+ bind();$('case').onchange=e=>{key=e.target.value;render()};$('arm').onchange=e=>{arm=e.target.value;render()};$('policy').onchange=e=>{policy=e.target.value;render()};
+ $('compare').onclick=()=>{if(!key.startsWith('D8'))key='D8-01';arm='VMT';policy=policy==='goal'?'adaptive':'goal';render()};
+ $('mistake').onclick=()=>{level='L1';arm='VMT';policy='fixed';key=filtered().find(x=>x.policy==='fixed'&&x.domain==='D5'&&!x.strict).key;render()};
+}
+function carry(){
+ let c=data.carry,e=data.motion[motion],m=e.metrics;
+ let cells=Object.entries(c.labels).map(([f,t])=>[t,...c.rows.filter(r=>r.fault===f).map(r=>`<button style="background:${r.success?'#e1f4eb':'#fbede5'}" data-case="${f}-${+r.force}${+r.pose}">${r.success}/${r.n}${r.stops?' · 停'+r.stops:''}</button>`)]);
+ $('body').innerHTML=`<article><div class="title"><h2>D7　双指搬运与反馈恢复</h2><span class="badge">仅 L3 · 规则控制器</span></div><p>4 个物体 × 4 种工况 × 4 种反馈。点击单元格检查同一物体在不同条件下的实际动作。</p>${tbl(['交付通过','共用反馈','再加双指力','再加物体位置','两项均加'],cells)}
+ <div class="callout">共用反馈包括称重、起提、运输、稳定、释放和安全事件。读数在每条轨迹执行完后更新。夹持偏松使开口增大 1 mm，运输时可能出现 ±9 mm 偏差。若未夹起，横移偏差可能根本没有触发。</div></article>
+ <article><div class="flex split"><h2>回放　${c.labels[m.fault]}</h2>${select('motion',options(Object.keys(data.motion)),motion)}</div><p>${m.key}　双指力 ${m.force?'开':'关'}　位置 ${m.pose?'开':'关'}　·　裁判记录　夹持偏差 ${m.grip_at?'第 '+m.grip_at+' 步':'未注入'}　横移偏差 ${m.shift_at?'第 '+m.shift_at+' 步':'未注入'}</p>
+ ${kpis([['交付',m.success?'通过':'失败',esc(m.reason)],['落点误差',fmt(m.error_mm)+' mm','目标容差 5 mm'],['单指峰值',fmt(m.peak_N)+' N','上限 '+m.cap_N+' N'],['运动调用',m.motions+' / 8','仿真时间 '+fmt(m.sim_s)+' s']])}
+ <details><summary>公开任务与初始状态</summary>${json(e.start)}</details>
+ ${tbl(['步','公开状态','双指力 N','物体 x / y / z mm','裁判误差 mm','裁判事件'],e.steps.map(s=>[s.i,s.reply.status,s.reply.fingers_N?.map(fmt).join(' / ')||'—',s.reply.object_xyz_mm?.map(fmt).join(' / ')||'—',fmt(s.error_mm),[[m.low_force_at,'夹力不足'],[m.misalignment_at,'横移偏差'],[m.force_recovery_steps==null?0:m.low_force_at+m.force_recovery_steps,'恢复夹持'],[m.pose_recovery_steps==null?0:m.misalignment_at+m.pose_recovery_steps,'恢复位置']].filter(([i])=>i===s.i).map(x=>x[1]).join(' · ')||'—']))}
+ <details><summary>原始工具调用和可见回执</summary>${json(e.steps.map(s=>[s.request,s.reply]))}</details>
+ ${links({'评分规则':'../../../materials_v3/carry.md','逐步记录':'carry/steps.csv','传感记录':'carry/sensors.csv.gz','方向复验':'carry/direction.csv','配对效应':'carry/paired.csv'})}</article>`;
+ $('motion').onchange=e=>{motion=e.target.value;render()};document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{motion=m.key+'-'+b.dataset.case;render()});
+}
+function historyView(){
+ let h=data.history,z=v2L==='全部'?h.models:h.levels[v2L],names={astra:'GPT',kimi:'Kimi',deepseek:'DeepSeek'},vs=Object.entries(z),ratio=r=>[r.strict/r.n,r.semantic/r.n,r.evidence/r.evidence_ops,r.d3_fixed/r.d3_wrong,r.d7_delivered/r.d7_n,1-r.stops/r.n];
+ let keys=Object.keys(data.oldsteps).filter(k=>v2L==='全部'||k.split('/')[1]===v2L);if(!keys.includes(oldkey))oldkey=keys[0];
+ $('body').innerHTML=`<article><div class="flex split"><div class="title"><h2>V2 三模型首测</h2><span class="badge">历史实测 · 只读复核</span></div>${select('v2L',{'全部':'三层合计',...Ls},v2L)}</div><div class="callout">历史共 389 次尝试，含重试。31 次原判失败中有 20 次答案字串符合原规则，另 2 次可按事后白名单恢复为正确语义。以下只比较各模型的首次尝试。没有把旧成绩换算成 V3 排名。</div></article>
+ <div class="columns"><article><h2>原裁判与分项诊断</h2>${radar(['首过','语义正确','取证有效','错判后纠正','物理交付','无停机'],vs.map(([k,r],i)=>[names[k],ratio(r),[colors[3],colors[1],colors[2]][i]]))}<small>从 0 到 100%，多项重合。D3 错转对仅在初判错误的子集计算。D7 交付按物理回执统计。</small></article>
+ <article><h2>失分从哪里来？</h2>${tbl(['指标',...vs.map(([k])=>names[k])],[['严格首过','strict','n'],['语义正确','semantic','n'],['有效取证','evidence','evidence_ops'],['D3 错转对','d3_fixed','d3_wrong'],['D7 物理交付','d7_delivered','d7_n'],['实际停机','stops'],['空历史查询','empty'],['停机后请求','post_stop']].map(([t,k,n])=>[t,...vs.map(([,r])=>n?r[k]+'/'+r[n]:r[k])]))}</article></div>
+ <article><h2>资源与校准</h2>${tbl(['模型','步骤','输入＋输出 token','其中缓存','累计秒','Brier ↓'],vs.map(([k,r])=>[h.names[k],r.steps,r.tokens.toLocaleString(),r.cached.toLocaleString(),r.seconds.toFixed(1),r.brier.toFixed(4)]))}<small>按各接口报告的 token 数累计，缓存包含在输入内，不代表相同计价。置信度含义在 V2 未预注册，仅供诊断。D7 的语义只验证重量答案。</small></article>
+ <article><div class="flex split"><h2>历史逐步扣分 · 含重试</h2>${select('oldkey',options(keys),oldkey)}</div>${tbl(['步','动作','回执','原分','扣分','原原因','补充诊断'],data.oldsteps[oldkey].map(s=>s.map(esc)))}${links({'复核口径':'retro/README.md','尝试与成本':'retro/attempts.csv','各层各任务':'retro/groups.csv','配对明细':'retro/paired.csv','逐步诊断':'retro/steps.csv','原三模型看板':'../trio-full/index.html#'+oldkey+'/1'})}</article>`;
+ $('v2L').onchange=e=>{v2L=e.target.value;render()};$('oldkey').onchange=e=>{oldkey=e.target.value;render()}
+}
+function refs(){
+ $('body').innerHTML=`<article><h2>15 项一手资料，如何影响本地设计</h2><p>截图可辨识 15 项。14 项依据作者论文或预印本，TacTalent 依据项目报告。下列借鉴有已落地的措施和后续实验建议，未复跑外部论文。</p><div class="flex">${select('ref',{'all':'浏览全部',...Object.fromEntries(data.refs.map((s,i)=>[i,s.name]))},'all')}</div><div id="cards"></div></article>`;
+ const show=()=>{$('cards').innerHTML=data.refs.map((r,i)=>$('ref').value==='all'||$('ref').value==i?`<div class="ref"><h3>${i+1}　<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)} ↗</a></h3>${[['设计','design'],['原指标','metric'],['借鉴','lesson'],['边界','limit']].map(([l,k])=>`<p><b>${l}</b>${esc(r[k])}</p>`).join('')}</div>`:'').join('')};$('ref').onchange=show;show()
+}
+const titles=['通道对照','每一步','搬运恢复','V2 模型复核','设计依据'];
+function render(){$('tabs').innerHTML=titles.map((t,i)=>`<button data-index="${i}" class="${page===i?'on':''}">${t}</button>`).join('');document.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>go(+b.dataset.index));[overview,trace,carry,historyView,refs][page]()}
+function go(i){page=i;history.replaceState(null,'','#'+['probe','steps','carry','retro','sources'][i]);render();window.scrollTo(0,0)}
+page=Math.max(0,['probe','steps','carry','retro','sources'].indexOf(location.hash.slice(1)));render()
+</script></html>
+
