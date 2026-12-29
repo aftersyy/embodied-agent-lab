@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>四款模型的优势、失分与改进 · aftersyy</title>
-<meta name="description" content="逐步复盘 G03、D9、D10，区分首测选择、控制执行、证据缺失和手册信息不足。">
-<meta property="og:title" content="四款模型的优势、失分与改进 · aftersyy">
-<meta property="og:description" content="逐步复盘 G03、D9、D10，区分首测选择、控制执行、证据缺失和手册信息不足。">
+<title>四款模型的主动探索表现与失分原因 · aftersyy</title>
+<meta name="description" content="对照同题动作、三种控制接口和实测读数，定位测量顺序、接触力与滑动轨迹造成的失分。">
+<meta property="og:title" content="四款模型的主动探索表现与失分原因 · aftersyy">
+<meta property="og:description" content="对照同题动作、三种控制接口和实测读数，定位测量顺序、接触力与滑动轨迹造成的失分。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aftersyy.github.io/embodied-agent-lab/rua/analysis.html">
-<meta property="og:image" content="https://aftersyy.github.io/embodied-agent-lab/media/cover.png">
+<meta property="og:image" content="https://aftersyy.github.io/embodied-agent-lab/media/cover.png?v=3">
 <meta name="theme-color" content="#f6f7f5">
 <link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="../styles.css">
-<link rel="stylesheet" href="../portfolio.css">
-<script defer src="../app.js?v=2"></script>
-<script defer src="../data/metrics.js"></script>
-<script defer src="../rua/analysis.js"></script>
+<link rel="stylesheet" href="../portfolio.css?v=3">
+<script defer src="../app.js?v=3"></script>
+<script defer src="../data/metrics.js?v=3"></script>
+<script defer src="../rua/analysis.js?v=3"></script>
 </head>
 <body id="top" class="rua">
 <a class="skip" href="#content">跳到正文</a>
@@ -29,12 +29,12 @@
 <header class="mast">
  <div class="wrap header-in">
   <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="33" height="33">Embodied Lab</a>
-  <nav aria-label="项目导航"><a href="../rua/index.html" aria-current="location" class="on">触觉评测</a><a href="../video/index.html">视频生成</a><a href="#files">工作包</a></nav>
+  <nav aria-label="项目导航"><a href="../rua/index.html" aria-current="location" class="on">主动触觉评测</a><a href="../video/index.html">视频生成对比</a><a href="#files">工作包</a></nav>
   <a class="github" href="https://github.com/aftersyy/embodied-agent-lab" target="_blank" rel="noopener" aria-label="在 GitHub 查看项目"><svg><use href="#gh"/></svg><span>GitHub</span><svg class="s"><use href="#ext"/></svg></a>
  </div>
 <div class="subnav"><div class="wrap sub-in">
-   <a class="parent" href="../index.html">作品集 <span>/</span> RUA 触觉评测</a>
-   <nav aria-label="章节导航"><a href="index.html"><span>01</span>研究设计</a><a href="tasks.html"><span>02</span>任务演示</a><a href="results.html"><span>03</span>能力对比</a><a href="analysis.html" aria-current="page"><span>04</span>案例诊断</a></nav>
+   <a class="parent" href="../index.html">作品集 <span>/</span> 主动触觉评测</a>
+   <nav aria-label="章节导航"><a href="index.html"><span>01</span>评测设计</a><a href="tasks.html"><span>02</span>任务演示</a><a href="results.html"><span>03</span>评测结果</a><a href="analysis.html" aria-current="page"><span>04</span>模型分析</a></nav>
    <a class="report-link" href="../reports/materialsense.pdf" target="_blank" rel="noopener">完整报告 <svg aria-hidden="true"><use href="#ext"/></svg></a>
   </div></div>
  <div id="progress"></div>
@@ -42,12 +42,12 @@
 <main id="content">
 <div class="wrap page" data-section="analysis">
 <div class="pagehead">
- <div class="eyebrow"><i></i>01　/　DIAGNOSIS</div><h1>同分模型，各自难在哪<span class="period"></span></h1>
- <p>无提示 D5 中，Kimi、DeepSeek、Qwen 都通过 32 / 54 组。我用同一件样品追踪三个环节，先看首测能否排除候选，再看动作有没有取得有效证据，最后核对结论。</p><div class="quick"><a href="#case">同题回放</a><a href="#profiles">四模型诊断</a><a href="#risk">装配与实测</a><a href="#next">下一轮设计</a></div></div> <article id="case" class="case">
-  <div class="case-header"><div><div class="eyebrow"><i></i> D5 <span>/</span> G03 <span>/</span> L3</div>
-   <h3>只有两次机会，先测什么？</h3></div><a class="textlink" id="caseJump" href="../reports/logs.html#logs/632" target="_blank" rel="noopener">查看本局工具调用<svg><use href="#ext"/></svg></a>
+ <div class="eyebrow"><i></i>01　/　Model analysis</div><h1>四款模型的主动探索表现与失分原因</h1>
+ <p>D5 专项中，GPT 通过 50 / 54 组，Kimi、DeepSeek 和 Qwen 都通过 32 / 54 组。逐步核对它们的指令和测量结果，可以区分首测顺序、接触力、滑动轨迹和反馈解释对结果的影响。</p><div class="quick"><a href="#case">同题对比</a><a href="#levels">控制方式</a><a href="#profiles">模型分析</a><a href="#risk">装配与皮革匹配</a><a href="#next">评测改进</a></div></div> <article id="case" class="case">
+  <div class="case-header"><div><div class="eyebrow"><i></i> D5 专项 <span>/</span> G03 <span>/</span> L3</div>
+   <h2>G03 两次测量鉴别</h2></div><a class="textlink" id="caseJump" href="../reports/logs.html#logs/632" target="_blank" rel="noopener">查看本局工具调用<svg><use href="#ext"/></svg></a>
   </div>
-  <p class="case-intro">供应商提供了四件标准样品。模型要在两次检测内，找出哪件与来料相同。我在新版 D5 中拿掉了题目对测量方法的提示，保留设备手册和下表。点选首测，看看这一局实际读数会留下哪些可能，再切换四款模型。</p>
+  <p class="case-intro">模型根据四件签样的属性，自选两次测量找出匹配的签样。G03 的实际样品是 P。下表高亮显示不同首测结果对应的候选项，仿真回放展示四款模型在 L3 下的实际操作。</p>
   <div class="case-inner">
    <div class="case-left"><table class="samples"><thead><tr><th>签样</th><th>质量</th><th>纹距</th><th>底垫</th></tr></thead>
     <tbody><tr><td>C</td><td>140 g</td><td>10 mm</td><td>软</td></tr><tr><td>E</td><td>180 g</td><td>6 mm</td><td>硬</td></tr><tr><td>G</td><td>180 g</td><td>10 mm</td><td>软</td></tr><tr><td>P</td><td>180 g</td><td>10 mm</td><td>硬</td></tr></tbody></table>
@@ -62,65 +62,64 @@
   </div>
  </article>
 
-<section class="sect">
-<div class="sec-title"><b class="count">01</b><div><h2>换一层控制权限，再看同一题</h2><p>如果直接比较谁答对了 P，很难判断是策略有问题，还是手指没动对。我把 G03 在三个层级下的记录放在一起。</p></div></div>
+<section class="sect" id="levels">
+<div class="sec-title"><b class="count">01</b><div><h2>控制方式对测量结果的影响</h2><p>G03 在三种控制条件下使用相同的签样表和测量次数限制。L1 由模型选力度档位，L2 由模型设置目标力，L3 由模型直接编排指尖运动。</p></div></div>
 <div class="cols3">
- <div><h3>L1　预设档位的影响</h3><p>Qwen 选择按压，使用中档后保持力只有 1.45 N，低于有效下限 1.55 N。题面没有明示标定区间，读数失效也暴露出设备说明不充分。<a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/171">查看中档按压 ↗</a></p></div>
- <div><h3>L2　让控制器调力</h3><p>四款模型以约 2 N 试压。在 G03 上压入 1.360 mm，随后都扫纹选 P。用同一候选表的 G07 压入 1.735 mm，四款都改为称重选 G。<a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/416">查看 G07 ↗</a></p></div>
- <div><h3>L3　自己编排位移</h3><p>拿掉自动调力后，只有 GPT 完成这单。Kimi 的首测让剩余条件不足，DeepSeek 的接触力过低，Qwen 在第二步滑动时没有测出有效纹距。<a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/635">查看扫纹失败 ↗</a></p></div>
+ <div><h3>L1　按压档位</h3><p>工位三档按压力约为 0.70、1.45 和 2.40 N，只有第三档在 1.55 至 4.20 N 的有效范围内。Qwen 在 G03 选用中档，读数无效。题面未给出标定区间，设备信息不足也可能影响选档。<a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/171">中档按压 ↗</a></p></div>
+ <div><h3>L2　目标力控制</h3><p>四款模型均在约 2 N 下压入 1.360 mm，判定为硬垫，再测得约 10 mm 的纹距，选出 P。相同候选表下，G07 的压入深度为 1.735 mm，四款模型都改为称重，选出 G。<a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/416">G07 称重 ↗</a></p></div>
+ <div><h3>L3　指尖轨迹控制</h3><p>只有 GPT 完成了 G03。Kimi 先称重，剩余一次测量不足以排除所有候选。DeepSeek 的按压力低于标定下限。Qwen 选对了动作顺序，第二步滑动未测得有效纹距。<a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/635">Qwen 滑动记录 ↗</a></p></div>
 </div>
-<div class="level-table table-wrap"><table><thead><tr><th>D5⁺ 首轮通过 / 18</th><th>GPT</th><th>Kimi</th><th>DeepSeek</th><th>Qwen</th></tr></thead><tbody>
+<div class="level-table table-wrap"><table><thead><tr><th><span class="normal-label">D5 专项首轮通过数 / 18</span><span class="short-label">通过 / 18</span></th><th>GPT</th><th>Kimi</th><th>DeepSeek</th><th>Qwen</th></tr></thead><tbody>
 <tr><td>L1　调用技能</td><td>18</td><td>10</td><td>10</td><td>10</td></tr>
 <tr><td>L2　设置参数</td><td>18</td><td>17</td><td>16</td><td>17</td></tr>
 <tr><td>L3　编排运动</td><td>14</td><td>5</td><td>6</td><td>5</td></tr></tbody></table></div>
-<div class="insight"><strong>为什么还要看提交过程</strong>L2 的 72 个答案全部正确，只有 68 组通过。G11 中，DeepSeek 只滑动了 21.66 mm，仪器仅识别到一个峰。它选中代表 10 mm 的 T，却没能测出两个峰之间的距离。<a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/434">查看 G11 ↗</a>　<a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#overview/check">全部 29 组答对未通过 ↗</a></div>
+<div class="insight"><strong>答案正确与测量有效性</strong>L2 的 72 个答案全部正确，68 组通过验收。G11 中，GPT、Kimi 和 Qwen 将行程设为 42 mm，均测得三个峰。DeepSeek 设为 22 mm，实际滑动 21.66 mm，只测到一个峰。它选中了代表 10 mm 的 T，缺少计算峰间距所需的第二个峰。<a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/434">G11 滑动记录 ↗</a>　<a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#overview/check">D5 专项中答对但未通过的 29 组记录 ↗</a></div>
 </section>
 <section class="sect" id="profiles">
-<div class="sec-title"><b class="count">02</b><div><h2>从失分位置决定怎么改</h2><p>以下结论限于本批模型配置和工位。每一条改进都是待验证的方案。</p></div></div>
+<div class="sec-title"><b class="count">02</b><div><h2>各模型的优势、主要失分原因与改进方案</h2><p>各模型的成绩按 270 组常规任务的首次尝试统计。改进方案基于本次操作记录提出，尚未进行复测。</p></div></div>
 <div class="profiles">
- <article><h3>GPT <span>247 / 270</span></h3><h4>主动取证稳定，装配时倾向转人工</h4>
- <p>L3 的 10 次扫纹有 9 次取得有效间距。G17 首压仅 1.297 N，模型改查质量，140 g 恰好唯一对应 C。装配验收中，8 张合格工单转交人工。</p>
- <p><b>我会怎么改</b>　在试压界面提示两次同档读数还不能估算斜率，再检查转人工率和试压越界率是否同时改善。</p><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/688">G17 取证补救 ↗</a></article>
- <article><h3>Kimi <span>226 / 270</span></h3><h4>常规装配全过，首测有时只覆盖部分结果</h4>
- <p>常规 D9 通过 24 / 24。无提示两步题有 9 次首测无法保证所有分支可解，仍有 5 次碰到了可解的分支。偏移测试还暴露了继续加力的风险。</p>
- <p><b>我会怎么改</b>　在动作前枚举每种读数会留下几件候选。遇到偏移先复测低载荷，再决定是否增加压力。</p><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/633">G03 先称重的后果 ↗</a></article>
- <article><h3>DeepSeek <span>224 / 270</span></h3><h4>会选检测顺序，低层按压容易失效</h4>
- <p>两步题有 35 / 36 次首测选择合理，常规装配 24 / 24。L3 的 9 次按压却全低于 1.55 N。D3 还出现过判断正确、提交格式错误。</p>
- <p><b>我会怎么改</b>　让系统明确返回“力不足，软硬未知”。控制器增设小步校力，分别测量有效读数率与格式合规率。</p><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/634">G03 无效按压 ↗</a>　<a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/286">D3 格式失分 ↗</a></article>
- <article><h3>Qwen <span>221 / 270</span></h3><h4>首测判断准确，执行受扫纹轨迹限制</h4>
- <p>36 次首测顺序全对，L3 的 11 次扫纹仅 3 次得到有效纹距。D2 的 6 组失败中，5 组缺第二件样品的纹距证据。D10 有 4 组少查一次仍答对。</p>
- <p><b>我会怎么改</b>　执行前核对扫纹方向与接触窗口，执行后返回有效峰数。再看改进来自规划还是控制器。</p><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/255">D2 顺纹滑动 ↗</a>　<a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/847">R053 提前提交 ↗</a></article>
+ <article><h3>GPT <span>247 / 270</span></h3><h4>探索动作执行与装配决策</h4>
+ <p>36 组两步题的首测顺序全部正确，L3 的 10 次扫纹有 9 次测得有效纹距。G17 首次按压力只有 1.297 N，模型改查质量，读到 140 g 后锁定唯一候选 C。在 D9 中，它将 8 张合格工单转交人工。</p>
+ <p><b>改进方案</b>　在装配验收工具中补充载荷档位记录，提示估算斜率所需的不同载荷。复测时同时检查转人工率和试压越界率。</p><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/688">G17 无效按压后的称重 ↗</a></article>
+ <article><h3>Kimi <span>226 / 270</span></h3><h4>装配验收与首测顺序</h4>
+ <p>D9 常规工单 24 组全部通过。两步鉴别中，9 次首测只能在部分读数下完成鉴别，其中 4 次失败。L1 的 7 次按压均选择第一档，接触力低于有效下限。</p>
+ <p><b>改进方案</b>　在首次检测前计算每种读数对应的剩余候选数，检查最不利情况下的测量次数。补充档位标定说明后，单独复测选档。</p><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/633">G03 首次称重 ↗</a></article>
+ <article><h3>DeepSeek <span>224 / 270</span></h3><h4>测量规划与接触力控制</h4>
+ <p>两步题中有 35 / 36 组首测顺序合理，常规装配 24 组全部通过。L3 的 9 次按压力均低于 1.55 N。在 G03 中，模型将标定范围外的读数当成了软垫依据。D3 还出现过判断正确但提交格式错误的情况。</p>
+ <p><b>改进方案</b>　在读数中标明载荷有效性，加入小步调力后的复测条件。分别统计有效接触率、读数解释错误和格式错误。</p><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/634">G03 低载荷按压 ↗</a>　<a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/286">D3 提交格式 ↗</a></article>
+ <article><h3>Qwen <span>221 / 270</span></h3><h4>测量顺序与滑动轨迹</h4>
+ <p>36 次首测顺序全部正确。L3 的 11 次扫纹中，只有 3 次取得有效纹距。D2 的 6 组失败中，5 组缺少第二件样品的纹距。D10 有 4 组提前一次停止查询且全部答对。</p>
+ <p><b>改进方案</b>　分别检查滑动方向与有效接触行程，执行后返回检测到的峰数。保留原控制接口作对照，区分方向选择与执行误差。</p><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/255">D2 顺纹滑动 ↗</a>　<a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/847">R053 提前提交 ↗</a></article>
 </div>
 </section>
 <section class="sect" id="risk">
-<div class="sec-title"><b class="count">03</b><div><h2>把总排名放到具体工位里复查</h2></div></div>
+<div class="sec-title"><b class="count">03</b><div><h2>装配验收与实测皮革匹配</h2></div></div>
 <div class="columns">
- <article><h3>装配验收要不要多压一次</h3>
- <p>shift-57 中，GPT 用 1.25 N 连测两次，读数都是 1.190 mm。还有两次机会时它选择转人工。其他三款增加 1.85 N 这一档，测到 1.391 mm，估算出合格装配力 2.832 N。</p>
- <p>把首个读数人为加大 0.06 mm 后，Kimi 在 2.20 N 下压入 1.508 mm，越过试压上限。6 组实际触发偏移的工单里，Kimi 有 3 组越界。部署时，我会把损伤风险和自主交付分别列给使用方。</p>
- <div class="links"><a class="textlink" href="tasks.html#d9">看试压曲线<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/785">看偏移工单 ↗</a></div></article>
- <article><h3>皮革多答对两组，能说明什么</h3>
- <p>我用三块皮革的两轮滑动测量和位置重排构成 36 组匹配，分别做固定读数和主动查询。72 组中有 48 组能找到唯一最近样片，四款全部选对。其余 24 组存在并列。</p>
- <p>R015 与 R031 的签样均为 (0.59, 0.56)，U、V 均读到 (0.59, 0.59)，正确位置却互换。GPT 多命中的两组来自并列，不能证明其触觉识别更准确。下一轮要增加实物，并允许报告无法区分。</p>
- <div class="links"><a class="textlink" href="tasks.html#d10">看查询顺序<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/812">R015 ↗</a><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/1256">R031 ↗</a></div></article>
+ <article><h3>D9　装配力估算与试压风险</h3>
+ <p>工单 shift-57 要求根据不同载荷下的压入深度估算装配力。GPT 在 1.25 N 下连测两次，均为 1.190 mm，无法估算斜率。它还有两次机会时选择了转人工。其他三款模型增加 1.85 N 这一档，测得 1.391 mm，算出装配力 2.832 N，均通过验收。</p>
+ <p>在首次读数增加 0.06 mm 的对照条件下，Kimi 加力到 2.20 N，压入 1.508 mm，超过 1.50 mm 的试压上限。在实际触发偏移的 6 组中，Kimi 有 3 组越界。转人工和超限都降低通过率，两者对应的损失分别是人工复核和潜在工件损伤。</p>
+ <div class="links"><a class="textlink" href="tasks.html#d9">试压曲线<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/785">读数偏移记录 ↗</a></div></article>
+ <article><h3>D10　皮革签样匹配与读数并列</h3>
+ <p>我用三块皮革的两轮实测数据和位置重排构成 36 组匹配，分别提供固定读数和主动查询。按两个方向阻力比的欧氏距离比较，72 组中有 48 组只有一块最近样片，四款模型全部选对。其余 24 组并列，GPT 选对 14 组，其他模型各选对 12 组。</p>
+ <p>R015 与 R031 的签样读数均为 (0.59, 0.56)，U、V 均为 (0.59, 0.59)，正确位置却互换。已有读数无法区分这两块样片。GPT 多命中的两组来自并列，不能据此判断它更擅长识别皮革。</p>
+ <div class="links"><a class="textlink" href="tasks.html#d10">查询顺序<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/812">R015 ↗</a><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/1256">R031 ↗</a></div></article>
 </div>
 </section>
 <section class="sect" id="next">
-<div class="sec-title"><b class="count">04</b><div><h2>下一轮，我会优先修正评测设计</h2></div></div>
+<div class="sec-title"><b class="count">04</b><div><h2>评测局限与后续实验设计</h2><p>本次结果适用于这四种模型配置、给定任务和控制接口。各条件缺少充分重复，单次配对可定位分歧，尚不足以推断其他工位上的稳定排名。</p></div></div>
 <div class="cols3">
-<div><h3>只改变一个变量</h3><p>同一批隐藏属性、候选组合和设备手册，随机决定是否给出动作提示。重复多轮，再估计去掉提示的影响。</p></div>
-<div><h3>让反馈真的改变策略</h3><p>在预算为两次和三次时分别加入一次读数冲突，观察是否主动复测。并记录越界、无效接触和证据不足的比例。</p></div>
-<div><h3>让分数接近使用场景</h3><p>用未见材料和独立批次做盲测。区分误装、保守转人工和安全停机，分别核算代价。用真机抽检仿真的失效模式。</p></div>
+<div><h3>动作提示的独立影响</h3><p>固定隐藏属性、候选组合和设备说明，随机改变题面中的动作提示。重复测试，以首测顺序和首轮通过率估计提示的影响。</p></div>
+<div><h3>反馈调整任务的区分度</h3><p>现有共同有效样本中，四款模型的次测方法全部正确。下一轮在两次和三次预算下分别引入冲突读数，比较主动复测、提前停止和越界情况。</p></div>
+<div><h3>外部验证与失误代价</h3><p>增加实物样片和独立批次，允许模型报告无法区分。用真机抽检仿真中的接触失误，分别记录误装、转人工和安全停机的代价。</p></div>
 </div>
-<p class="note">本次只比较具体模型配置与这套执行接口，每个条件缺少充分重复。同题配对可以定位分歧，不能给出所有机器人场景的稳定排名。</p>
 </section>
 <div class="pager">
- <a href="results.html" rel="prev"><span>←</span> 能力对比</a>
+ <a href="results.html" rel="prev"><span>←</span> 评测结果</a>
  <a href="../video/index.html" rel="next">另一项研究 · 视频生成对比<svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
 <section id="files" class="project-files">
- <div><div class="eyebrow"><i></i>PROJECT FILES</div><h2>实验工作包</h2><p>题库、仿真和判分代码、四模型记录、逐步回放及复算脚本。</p></div>
- <div class="file-links"><a class="download" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v2.0.0/materialsense-bench.zip">下载离线版 ↓</a><a class="textlink" href="../reports/materialsense.pdf" target="_blank" rel="noopener">阅读报告<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/materialsense" target="_blank" rel="noopener">代码与数据<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="../reports/logs.html" target="_blank" rel="noopener">1,320 组记录<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+ <div><div class="eyebrow"><i></i>PROJECT FILES</div><h2>实验工作包</h2><p>任务题库、控制接口、评分代码、逐步回放与评测数据。</p></div>
+ <div class="file-links"><a class="download" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v3.0.0/materialsense-bench.zip">下载工作包 ↓</a><a class="textlink" href="../reports/materialsense.pdf" target="_blank" rel="noopener">阅读报告<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/materialsense" target="_blank" rel="noopener">代码与数据<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="../reports/logs.html" target="_blank" rel="noopener">实测附录<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
 </section>
 </div>
 </main>

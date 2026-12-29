@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>代码生成与 WAN 3 如何扩充真机示范 · aftersyy</title>
-<meta name="description" content="从仓储和早餐两段示范出发，检查 Real-to-Sim 和视频编辑后的多机位、接触与事件同步。">
-<meta property="og:title" content="代码生成与 WAN 3 如何扩充真机示范 · aftersyy">
-<meta property="og:description" content="从仓储和早餐两段示范出发，检查 Real-to-Sim 和视频编辑后的多机位、接触与事件同步。">
+<title>代码生成与 WAN 3 视频生成对比 · aftersyy</title>
+<meta name="description" content="基于仓储抓取和早餐制作两组真机示范，比较 Codex 编写的 Blender 代码与 WAN 3 的生成效果、效率和可复现性。">
+<meta property="og:title" content="代码生成与 WAN 3 视频生成对比 · aftersyy">
+<meta property="og:description" content="基于仓储抓取和早餐制作两组真机示范，比较 Codex 编写的 Blender 代码与 WAN 3 的生成效果、效率和可复现性。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aftersyy.github.io/embodied-agent-lab/video/">
-<meta property="og:image" content="https://aftersyy.github.io/embodied-agent-lab/media/cover.png">
+<meta property="og:image" content="https://aftersyy.github.io/embodied-agent-lab/media/cover.png?v=3">
 <meta name="theme-color" content="#f6f7f5">
 <link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="../styles.css">
-<link rel="stylesheet" href="../portfolio.css">
-<script defer src="../app.js?v=2"></script>
-<script defer src="../data/metrics.js"></script>
+<link rel="stylesheet" href="../portfolio.css?v=3">
+<script defer src="../app.js?v=3"></script>
+<script defer src="../data/metrics.js?v=3"></script>
 </head>
 <body id="top" class="video">
 <a class="skip" href="#content">跳到正文</a>
@@ -28,75 +28,82 @@
 <header class="mast">
  <div class="wrap header-in">
   <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="33" height="33">Embodied Lab</a>
-  <nav aria-label="项目导航"><a href="../rua/index.html">触觉评测</a><a href="../video/index.html" aria-current="location" class="on">视频生成</a><a href="#files">工作包</a></nav>
+  <nav aria-label="项目导航"><a href="../rua/index.html">主动触觉评测</a><a href="../video/index.html" aria-current="location" class="on">视频生成对比</a><a href="#files">工作包</a></nav>
   <a class="github" href="https://github.com/aftersyy/embodied-agent-lab" target="_blank" rel="noopener" aria-label="在 GitHub 查看项目"><svg><use href="#gh"/></svg><span>GitHub</span><svg class="s"><use href="#ext"/></svg></a>
  </div>
 <div class="subnav"><div class="wrap sub-in">
    <a class="parent" href="../index.html">作品集 <span>/</span> 视频生成对比</a>
-   <nav aria-label="章节导航"><a href="index.html" aria-current="page"><span>01</span>研究设计</a><a href="warehouse.html"><span>02</span>仓储抓瓶</a><a href="breakfast.html"><span>03</span>早餐制作</a><a href="comparison.html"><span>04</span>方法取舍</a></nav>
+   <nav aria-label="章节导航"><a href="index.html" aria-current="page"><span>01</span>实验设计</a><a href="warehouse.html"><span>02</span>仓储抓取</a><a href="breakfast.html"><span>03</span>早餐制作</a><a href="comparison.html"><span>04</span>方法对比</a></nav>
    <a class="report-link" href="../reports/video.pdf" target="_blank" rel="noopener">完整报告 <svg aria-hidden="true"><use href="#ext"/></svg></a>
   </div></div>
  <div id="progress"></div>
 </header>
 <main id="content">
 <div class="wrap page" data-section="index">
-<section class="study-cover">
-  <div><div class="eyebrow"><i></i>02　/　REAL-TO-SIM × WAN 3</div>
-   <h1>换了背景，动作标签<br>还能沿用吗<span class="period"></span></h1>
-   <p>真机采集一次双臂操作很费力。如果把同一条示范放进不同仓库和厨房，就能用较少的采集覆盖更多环境。但只要生成时提前合爪、挪动了瓶子，原本正确的动作就可能配到错误的画面上。</p>
-   <div class="action-row"><a class="button primary" href="warehouse.html">看仓储短序列<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink" href="breakfast.html">看早餐长序列<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-  </div>
-  <figure>
-    <div class="intro-visual">
-    <a href="warehouse.html#viewer"><img src="../media/frames/4.jpg" alt="真机 · 抓瓶"><span class="img-label">真机 · 抓瓶</span></a><a href="warehouse.html#viewer"><img src="../media/frames/7.jpg" alt="代码 · 仓库"><span class="img-label">代码 · 仓库</span></a><a href="breakfast.html#viewer"><img src="../media/frames/25.jpg" alt="真机 · 早餐"><span class="img-label">真机 · 早餐</span></a><a href="breakfast.html#viewer"><img src="../media/frames/33.jpg" alt="WAN 3 · 面包店"><span class="img-label">WAN 3 · 面包店</span></a>
-    </div>
-    <figcaption class="note">两条真机示范。左侧为采集画面，右侧各选一种生成结果。点击可查看同一任务下的两种做法。</figcaption>
-  </figure>
+<div class="pagehead">
+ <div class="eyebrow"><i></i>02　/　具身智能视频生成与数据泛化</div><h1>代码生成与 <span class="nowrap">WAN 3 视频生成对比</span></h1>
+ <p>本次实验针对真机数据泛化。以同一段机器人操作视频为输入，一组由 Codex 编写 Blender 脚本，重建动作并渲染新场景，另一组由 WAN 3 直接编辑原片。两组均要求保留机器人的动作轨迹和时序，仅更换操作环境。</p><div class="quick"><a href="#cases">两组实验</a><a href="#methods">生成方法</a><a href="#metrics">比较维度</a><a href="#clips">对照视频</a><a class="next-page" href="comparison.html">方法对比</a></div></div>
+<section id="cases" class="experiment-grid">
+ <div class="triad"><div><a class="triad-heading" href="warehouse.html">仓储抓取<svg aria-hidden="true"><use href="#arrow"/></svg></a><span>头部视角 · 第 0 帧</span></div><figure><button type="button" class="zoom" data-image="../media/frames/4.jpg" aria-label="放大仓储抓取 · 头部视角 · 第 0 帧 · 真机参考"><img src="../media/frames/4.jpg" alt="仓储抓取 · 头部视角 · 第 0 帧 · 真机参考" loading="lazy"></button><figcaption>真机参考</figcaption></figure><figure><button type="button" class="zoom" data-image="../media/frames/7.jpg" aria-label="放大仓储抓取 · 头部视角 · 第 0 帧 · 代码生成"><img src="../media/frames/7.jpg" alt="仓储抓取 · 头部视角 · 第 0 帧 · 代码生成" loading="lazy"></button><figcaption>代码生成</figcaption></figure><figure><button type="button" class="zoom" data-image="../media/frames/10.jpg" aria-label="放大仓储抓取 · 头部视角 · 第 0 帧 · WAN 3"><img src="../media/frames/10.jpg" alt="仓储抓取 · 头部视角 · 第 0 帧 · WAN 3" loading="lazy"></button><figcaption>WAN 3</figcaption></figure></div>
+ <div class="triad"><div><a class="triad-heading" href="breakfast.html">早餐制作<svg aria-hidden="true"><use href="#arrow"/></svg></a><span>单目视角 · 第 6 秒</span></div><figure><button type="button" class="zoom" data-image="../media/frames/25.jpg" aria-label="放大早餐制作 · 单目视角 · 第 6 秒 · 真机参考"><img src="../media/frames/25.jpg" alt="早餐制作 · 单目视角 · 第 6 秒 · 真机参考" loading="lazy"></button><figcaption>真机参考</figcaption></figure><figure><button type="button" class="zoom" data-image="../media/frames/29.jpg" aria-label="放大早餐制作 · 单目视角 · 第 6 秒 · 代码生成"><img src="../media/frames/29.jpg" alt="早餐制作 · 单目视角 · 第 6 秒 · 代码生成" loading="lazy"></button><figcaption>代码生成</figcaption></figure><figure><button type="button" class="zoom" data-image="../media/frames/33.jpg" aria-label="放大早餐制作 · 单目视角 · 第 6 秒 · WAN 3"><img src="../media/frames/33.jpg" alt="早餐制作 · 单目视角 · 第 6 秒 · WAN 3" loading="lazy"></button><figcaption>WAN 3</figcaption></figure></div>
 </section>
-<div class="ch-links"><a href="warehouse.html" class="path-card"><div><b>仓储抓瓶</b><small>3.83 秒 · 多机位与前景</small></div><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="breakfast.html" class="path-card"><div><b>早餐制作</b><small>38.10 秒 · 接触与时序</small></div><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="comparison.html" class="path-card"><div><b>方法取舍</b><small>什么数据值得保留</small></div><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-<section class="sect">
-<div class="sec-title"><b class="count">01</b><div><h2>我把具身数据泛化拆成三个检查</h2><p>给同一个动作增加视觉变化，目标是让策略迁移到新场地。我先限定任务，只改环境，保留机器人、操作对象和动作顺序。这一轮检查生成数据是否有资格进入训练集。</p></div></div>
-<div class="cols3 levels">
- <article><span>空间</span><h3>货架还是同一排吗</h3><p>头部和手腕同时看向货架。逐路生成可能各自合理，拼在一起却找不到相同的层牌。</p><a class="textlink" href="warehouse.html#space">追踪 A2-03 的位置<svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
- <article><span>接触</span><h3>夹爪真能带动壶吗</h3><p>单个视角里，壶和夹爪可以一起移动。换到壶柄背面，还要确认夹指伸进了把手。</p><a class="textlink" href="breakfast.html#contact">看抓壶失败与修正<svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
- <article><span>时序</span><h3>同一动作在第几秒</h3><p>视频首尾一样长也可能中途错位。用一次可观测的夹爪过线事件，对比三个版本的时间。</p><a class="textlink" href="breakfast.html#event">查看 0.64 秒的差距<svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
+<div class="columns condition-row">
+ <div><h3>仓储抓取 · 3.83 秒</h3>
+ <p>将抓瓶工位换成分拣仓库。头部、左腕、右腕三路视频各 115 帧，并有同步关节状态和夹爪开度。三个视角可以对照同一组货架、料箱和瓶子的空间关系。</p>
+ <a class="textlink" href="warehouse.html">仓储抓取实验<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+ <div><h3>早餐制作 · 38.10 秒</h3>
+ <p>将早餐操作台换成面包店。单目原片共 1,143 帧，没有同步关节记录。抓壶、倾倒和吐司装盘等连续动作可用于检查夹持接触、动作时序和长视频画质。</p>
+ <a class="textlink" href="breakfast.html">早餐制作实验<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div>
-</section>
-<section class="sect">
-<div class="sec-title"><b class="count">02</b><div><h2>同一段输入，两条生成路径</h2><p>我用 Codex 辅助编写 Blender 脚本，把真机动作搬进仿真，再单独替换环境。另一条路径直接给 WAN 3 原视频和换景指令。我保留两条路径的中间结果，对着同一段真机示范找出偏差。</p></div></div>
+<section id="methods" class="sect">
+<div class="sec-title"><b class="count">01</b><div><h2>两种生成方法的输入与流程</h2><p>两组实验分别留存真机画面、原场景重建、代码换景和视频模型编辑结果。原场景重建为中间对照，用于区分三维重建造成的误差与更换环境引入的变化。</p></div></div>
 <div class="columns method-columns">
- <div>
-  <strong>代码生成 · Real-to-Sim</strong><h3>先复原，再改变一个变量</h3>
-  <p>把机器人、物体、相机放入同一坐标系。仓储有实测关节状态，可以按帧回放。早餐只有一段单目视频，需要拟合关节姿态和接触关系。分别渲染重建版和换景版，检查误差在哪一步出现。</p>
-  <div class="links"><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video/warehouse/scripts" target="_blank" rel="noopener">仓储脚本<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video/breakfast" target="_blank" rel="noopener">早餐脚本<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
- </div>
- <div>
-  <strong>视频生成 · WAN 3</strong><h3>直接编辑画面，限制可改区域</h3>
-  <p>仓储按头部、左腕、右腕分别编辑，要求保留物料框和瓶子。早餐试了木台面、石台面和只改暖光三种条件。把修改幅度缩小，可以检查哪些问题在轻微编辑时仍会出现。</p>
-  <div class="links"><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video/prompts" target="_blank" rel="noopener">查看两条路径的原始指令<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
- </div>
+ <div><strong>代码生成</strong><h3>Codex + Blender</h3>
+ <p>导入机械臂和夹爪的 URDF 文件及网格模型，估计相机参数，重建操作台、夹爪和操作对象。仓储实验按实测状态回放，早餐实验根据单目画面拟合动作。</p>
+ <p>保持动作序列不变，替换背景、材质与光源，按各相机位姿渲染。保存脚本和参数供逐项调整。</p>
+ <div class="links"><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video/warehouse/scripts" target="_blank" rel="noopener">仓储脚本<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video/breakfast" target="_blank" rel="noopener">早餐脚本<svg aria-hidden="true"><use href="#ext"/></svg></a></div></div>
+ <div><strong>视频模型生成</strong><h3>WAN 3</h3>
+ <p>输入真机视频和编辑指令，描述目标环境、光照及需要保持的动作与对象。模型直接编辑画面，无需预先搭建三维场景。</p>
+ <p>仓储实验按三个机位分别生成。早餐实验用同一段原片生成面包店木台面、冷光石台面和仅调暖光三个版本。</p>
+ <div class="links"><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video/prompts" target="_blank" rel="noopener">视频编辑与代码生成指令<svg aria-hidden="true"><use href="#ext"/></svg></a></div></div>
 </div>
-<div class="insight"><strong>为什么选这两段</strong>短片提供同步状态和三个视角，适合检查空间与前景。长片有抓壶、倒水、装盘等连续动作，能观察误差是否持续变化。两段的任务、机位和可用状态也不同，不能把差异全部归因于片长。</div>
+<details class="expand"><summary>具身数据生成的主要应用场景</summary>
+<div class="cols3">
+ <div><h3>仿真数据生成</h3><p>在仿真场景中改变物体布局，生成成功、失败和纠错操作视频。</p></div>
+ <div><h3>Ego 数据重定向</h3><p>将第一视角的人类示范转为机器人动作序列与对应的操作视频。</p></div>
+ <div><h3>真机数据泛化</h3><p>基于同一条真机示范生成不同场景、材质和光照下的操作视频。本次实验采用这一场景。</p></div>
+</div></details>
 </section>
-<section class="sect">
-<div class="sec-title"><b class="count">03</b><div><h2>先看两段对照，再决定看哪一项检查</h2></div></div>
+<section id="metrics" class="sect">
+<div class="sec-title"><b class="count">02</b><div><h2>生成效果的比较维度</h2><p>仓储实验提供同步多视角和实测状态，早餐实验包含较长的连续操作。两个场景在任务、机位和输入数据上均有差异，比较以各自的真机原片为基准。</p></div></div>
+<div class="cols3 metrics-set">
+ <div><h3>多视角空间的一致性</h3><p>以仓库货架编号和箱体位置为参照，比较头部与双腕机位在机械臂抬起前后的投影。<a class="textlink" href="warehouse.html#space">货架投影对照<svg aria-hidden="true"><use href="#arrow"/></svg></a></p></div>
+ <div><h3>动作接触状态的一致性</h3><p>检查夹指伸入壶柄、闭合、提起与松开的先后关系，比较代码修正前后的转轴投影偏差。<a class="textlink" href="breakfast.html#contact">抓壶动作对照<svg aria-hidden="true"><use href="#arrow"/></svg></a></p></div>
+ <div><h3>时序的一致性</h3><p>核对仓储视频的帧数与夹爪状态，比较早餐视频中右夹爪进入同一检测区的时间。<a class="textlink" href="breakfast.html#event">装盘事件时间<svg aria-hidden="true"><use href="#arrow"/></svg></a></p></div>
+ <div><h3>单帧真实感</h3><p>对照瓶身反光、标签、夹爪和机械臂的细节，在背景被遮挡的片段测量前景变化。<a class="textlink" href="warehouse.html#foreground">右腕前景对照<svg aria-hidden="true"><use href="#arrow"/></svg></a></p></div>
+ <div><h3>长视频画质稳定性</h3><p>固定餐盘左侧的台面区域，按秒记录相邻像素灰度差，比较片头和片尾的变化。<a class="textlink" href="breakfast.html#texture">台面纹理变化<svg aria-hidden="true"><use href="#arrow"/></svg></a></p></div>
+ <div class="methods-link"><h3>两种方法的综合对比</h3><p>汇总实验结果、生成效率、成本、场景扩展和问题复现条件。<a class="textlink" href="comparison.html">方法对比<svg aria-hidden="true"><use href="#arrow"/></svg></a></p></div>
+</div>
+</section>
+<section class="sect" id="clips">
+<div class="sec-title"><b class="count">03</b><div><h2>真机与两种生成结果的视频对照</h2></div></div>
 <div class="columns previews">
  <article><video muted playsinline controls preload="none" id="short-film" src="../media/comparisons/head.mp4" poster="../media/comparisons/head.jpg" aria-label="仓储头部真机、重建、换景和 WAN 3"></video>
- <h3><a class="title-link" href="warehouse.html">抓取料箱内的瓶子<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
- <p>看右上角的室内重建。换成仓库以前，瓶子和真机画面就已经不同。右腕恰好提供了一个能量化差距的片段。</p></article>
- <article><video muted playsinline controls preload="none" id="long-film" src="../media/comparisons/variations.mp4" poster="../media/comparisons/variations.jpg" aria-label="早餐原画面与三种 WAN 3 编辑"></video>
- <h3><a class="title-link" href="breakfast.html">从抓壶倒水到吐司装盘<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
- <p>同一段示范，木台面和石台面后半段的纹理明显变重。只改暖光时，纹理更稳定，动作却仍晚了约 0.64 秒。</p></article>
+ <h3><a class="title-link" href="warehouse.html#viewer">仓储抓取 · 头部机位<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+ <p>上排为真机和室内重建，下排为代码生成的仓库和 WAN 3 编辑结果。对照取共同的前 115 帧。</p></article>
+ <article><video muted playsinline controls preload="none" id="long-film" src="../media/breakfast.mp4" poster="../media/breakfast.jpg" aria-label="早餐制作真机、代码生成与 WAN 3 时间轴对照"></video>
+ <h3><a class="title-link" href="breakfast.html#viewer">早餐制作 · 三路同步对照<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+ <p>从左到右为真机、代码生成和 WAN 3 木台面版本。按视频时间戳对齐，38.10 秒后真机与代码画面保持末帧。</p></article>
 </div>
-<p class="note">两段预览分别展示共同的前 115 帧和按时间戳排列的四路早餐对照。早餐原片结束后，左上画面留黑。案例页还提供逐帧播放、关键帧和量化依据。WAN 3 沿用实验记录名称，服务端小版本与随机种子未留档。</p>
+<p class="note">两个实验页共提供 7 段对照剪辑，支持逐帧查看。WAN 3 沿用原始实验记录名称，服务端小版本与随机种子未记录。</p>
 </section>
 <div class="pager">
  <a href="../index.html" rel="prev"><span>←</span> 返回作品集</a>
- <a href="warehouse.html" rel="next">短序列的空间一致性<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ <a href="warehouse.html" rel="next">仓储抓取实验<svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
 <section id="files" class="project-files">
- <div><div class="eyebrow"><i></i>PROJECT FILES</div><h2>实验工作包</h2><p>重建脚本、提示词、对照剪辑与派生测量。真机原片、机器人模型和原始轨迹仅在本地留存。</p></div>
- <div class="file-links"><a class="download" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v2.0.0/video-generation.zip">下载离线版 ↓</a><a class="textlink" href="../reports/video.pdf" target="_blank" rel="noopener">阅读报告<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video" target="_blank" rel="noopener">代码与数据<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video/prompts" target="_blank" rel="noopener">实验提示词<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+ <div><div class="eyebrow"><i></i>PROJECT FILES</div><h2>实验工作包</h2><p>Blender 脚本、视频生成指令、对照剪辑、逐帧测量与复算代码。</p></div>
+ <div class="file-links"><a class="download" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v3.0.0/video-generation.zip">下载工作包 ↓</a><a class="textlink" href="../reports/video.pdf" target="_blank" rel="noopener">阅读报告<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video" target="_blank" rel="noopener">代码与数据<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video/prompts" target="_blank" rel="noopener">实验提示词<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
 </section>
 </div>
 </main>

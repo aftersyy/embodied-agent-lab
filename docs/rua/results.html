@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>四模型五维能力与逐任务成绩 · aftersyy</title>
+<title>四款模型的主动探索评测结果 · aftersyy</title>
 <meta name="description" content="对照五项能力、结果、成本与干扰实验，查看四模型同题差异。">
-<meta property="og:title" content="四模型五维能力与逐任务成绩 · aftersyy">
+<meta property="og:title" content="四款模型的主动探索评测结果 · aftersyy">
 <meta property="og:description" content="对照五项能力、结果、成本与干扰实验，查看四模型同题差异。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aftersyy.github.io/embodied-agent-lab/rua/results.html">
-<meta property="og:image" content="https://aftersyy.github.io/embodied-agent-lab/media/cover.png">
+<meta property="og:image" content="https://aftersyy.github.io/embodied-agent-lab/media/cover.png?v=3">
 <meta name="theme-color" content="#f6f7f5">
 <link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="../styles.css">
-<link rel="stylesheet" href="../portfolio.css">
-<script defer src="../app.js?v=2"></script>
-<script defer src="../data/metrics.js"></script>
-<script defer src="../data/workbench.js"></script>
-<script defer src="../rua/results.js"></script>
+<link rel="stylesheet" href="../portfolio.css?v=3">
+<script defer src="../app.js?v=3"></script>
+<script defer src="../data/metrics.js?v=3"></script>
+<script defer src="../data/workbench.js?v=3"></script>
+<script defer src="../rua/results.js?v=3"></script>
 </head>
 <body id="top" class="rua">
 <a class="skip" href="#content">跳到正文</a>
@@ -30,12 +30,12 @@
 <header class="mast">
  <div class="wrap header-in">
   <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="33" height="33">Embodied Lab</a>
-  <nav aria-label="项目导航"><a href="../rua/index.html" aria-current="location" class="on">触觉评测</a><a href="../video/index.html">视频生成</a><a href="#files">工作包</a></nav>
+  <nav aria-label="项目导航"><a href="../rua/index.html" aria-current="location" class="on">主动触觉评测</a><a href="../video/index.html">视频生成对比</a><a href="#files">工作包</a></nav>
   <a class="github" href="https://github.com/aftersyy/embodied-agent-lab" target="_blank" rel="noopener" aria-label="在 GitHub 查看项目"><svg><use href="#gh"/></svg><span>GitHub</span><svg class="s"><use href="#ext"/></svg></a>
  </div>
 <div class="subnav"><div class="wrap sub-in">
-   <a class="parent" href="../index.html">作品集 <span>/</span> RUA 触觉评测</a>
-   <nav aria-label="章节导航"><a href="index.html"><span>01</span>研究设计</a><a href="tasks.html"><span>02</span>任务演示</a><a href="results.html" aria-current="page"><span>03</span>能力对比</a><a href="analysis.html"><span>04</span>案例诊断</a></nav>
+   <a class="parent" href="../index.html">作品集 <span>/</span> 主动触觉评测</a>
+   <nav aria-label="章节导航"><a href="index.html"><span>01</span>评测设计</a><a href="tasks.html"><span>02</span>任务演示</a><a href="results.html" aria-current="page"><span>03</span>评测结果</a><a href="analysis.html"><span>04</span>模型分析</a></nav>
    <a class="report-link" href="../reports/materialsense.pdf" target="_blank" rel="noopener">完整报告 <svg aria-hidden="true"><use href="#ext"/></svg></a>
   </div></div>
  <div id="progress"></div>
@@ -43,13 +43,13 @@
 <main id="content">
 <div class="wrap page" data-section="results">
 <div class="pagehead">
- <div class="eyebrow"><i></i>01　/　RESULTS</div><h1>四款模型的能力差异<span class="period"></span></h1>
- <p>我先按相同工单比较首次尝试，再拆开看选什么、做得怎样、如何利用反馈。改变重试政策和任务构成，排名也会改变。</p><div class="quick"><a href="#radar">五维雷达</a><a href="#score">任务成绩</a><a href="#paired">同题配对</a><a href="#cost">执行成本</a></div></div>
+ <div class="eyebrow"><i></i>01　/　RESULTS</div><h1>四款模型的主动探索评测结果</h1>
+ <p>四款模型在 18 组单步题中都选对了探索动作。在首测方法都正确的 45 组任务中，GPT 取得 41 组有效读数，Kimi、DeepSeek 和 Qwen 分别取得 33、31 和 33 组。两步任务还显示出模型在测量顺序上的差异。</p><div class="quick"><a href="#radar">五项能力</a><a href="#d5">D5 专项</a><a href="#score">任务成绩</a><a href="#paired">同题配对</a><a href="#cost">执行成本</a><a href="#controls">对照实验</a></div></div>
 <section id="radar" class="radar-panel">
- <div class="radar-top"><h2>五项能力对照</h2><div class="segments" id="metricView" role="group" aria-label="雷达图统计口径"><button data-set="common" aria-pressed="true">同题比较</button><button data-set="stages" aria-pressed="false">D5 全过程</button></div></div>
+ <div class="radar-top"><h2>五项能力对比</h2><div class="segments" id="metricView" role="group" aria-label="雷达图统计口径"><button data-set="common" aria-pressed="true">同题比较</button><button data-set="stages" aria-pressed="false">D5 专项过程</button></div></div>
  <div class="radar-layout">
   <div><div id="radarPlot"></div><div id="legend" aria-label="切换图中模型" role="group"></div>
-  <p class="note">点图例可隐藏曲线。各轴均从 0% 到 100%，不按面积打分。</p></div>
+  <p class="note">点击图例可隐藏或恢复曲线。各轴均为 0% 至 100%，按各维度分别比较。</p></div>
   <div class="axis-detail">
    <div id="axisRows"></div>
    <div class="axis-focus" aria-live="polite"><h3 id="axisName"></h3><p id="axisMeaning"></p><p id="axisFinding"></p></div>
@@ -57,8 +57,20 @@
  </div>
  <p class="radar-caution" id="scope"></p>
 </section>
+<section id="d5" class="sect">
+<div class="sec-title"><b class="count">01</b><div><h2>D5 两步任务的首轮通过数</h2><p>有动作提示的 D5 与无动作提示的 D5 专项各含 36 组两步题。两套题的候选组合和操作说明也有变化，组间差异无法单独归因于提示。</p></div></div>
+<div class="table-wrap d5-outcome"><table><thead><tr><th><span class="normal-label">两步题 · 首轮通过</span><span class="short-label">通过 / 36</span></th><th>组数</th><th>GPT</th><th>Kimi</th><th>DeepSeek</th><th>Qwen</th></tr></thead><tbody>
+<tr><td><a href="tasks.html#d5"><span class="normal-label">D5　有动作提示 ↗</span><span class="short-label">有提示 ↗</span></a></td><td>36</td><td>36</td><td>34</td><td>33</td><td>33</td></tr>
+<tr><td><a href="tasks.html#goals"><span class="normal-label">D5 专项　无动作提示 ↗</span><span class="short-label">无提示 ↗</span></a></td><td>36</td><td>33</td><td>19</td><td>20</td><td>19</td></tr>
+</tbody></table></div>
+<div class="columns rule">
+ <div><h3>首次测量的顺序</h3><p>无提示的 36 组两步题中，GPT 和 Qwen 的首测都能保证第二次测量足以区分候选，DeepSeek 有 35 组达到该标准，Kimi 有 27 组。Kimi 其余 9 组中，有 5 组恰好得到了可继续区分的读数，最终通过验收。</p></div>
+ <div><h3>反馈调整与第二次测量</h3><p>在首测方法都正确且读数有效的 17 组中，四款模型都选对了第二步动作。GPT 通过 17 组，Kimi、DeepSeek 和 Qwen 分别通过 11、12 和 12 组。16 次失败中，14 次按压力不足，2 次未测出纹距。</p></div>
+</div>
+<div class="endlinks"><a class="textlink" href="analysis.html#case">G03 动作与读数对比<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink" href="analysis.html#levels">三种控制接口的结果<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</section>
 <section id="score" class="sect">
-<div class="sec-title"><b class="count">01</b><div><h2>首轮通过率与逐项成绩</h2><p>默认统计 270 组常规工单，每组等权。提交正确、证据满足要求、遵守操作限制，才算通过。只计第一次尝试，模型在同一次尝试中根据反馈调整仍算首轮。</p></div></div>
+<div class="sec-title"><b class="count">02</b><div><h2>常规任务首轮通过率</h2><p>每款模型的 270 组常规任务等权计分。首次尝试中，任务目标、测量依据和操作限制三项均达标才计为通过。单局内根据反馈调整动作仍属于首次尝试。</p></div></div>
 <div class="score-section">
    <div class="readout">
    <div class="rowtitle"><h3>任务通过率</h3><span class="micro" id="denom"></span></div>
@@ -72,40 +84,43 @@
  <div class="score-table">
  <div class="rowtitle"><h3>逐项首轮通过数</h3><span class="micro">常规 · 固定口径</span></div>
  <div class="table-wrap" id="matrix"></div>
- <p class="note">高亮标出每行最高值，含并列。点任务名可查看工单演示。D5⁺ 为无提示专项。</p>
+ <p class="note">高亮标出每行的最高值，含并列。点选任务名称可查看同题回放。</p>
  </div>
 </div>
-<div class="insight"><strong>样本分布影响排序</strong>无提示 D5 占常规工单的 20%，贡献了 GPT 对 Kimi 21 组净优势中的 18 组。只看 D9 装配验收，Kimi 与 DeepSeek 都是 24 / 24。选择部署模型前，需要按实际工位的任务比例和失误代价重新比较。</div>
+<div class="insight"><strong>任务分布与排名</strong>D5 专项占常规任务的 20%。GPT 比 Kimi 多通过 21 组，其中 18 组来自这一专项。D9 装配验收中，Kimi 和 DeepSeek 都通过 24 组，GPT 通过 16 组。任务构成会影响综合排名。</div>
 </section>
 <section id="paired" class="sect">
-<div class="sec-title"><b class="count">02</b><div><h2>总分差几组，具体是哪几组</h2><p>把工单一一配对。两款模型总分接近，也可能各自做对了不同的题。任选两款，查看常规首轮的重合和分歧。</p></div></div>
+<div class="sec-title"><b class="count">03</b><div><h2>同题配对与重试结果</h2><p>按任务编号和实验条件配对，统计两款模型在 270 组常规任务中共同通过、单方通过和共同未通过的组数。</p></div></div>
 <div class="matchbox">
  <div class="pair-top"><div class="selector-pair"><select id="leftAgent" aria-label="模型甲"></select><span>与</span><select id="rightAgent" aria-label="模型乙"></select></div><strong id="margin"></strong></div>
  <div id="duel" aria-live="polite"></div><div id="duelNums"></div>
  <p id="duelText"></p><details class="expand"><summary id="orderCount">查看分歧工单</summary><div class="orders" id="orders"></div></details>
 </div>
 <div class="columns rule">
- <div><h3>重试会改变排名</h3><p>基础任务失败可重新开始，最多三轮，首次通过即停。DeepSeek 多通过 12 组，Kimi 多通过 8 组，常规总数从 224 对 226 变成 236 对 234。两组之差不足以支持稳定的领先判断。</p></div>
- <div><h3>两项能力已出现满分</h3><p>单步选动作和共同有效反馈后的分支选择，四款模型都达到 100%。我的下一轮会先增加读数冲突和复测代价，观察它们何时修正、何时停止，避免继续增加同样的简单题。</p></div>
+ <div><h3>基础任务的重试结果</h3><p>基础任务失败可重新开始，最多三轮，首次通过即停。DeepSeek 多通过 12 组，Kimi 多通过 8 组，常规总数从 224 对 226 变成 236 对 234。两组之差不足以支持稳定的领先判断。</p></div>
+ <div><h3>Kimi 与 DeepSeek 的同题差异</h3><p>两款模型在 D5 专项、D9 和 D10 的通过数相同，首轮总分只差两组。逐题对照后，212 组双方均通过，14 组仅 Kimi 通过，12 组仅 DeepSeek 通过，32 组双方均未通过。</p></div>
 </div>
 </section>
 <section class="sect" id="cost">
-<div class="sec-title"><b class="count">03</b><div><h2>把代价和风险放回成绩旁边</h2><p>Token 与耗时取全部 270 组常规首轮，包含失败工单。检测与查询次数分别取 D9 的 12 组正常主动任务和 D10 的 36 组主动任务。</p></div></div>
+<div class="sec-title"><b class="count">04</b><div><h2>执行成本</h2><p>Token 与耗时取全部 270 组常规首轮，包含失败工单。检测与查询次数分别取 D9 的 12 组正常主动任务和 D10 的 36 组主动任务。</p></div></div>
 <div class="table-wrap" id="costTable"></div>
-<p class="note">GPT 在 D9 少做了 3 次检测，也比 Kimi 少完成 3 张主动工单。Qwen 在 D10 有 4 组只查询 5 次，均答对。不同服务的分词、缓存、等待与调度存在差异，Token 和耗时不直接等于调用费用。</p>
-<details class="expand"><summary>固定读数、主动查询与 60 组干扰对照</summary><div class="table-wrap" id="controlsTable"></div>
- <p>屏蔽 D9 读数后，四款都只通过 2 / 12。D10 去掉签样后仍要求三选一，命中包含猜测。两类干扰回答的是“读数有多重要”，因此我没有把它们纳入常规排名。</p></details>
+<p class="note">GPT 的首轮通过率最高，累计 Token 和耗时也最少。D9 中，GPT 用 25 次检测通过 9 张主动工单，Kimi 用 28 次检测通过全部 12 张。Qwen 在 D10 有 4 组只查询 5 次，均答对。不同服务的分词、缓存、等待与调度存在差异，Token 和耗时不直接等于调用费用。</p>
+</section>
+<section class="sect" id="controls">
+<div class="sec-title"><b class="count">05</b><div><h2>固定读数、主动检测与干扰对照</h2><p>同一批装配工单和真皮样片分别设置固定读数与主动获取读数两种条件。每款模型另有 60 组干扰对照，单独计分。</p></div></div>
+<div class="table-wrap" id="controlsTable"></div>
+ <p class="note">屏蔽 D9 读数后，四款模型都只通过 2 / 12。D10 无签样参考时仍需三选一，四款模型各命中 12 至 15 组。提供签样后，主动查询组各命中 30 至 32 组。</p>
 <details class="expand"><summary>评分规则与复核方式</summary>
- <div class="columns"><div><h3>整单通过与步骤评分</h3><p>验收由各任务的裁判独立执行。步骤分用于寻找失误，基础题另有规划、资源等过程指标。网页的五项能力按可观察事件重新计数，避免把不同口径的分数加在一起。</p></div><div><h3>怎样复算</h3><p>下载工作包后运行 python3 tools/verify.py。脚本按工单匹配四模型、重建共同样本、核对首轮及重试结果，并检查各演示的时长与动作回放。</p></div></div>
+ <div class="columns"><div><h3>整单通过与步骤评分</h3><p>评分程序分别判定每项任务的结果。单步评分用于定位动作失误。五项能力按操作记录中可核实的行为计数，各项独立报告。</p></div><div><h3>数据复算</h3><p>下载工作包后运行 python3 tools/verify.py。脚本按工单匹配四模型、重建共同样本、核对首轮及重试结果，并检查各演示的时长与动作回放。</p></div></div>
  <div class="endlinks"><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/materialsense/process_score" target="_blank" rel="noopener">过程评分实现<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/materialsense/data" target="_blank" rel="noopener">逐组与逐步表<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="../reports/logs.html#metrics" target="_blank" rel="noopener">指标定义<svg aria-hidden="true"><use href="#ext"/></svg></a></div></details>
 </section>
 <div class="pager">
  <a href="tasks.html" rel="prev"><span>←</span> 任务演示</a>
- <a href="analysis.html" rel="next">追查同题失分原因<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ <a href="analysis.html" rel="next">模型分析<svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
 <section id="files" class="project-files">
- <div><div class="eyebrow"><i></i>PROJECT FILES</div><h2>实验工作包</h2><p>题库、仿真和判分代码、四模型记录、逐步回放及复算脚本。</p></div>
- <div class="file-links"><a class="download" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v2.0.0/materialsense-bench.zip">下载离线版 ↓</a><a class="textlink" href="../reports/materialsense.pdf" target="_blank" rel="noopener">阅读报告<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/materialsense" target="_blank" rel="noopener">代码与数据<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="../reports/logs.html" target="_blank" rel="noopener">1,320 组记录<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+ <div><div class="eyebrow"><i></i>PROJECT FILES</div><h2>实验工作包</h2><p>任务题库、控制接口、评分代码、逐步回放与评测数据。</p></div>
+ <div class="file-links"><a class="download" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v3.0.0/materialsense-bench.zip">下载工作包 ↓</a><a class="textlink" href="../reports/materialsense.pdf" target="_blank" rel="noopener">阅读报告<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/materialsense" target="_blank" rel="noopener">代码与数据<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="../reports/logs.html" target="_blank" rel="noopener">实测附录<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
 </section>
 </div>
 </main>

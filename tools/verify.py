@@ -6,6 +6,7 @@ import json
 import math
 import zipfile
 from collections import defaultdict
+from html.parser import HTMLParser
 from pathlib import Path
 from statistics import mean, median
 
@@ -33,6 +34,53 @@ def passed(records, column="首次通过数"):
     return sum(int(r[column]) for r in records)
 
 
+class MeasurementButtons(HTMLParser):
+    """Collect the replay links shown on the experiment design page."""
+
+    def __init__(self):
+        super().__init__()
+        self.examples = []
+
+    def handle_starttag(self, tag, attrs):
+        fields = dict(attrs)
+        if tag == "button" and "data-record" in fields:
+            self.examples.append(fields)
+
+
+def verify_examples(cases, observations):
+    page = MeasurementButtons()
+    page.feed((ROOT / "docs/rua/index.html").read_text(encoding="utf-8"))
+    targets = {"G04": ("press", ("hold_N", "depth_mm")),
+               "G05": ("weigh", ("mass_g",)),
+               "G11": ("scan", ("interval_mm",))}
+    assert [b["data-key"] for b in page.examples] == list(targets)
+    pictures = set()
+    for button in page.examples:
+        key = button["data-key"]
+        mode, readings = targets[key]
+        case = cases[int(button["data-record"])]
+        assert case["m"] == 0 and case["code"] == "L2/" + key and case["first"]
+        pictures.add(case["steps"][0]["ip"])
+        probe, = [s for s in case["steps"] if s["tool"] == "probe"]
+        receipt = json.loads(observations[probe["receipt"]])
+        assert receipt["mode"] == mode and receipt["status"] == "measured"
+        assert all(format(receipt[field], "g") in button["data-receipt"] for field in readings)
+        clip = probe["clip"]
+        assert button["data-clip"] == f"../motion/{clip[:2]}/{clip}.mp4"
+    assert len(pictures) == 1 and None not in pictures
+    branches = [("G03", 1.360, "scan", "interval_mm", 10),
+                ("G07", 1.735, "weigh", "mass_g", 180)]
+    for key, depth, action, value, target in branches:
+        sample = [x for x in cases if x["code"] == "L2/" + key]
+        assert len(sample) == 4 and all(x["first"] for x in sample)
+        for case in sample:
+            first, second = [json.loads(observations[s["receipt"]])
+                             for s in case["steps"] if s["tool"] == "probe"]
+            assert first["mode"] == "press" and first["depth_mm"] == depth
+            assert second["mode"] == action and abs(second[value] - target) < 0.05
+    print("RUA    D5 single-action clips and readings, G03/G07 feedback branches verified")
+
+
 def verify_tactile(replay_path):
     data = rows(M / "四模型逐组明细.csv")
     steps = rows(M / "steps.csv")
@@ -45,7 +93,8 @@ def verify_tactile(replay_path):
             for name, sha in refs.items():
                 assert hashlib.sha256(z.read(name)).hexdigest() == sha, name
     logs = (ROOT / "docs/reports/logs.html").read_text(encoding="utf-8")
-    cases = json.loads(logs.split('id="data">')[1].split("</script>")[0])[0]
+    cases, observations, *_ = json.loads(logs.split('id="data">')[1].split("</script>")[0])
+    verify_examples(cases, observations)
     assert len(cases) == len(data) == 1320 and len(steps) == sum(len(x["steps"]) for x in cases) == 4835
     assert sum(int(x["有效尝试次数"]) for x in data) == 1369
     models = list(grouped(data, "模型"))
@@ -94,6 +143,9 @@ def verify_tactile(replay_path):
         double = [x for x in active if x["条件"]=="双步签样"]
         single = [x for x in active if x["条件"]=="单步目标"]
         assert (len(double),len(single))==(36,18)
+        assert len(pick("D5")) == 36
+        assert passed(pick("D5")) == [36, 34, 33, 33][idx]
+        assert passed(double) == [33, 19, 20, 19][idx]
         actual = [x for x in active if bank[x["配对题号"]]["expected"] == x["首轮提交"]]
         assert all(r in actual for r in active if int(r["首次通过数"]))
         g03 = next(i for i,x in enumerate(cases) if x["m"]==idx and x["code"]=="L3/G03")

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>具身智能评测与数据生成 · aftersyy</title>
-<meta name="description" content="两个具身智能实验。四款模型的触觉评测和真机示范换景，包含逐项回放、归因分析与实验工作包。">
+<meta name="description" content="机器人主动触觉探索能力评测与视频生成实验。四款大模型在统一 RUA 框架下的表现，以及 Codex 与 Blender、WAN 3 在真机数据泛化中的生成效果。">
 <meta property="og:title" content="具身智能评测与数据生成 · aftersyy">
-<meta property="og:description" content="两个具身智能实验。四款模型的触觉评测和真机示范换景，包含逐项回放、归因分析与实验工作包。">
+<meta property="og:description" content="机器人主动触觉探索能力评测与视频生成实验。四款大模型在统一 RUA 框架下的表现，以及 Codex 与 Blender、WAN 3 在真机数据泛化中的生成效果。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aftersyy.github.io/embodied-agent-lab/">
-<meta property="og:image" content="https://aftersyy.github.io/embodied-agent-lab/media/cover.png">
+<meta property="og:image" content="https://aftersyy.github.io/embodied-agent-lab/media/cover.png?v=3">
 <meta name="theme-color" content="#f6f7f5">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="portfolio.css">
-<script defer src="app.js?v=2"></script>
+<link rel="stylesheet" href="portfolio.css?v=3">
+<script defer src="app.js?v=3"></script>
 
 </head>
 <body id="top" class="home">
@@ -28,53 +28,49 @@
 <header class="mast">
  <div class="wrap header-in">
   <a class="brand" href="#top"><img src="mark.svg" alt="" width="33" height="33">Embodied Lab</a>
-  <nav aria-label="项目导航"><a href="rua/index.html">触觉评测</a><a href="video/index.html">视频生成</a><a href="#files">工作包</a></nav>
+  <nav aria-label="项目导航"><a href="rua/index.html">主动触觉评测</a><a href="video/index.html">视频生成对比</a><a href="#files">工作包</a></nav>
   <a class="github" href="https://github.com/aftersyy/embodied-agent-lab" target="_blank" rel="noopener" aria-label="在 GitHub 查看项目"><svg><use href="#gh"/></svg><span>GitHub</span><svg class="s"><use href="#ext"/></svg></a>
  </div>
  <div id="progress"></div>
 </header>
 <main id="content">
-<section class="intro">
- <div class="wrap hero">
-  <div class="headline">
-   <div class="eyebrow"><i></i> AFTERSYY <span>/</span> RESEARCH PORTFOLIO</div>
-   <h1>具身智能评测<br>与数据生成<span class="period"></span></h1>
-   <p>机器人答对了，手里的证据够吗？<br>给真机示范换个场景，动作标签还能用吗？</p>
-   <div class="actions"><a class="button primary" href="rua/index.html"><b>01</b>RUA 触觉评测<svg><use href="#arrow"/></svg></a><a class="button" href="video/index.html"><b>02</b>视频生成对比<svg><use href="#arrow"/></svg></a></div>
-  </div>
-  <figure class="rig">
-   <div class="dots"></div>
-   <img src="media/arm.webp" alt="在 MuJoCo 仿真中的 Panda 机械臂和 Shadow Hand，食指接触 B 号样品" fetchpriority="high" width="1680" height="1394">
-   <svg class="leader" viewBox="0 0 1000 830" aria-hidden="true"><path d="M628 665 744 490H790"/><circle cx="628" cy="665" r="12" fill="#f25623" fill-opacity=".26" stroke="none"/><circle cx="628" cy="665" r="5" fill="#f25623" stroke="white"/></svg><span class="annotation"><em>食指接触力</em><strong>2.00 <small>N</small></strong></span>
-   <figcaption>MUJOCO <span>/</span> PANDA + SHADOW HAND</figcaption>
-  </figure>
+<div class="wrap directory">
+ <div class="headline">
+ <div class="eyebrow"><i></i>AFTERSYY　/　RESEARCH PORTFOLIO</div>
+ <h1>具身智能评测与数据生成</h1>
  </div>
-</section>
-<section class="wrap home-cases">
- <div class="section-title"><h2>两项研究</h2><span class="micro">01 — 02　/　CASE STUDIES</span></div>
- <div class="case-tiles">
- <article>
-  <a href="rua/index.html" class="cover-link"><img src="media/tasks/d2-0.jpg" width="624" height="384" alt="灵巧手探测两件不同造型样品"><span>01　/　RUA × MuJoCo</span></a>
-  <h3><a class="title-link" href="rua/index.html">四款模型如何主动寻找证据<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-  <p>我以材料质检为起点，设计了 10 项任务，把四款模型的 <b>4,835 步操作</b>和验收记录对齐。去掉策略提示后，三款模型都通过了 32 / 54 组，失分却分别发生在首测、按压和扫纹。</p>
-  <div class="links"><a class="textlink" href="rua/tasks.html">看十项演示<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink" href="rua/results.html#radar">看能力雷达图<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink" href="rua/analysis.html#case">看同题诊断<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
- </article>
- <article>
-  <a href="video/index.html" class="cover-link"><div class="twophoto"><img src="media/frames/25.jpg" alt="早餐真机示范"><img src="media/frames/33.jpg" alt="早餐换景到面包店"></div><span>02　/　Blender × WAN 3</span></a>
-  <h3><a class="title-link" href="video/index.html">换景能否扩充机器人训练数据<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-  <p>我用 Blender 重建两段示范，再和 WAN 3 的直接编辑逐帧对照。只调暖光时，台面纹理相对稳定，<b>夹爪却晚了 0.64 秒</b>。因此我把外观检查和动作标签验收分开。</p>
-  <div class="links"><a class="textlink" href="video/warehouse.html">看仓储抓瓶<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink" href="video/breakfast.html">看早餐制作<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink" href="video/comparison.html">看方法取舍<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
- </article>
- </div></section><section class="wrap paper" id="files">
- <div class="eyebrow"><i></i> PROJECT FILES</div>
+ <section class="case-tiles" aria-label="项目目录">
+  <article class="touch-case">
+   <a href="rua/index.html" class="project-picture robot-cover" aria-label="机器人主动触觉探索能力评测">
+    <div class="pixel-grid"></div><img src="media/arm.webp" alt="Panda 机械臂与 Shadow Hand 灵巧手按压工位样品" fetchpriority="high"><span class="plate">01</span>
+    <span class="machine-label">PANDA<br>SHADOW HAND</span>
+   </a>
+   <div class="tagline">RUA　/　MuJoCo　/　MaterialSense-Bench</div>
+   <h2><a class="title-link" href="rua/index.html">机器人主动触觉探索能力评测<svg aria-hidden="true"><use href="#arrow"/></svg></a></h2>
+   <p>在统一的 RUA 框架下，比较 GPT、Kimi、DeepSeek 和 Qwen 自主选择动作、获取有效读数和根据反馈调整策略的能力。</p>
+   <div class="links"><a class="textlink" href="rua/index.html">评测设计<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink" href="rua/tasks.html">任务演示<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink" href="rua/results.html">评测结果<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink" href="rua/analysis.html">模型分析<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+  </article>
+  <article class="render-case">
+   <a href="video/index.html" class="project-picture scene-cover" aria-label="代码生成与 WAN 3 视频生成对比">
+    <img src="media/frames/29.jpg" alt="Blender 生成的面包店操作台" fetchpriority="high"><img src="media/frames/33.jpg" alt="WAN 3 生成的面包店操作台" fetchpriority="high">
+    <span class="plate">02</span><span class="caption codecap">代码生成</span><span class="caption wancap">WAN 3</span>
+   </a>
+   <div class="tagline">真机数据泛化　/　Codex + Blender　/　WAN 3</div>
+   <h2><a class="title-link" href="video/index.html">代码生成与 WAN 3 视频生成对比<svg aria-hidden="true"><use href="#arrow"/></svg></a></h2>
+   <p>用两种方法为仓储抓取和早餐制作视频更换环境，对比多视角空间关系、夹持接触、动作时序和画面质量。</p>
+   <div class="links"><a class="textlink" href="video/index.html">实验设计<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink" href="video/warehouse.html">仓储抓取<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink" href="video/breakfast.html">早餐制作<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink" href="video/comparison.html">方法对比<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+  </article>
+ </section>
+</div><section class="wrap paper" id="files">
+ <div class="eyebrow"><i></i> DOWNLOADS</div>
  <div class="section-title"><h2>实验工作包</h2><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/archive/refs/heads/main.zip">下载两题及完整网站 ↓</a></div>
  <div class="packages">
-  <article id="rua-package"><h3>01　MaterialSense-Bench</h3><p>十项任务、40 段同题演示、四模型评测记录、仿真与判分代码。逐步素材包另含输入图和短片。</p><div><a class="bundle" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v2.0.0/materialsense-bench.zip">下载工作包 ↓</a><a href="reports/materialsense.pdf" target="_blank" rel="noopener">实验报告 ↗</a><a href="reports/logs.html" target="_blank" rel="noopener">交互附录 ↗</a><a href="https://github.com/aftersyy/embodied-agent-lab/tree/main/materialsense" target="_blank" rel="noopener">代码与数据 ↗</a><a href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v2.0.0/step-replays.zip">逐步素材 ↓</a></div></article>
-  <article id="video-package"><h3>02　Blender × WAN 3</h3><p>重建脚本、换景指令、七段剪辑对照与逐帧测量。真机原片、机器人模型与原始轨迹不在公开包中。</p><div><a class="bundle" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v2.0.0/video-generation.zip">下载工作包 ↓</a><a href="reports/video.pdf" target="_blank" rel="noopener">实验报告 ↗</a><a href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video" target="_blank" rel="noopener">代码与数据 ↗</a><a href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video/prompts" target="_blank" rel="noopener">提示词 ↗</a></div></article>
+  <article id="rua-package"><h3>01　主动触觉探索能力评测</h3><p>10 项任务的评测代码、1,320 组实验记录和 40 段同题演示。附加素材包按步骤提供工位图与仿真回放。</p><div><a class="bundle" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v3.0.0/materialsense-bench.zip">下载工作包 ↓</a><a href="reports/materialsense.pdf" target="_blank" rel="noopener">实验报告 ↗</a><a href="reports/logs.html" target="_blank" rel="noopener">交互附录 ↗</a><a href="https://github.com/aftersyy/embodied-agent-lab/tree/main/materialsense" target="_blank" rel="noopener">代码与数据 ↗</a><a href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v3.0.0/step-replays.zip">逐步素材 ↓</a></div></article>
+  <article id="video-package"><h3>02　视频生成效果对比</h3><p>场景重建脚本、编辑指令、7 段对照剪辑与逐帧统计。真机原片、机器人模型和原始轨迹留在本地。</p><div><a class="bundle" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v3.0.0/video-generation.zip">下载工作包 ↓</a><a href="reports/video.pdf" target="_blank" rel="noopener">实验报告 ↗</a><a href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video" target="_blank" rel="noopener">代码与数据 ↗</a><a href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video/prompts" target="_blank" rel="noopener">提示词 ↗</a></div></article>
  </div>
- <div class="verify"><div><h4>从逐条记录复算</h4><p>解压后，在工作包根目录执行。只需 Python 3.10 或更高版本。</p></div><button id="copy" aria-label="复制复算命令"><code>python3 tools/verify.py</code><span>复制</span></button></div>
+ <div class="verify"><div><h4>数据复算</h4><p>完整解压后，在工作包根目录执行命令。环境要求为 Python 3.10 及以上版本。</p></div><button id="copy" aria-label="复制复算命令"><code>python3 tools/verify.py</code><span>复制</span></button></div>
 </section>
 </main>
 <footer><div class="wrap"><a href="https://github.com/aftersyy" target="_blank" rel="noopener">@aftersyy ↗</a><a href="#top">回到顶部 ↑</a></div></footer>
 <dialog id="lightbox"><div><p></p><button aria-label="关闭大图">关闭 ×</button></div><img alt=""></dialog>
-<noscript>报告与离线工作包可直接下载。图表和逐帧控件需启用 JavaScript。</noscript></body></html>
+<noscript>报告和工作包可直接下载。交互式图表与回放需要启用 JavaScript。</noscript></body></html>

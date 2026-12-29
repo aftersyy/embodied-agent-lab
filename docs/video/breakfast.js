@@ -1,7 +1,7 @@
 const framePath=i=>'../media/frames/'+i+((i>=22&&i<=24)||(i>=37&&i<=56)?'.png':'.jpg');
 const imageLink=(i,alt,extra='')=>'<button class="zoom" data-image="'+framePath(i)+'" aria-label="放大'+alt+'"><img alt="'+alt+'" loading="lazy" src="'+framePath(i)+'">'+extra+'</button>';
 const methods=['真机','代码','WAN 3'];
-const keys=['真机','代码','WAN 3 木台面','WAN 3 石台面','WAN 3 暖光'], shades=['#566471','#01796b','#e24d19','#6b59bb','#b18712'];
+const keys=['真机','代码生成','WAN 3 木台面','WAN 3 石台面','WAN 3 暖光'], shades=['#566471','#01796b','#e24d19','#6b59bb','#b18712'];
 const visible=keys.map(()=>true);
 $('#keys').innerHTML=keys.map((name,i)=>'<button data-line="'+i+'" aria-pressed="true"><i class="keydot" style="--c:'+shades[i]+'"></i>'+name+'</button>').join('');
 function chart(){

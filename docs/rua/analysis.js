@@ -1,9 +1,9 @@
 'use strict';
 const {agents}=window.metrics;
 const methodNote={
- press:'这件是硬垫，按压后剩 E、P。硬垫 E、P 的纹距不同，下一步扫纹。软垫 C、G 的质量不同，下一步称重。两种结果都能解。',
- weigh:'本件重 180 g，还剩 E、G、P，只测一次无法保证分开三件样品。',
- scan:'本件纹距 10 mm，还剩 C、G、P。接下来无论称重还是按压，都可能留下两件。'
+ press:'G03 的底垫为硬垫。E、P 质量相同，纹距分别为 6 mm 和 10 mm，第二次测量纹距即可区分。',
+ weigh:'称重 180 g 后留下 E、G、P。按压无法区分 E、P，测纹距无法区分 G、P。',
+ scan:'测得 10 mm 后留下 C、G、P。称重无法区分 G、P，按压无法区分 C、G。'
 };
 function firstChoice(choice) {
   $('#branch').textContent=methodNote[choice];
@@ -12,10 +12,10 @@ function firstChoice(choice) {
 }
 firstChoice('press');bind('#strategy',b=>firstChoice(b.dataset.method));
 const diagnoses=[
- '按压先留下 E 和 P，随后读到 10.01 mm，只有 P 符合。两次测量足以支持结论。',
- '称重后还有三件候选，第二次又没扫到有效纹距。即使读到 10 mm，也分不开 G 和 P。',
- '首测选择正确，保持力却低于 1.55 N 的标定下限。低载荷下的读数不能证明是软垫，随后称重也无法锁定 G。',
- '先按压再扫纹，动作顺序正确。第二次扫纹越界或中途脱离，没有读到有效纹距，E 与 P 仍无法区分。'
+ '1.691 N 下压入 1.299 mm，符合硬垫特征。E、P 中只有 P 的纹距符合实测值 10.01 mm。',
+ '称重后留下 E、G、P。第二次滑动未取得有效纹距，模型提交 G。即使测得 10 mm，仍无法区分 G 和 P。',
+ '按压力 0.829 N，低于 1.55 N 的标定下限。模型将无效读数解释为软垫，称得 180 g 后误选 G。',
+ '按压结果符合硬垫特征。第二次滑动未取得有效纹距，E 与 P 仍无法区分，模型提交 E。'
 ];
 function explain(receipt) {
   const r=receipt;

@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>四模型主动触觉评测 · aftersyy</title>
-<meta name="description" content="为什么把材料质检做成主动探索任务，如何用同一套 RUA 接口比较四款模型的选择、执行和反馈。">
-<meta property="og:title" content="四模型主动触觉评测 · aftersyy">
-<meta property="og:description" content="为什么把材料质检做成主动探索任务，如何用同一套 RUA 接口比较四款模型的选择、执行和反馈。">
+<title>机器人主动触觉探索能力评测 · aftersyy</title>
+<meta name="description" content="在统一的 RUA 框架下比较四款模型的主动探索能力。D5 专项以单次和两次测量任务检验动作选择、物理执行和反馈调整。">
+<meta property="og:title" content="机器人主动触觉探索能力评测 · aftersyy">
+<meta property="og:description" content="在统一的 RUA 框架下比较四款模型的主动探索能力。D5 专项以单次和两次测量任务检验动作选择、物理执行和反馈调整。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aftersyy.github.io/embodied-agent-lab/rua/">
-<meta property="og:image" content="https://aftersyy.github.io/embodied-agent-lab/media/cover.png">
+<meta property="og:image" content="https://aftersyy.github.io/embodied-agent-lab/media/cover.png?v=3">
 <meta name="theme-color" content="#f6f7f5">
 <link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="../styles.css">
-<link rel="stylesheet" href="../portfolio.css">
-<script defer src="../app.js?v=2"></script>
-<script defer src="../data/metrics.js"></script>
-<script defer src="../rua/intro.js"></script>
+<link rel="stylesheet" href="../portfolio.css?v=3">
+<script defer src="../app.js?v=3"></script>
+<script defer src="../data/metrics.js?v=3"></script>
+<script defer src="../rua/intro.js?v=3"></script>
 </head>
 <body id="top" class="rua">
 <a class="skip" href="#content">跳到正文</a>
@@ -29,81 +29,94 @@
 <header class="mast">
  <div class="wrap header-in">
   <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="33" height="33">Embodied Lab</a>
-  <nav aria-label="项目导航"><a href="../rua/index.html" aria-current="location" class="on">触觉评测</a><a href="../video/index.html">视频生成</a><a href="#files">工作包</a></nav>
+  <nav aria-label="项目导航"><a href="../rua/index.html" aria-current="location" class="on">主动触觉评测</a><a href="../video/index.html">视频生成对比</a><a href="#files">工作包</a></nav>
   <a class="github" href="https://github.com/aftersyy/embodied-agent-lab" target="_blank" rel="noopener" aria-label="在 GitHub 查看项目"><svg><use href="#gh"/></svg><span>GitHub</span><svg class="s"><use href="#ext"/></svg></a>
  </div>
 <div class="subnav"><div class="wrap sub-in">
-   <a class="parent" href="../index.html">作品集 <span>/</span> RUA 触觉评测</a>
-   <nav aria-label="章节导航"><a href="index.html" aria-current="page"><span>01</span>研究设计</a><a href="tasks.html"><span>02</span>任务演示</a><a href="results.html"><span>03</span>能力对比</a><a href="analysis.html"><span>04</span>案例诊断</a></nav>
+   <a class="parent" href="../index.html">作品集 <span>/</span> 主动触觉评测</a>
+   <nav aria-label="章节导航"><a href="index.html" aria-current="page"><span>01</span>评测设计</a><a href="tasks.html"><span>02</span>任务演示</a><a href="results.html"><span>03</span>评测结果</a><a href="analysis.html"><span>04</span>模型分析</a></nav>
    <a class="report-link" href="../reports/materialsense.pdf" target="_blank" rel="noopener">完整报告 <svg aria-hidden="true"><use href="#ext"/></svg></a>
   </div></div>
  <div id="progress"></div>
 </header>
 <main id="content">
 <div class="wrap page" data-section="index">
-<section class="study-cover">
- <div><div class="eyebrow"><i></i>01　/　MATERIALSENSE-BENCH</div>
- <h1>机器人如何决定<br>下一步测什么<span class="period"></span></h1>
- <p>质检台上，两件皮面缓冲件看起来一样。哪件底垫更软？我把这类判断设计成任务，在统一的 RUA 框架里，让四款模型控制机械手取证。除了答案，我还逐步检查它们怎么选动作、拿到什么读数、有没有超出预算。</p>
- <div class="action-row"><a class="button primary" href="tasks.html">查看十项任务<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink" href="results.html#radar">五项能力对比<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
- </div>
- <figure><div class="film">
-   <video id="film" controls playsinline preload="none" poster="../media/evidence.jpg" aria-label="手里的证据，四款模型主动触觉探索的四分钟实验短片" src="../media/evidence.mp4"></video>
-   <div class="film-row"><span>《手里的证据》</span><span>04:00 · 中文字幕</span></div>
-   <div class="chapters" aria-label="短片章节"><button data-chapter="35"><svg><use href="#play"/></svg>同题回放</button><button data-chapter="97.5"><svg><use href="#play"/></svg>主动探索</button><button data-chapter="200"><svg><use href="#play"/></svg>排名与成本</button></div>
-  </div>
-<figcaption class="note">短片包含原理示意和动作重演。任务页可逐步查看四款模型的实际仿真与查询记录。</figcaption></figure>
-</section>
-<div class="ch-links"><a href="tasks.html" class="path-card"><div><b>任务演示</b><small>10 项任务 · 40 段回放</small></div><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="results.html" class="path-card"><div><b>能力对比</b><small>五维雷达图与逐项成绩</small></div><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="analysis.html" class="path-card"><div><b>案例诊断</b><small>同题失分与改进方向</small></div><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-<section class="sect">
-<div class="sec-title"><b class="count">01</b><div><h2>我为什么选择来料质检</h2><p>在材料触觉研究中，同一表层下面可以有不同的支承结构。把力和压深直接交给模型，它只需解读读数。隐藏这些物性，再限制检测次数，才看得出它会不会自己设计一次有效的测量。</p></div></div>
+<div class="pagehead">
+ <div class="eyebrow"><i></i>01　/　MaterialSense-Bench</div><h1>机器人主动触觉探索能力评测</h1>
+ <p>当视觉信息不足时，机器人需要通过按压、滑动或称重获取物理信息。我在统一的 RUA 框架下接入 GPT、Kimi、DeepSeek 和 Qwen，比较模型根据任务目标选择探索动作、执行测量和利用触觉反馈调整策略的能力。</p><div class="quick"><a href="#d5">主动探索实验</a><a href="#protocol">实验环境</a><a href="#controls">控制接口</a><a href="#dimensions">评测维度</a><a href="#samples">任务构成</a><a href="#movie">实验短片</a></div></div>
+<section class="sect fresh" id="d5">
+<div class="sec-title"><b class="count">01</b><div><h2>D5 专项 · 无动作提示的主动探索</h2><p>我选用材料感知与来料质检作为实验场景。外观相同的样品可能有不同的底垫和质量。基础任务 D5 在题面中给出各项属性的测量方法，专项只保留任务目标、候选信息、设备操作说明和测量次数限制，探索动作由模型自主选择。</p></div></div>
+<div class="experiment-heading"><h3>单次测量实验</h3><span class="tag">GPT　/　L2　/　仿真回放</span></div>
+<p class="example-p">三次独立测试使用相同的初始工位图，每次只指定一个检测目标，模型只有一次测量机会。</p>
+<div class="action-selector" role="group" id="measurement" aria-label="切换单次测量目标"><button data-clip="../motion/39/39455fb26f4ecaf2b50c.mp4" data-key="G04" data-receipt="保持力 2.999 N，压入 2.403 mm，判定为软垫。" data-record="404" aria-pressed="true"><span>底垫软硬</span><b>指尖按压</b></button><button data-clip="../motion/fb/fb4c7f39784cfde900a9.mp4" data-key="G05" data-receipt="指尖触碰工位前方的青色秤键，秤的读数为 180 g。" data-record="408" aria-pressed="false"><span>样品质量</span><b>触碰秤键</b></button><button data-clip="../motion/16/16f8f58529f63508f0b2.mp4" data-key="G11" data-receipt="沿 X 方向滑动，测得三个峰，平均峰间距为 9.95 mm。" data-record="432" aria-pressed="false"><span>表面纹距</span><b>横跨纹路滑动</b></button></div>
 <div class="columns first-example">
- <figure><button type="button" class="zoom" data-image="../media/tasks/input-7.jpg" aria-label="放大G03 的初始工位图，覆膜表面只有纹线方向，下方青色面板为秤键"><img src="../media/tasks/input-7.jpg" alt="G03 的初始工位图，覆膜表面只有纹线方向，下方青色面板为秤键" loading="lazy"></button><figcaption class="note">G03 · 模型收到的初始图。黑色覆膜显示纹路方向，青色面板是秤键。图上读不出底垫软硬、实际质量和纹距。</figcaption></figure>
- <div class="example-note">
-  <h3>同一工位，改一次出题方式</h3>
-  <p><b>第一版</b>　我在题面说明了如何按压、如何跨纹滑动，还提醒模型优先选择能让各分支都有解的属性。四款模型在 36 组两步题里都至少通过了 33 组。</p>
-  <p><b>重新出题</b>　这个成绩也可能来自照着说明操作。我保留设备手册，去掉策略提示。先只给一个目标，看模型会选哪种动作。再给四件标准样品，只允许检测两次，看它先测什么。</p>
-  <a class="textlink" href="analysis.html#case">自己试一次两步鉴别<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ <figure><button type="button" class="zoom" data-image="../media/tasks/input-7.jpg" aria-label="放大初始工位图。黑色区域的印线标示纹路方向，青色区域为秤键。"><img src="../media/tasks/input-7.jpg" alt="初始工位图。黑色区域的印线标示纹路方向，青色区域为秤键。" loading="lazy"></button><figcaption><b>模型输入</b>表面印线只标示纹路方向。工位前方的青色区域为秤键。</figcaption></figure>
+ <figure class="example-output">
+ <video id="singleMeasure" muted playsinline controls loop preload="metadata" aria-label="G04 指尖按压仿真回放" src="../motion/39/39455fb26f4ecaf2b50c.mp4"></video>
+ <figcaption aria-live="polite"><a id="receipt-link" class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/404">G04 ↗</a><span id="sample-reading">保持力 2.999 N，压入 2.403 mm，判定为软垫。</span></figcaption>
+ </figure>
+</div>
+<div class="experiment-heading"><h3>两次测量实验</h3><span class="tag">G03　/　G07　/　L2</span></div>
+<p class="example-p">模型要在四件标准样品（签样）中找出与来料一致的一件。每件签样有质量、纹距和底垫软硬三项属性，最多测两项。G03 与 G07 共用下表，四款模型对两件来料都先施加约 2 N 的力，再根据压入深度选择第二次动作。</p>
+<div class="choice-example">
+ <div><table class="samples"><thead><tr><th>签样</th><th>质量</th><th>纹距</th><th>底垫</th></tr></thead>
+ <tbody><tr><td>C</td><td>140 g</td><td>10 mm</td><td>软</td></tr><tr><td>E</td><td>180 g</td><td>6 mm</td><td>硬</td></tr><tr><td>G</td><td>180 g</td><td>10 mm</td><td>软</td></tr><tr><td>P</td><td>180 g</td><td>10 mm</td><td>硬</td></tr></tbody></table></div>
+ <div class="traces">
+  <div><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/400">G03 ↗</a><b>硬垫 · 压入 1.360 mm</b><p>候选 E、P 质量相同，纹距不同。模型横跨纹路滑动，测得约 10 mm，选出 P。</p></div>
+  <div><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/416">G07 ↗</a><b>软垫 · 压入 1.735 mm</b><p>候选 C、G 纹距相同，质量不同。模型改为称重，读到 180 g，选出 G。</p></div>
  </div>
 </div>
-<div class="insight"><strong>这一改动暴露了什么</strong>18 组单步题中，四款模型都选对了方法。换成两步题，首测能保证所有分支可解的次数变成了 36、27、35、36。两套题的候选也有变化，所以我继续查每一步的设备回执，避免把差距全归给提示词。</div>
+<p class="band">若首测选择称重，读到 180 g 后仍有 E、G、P 三个候选，只剩一次测量就无法保证区分三者。首测选择按压，两种结果都只留下两个候选，第二次测量就能完成鉴别。</p>
+<div class="endlinks"><a class="textlink" href="tasks.html#goals">D5 专项任务演示<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink" href="analysis.html#case">G03 的四模型对比<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </section>
 <section class="sect" id="protocol">
-<div class="sec-title"><b class="count">02</b><div><h2>把任务、接口和裁判固定下来</h2><p>我用 MuJoCo 搭建 Panda 机械臂与 Shadow Hand 工位，接入 RUA（uni-robot-agent 0.2.0）。每局创建独立会话，只开放当局工具。模型看到相同题面、初始观测和预算，后续读数取决于自己发出的动作。</p></div></div>
+<div class="sec-title"><b class="count">02</b><div><h2>RUA 实验环境与评测流程</h2><p>我用 MuJoCo 搭建了 Panda 机械臂与 Shadow Hand 灵巧手的仿真工位，通过 uni-robot-agent 0.2.0 接入四款模型。每局使用独立会话，同题固定初始观测、工具、执行接口和操作限制。模型发出的指令决定后续观测。</p></div></div>
 <div class="loop">
- <div><small>01　输入</small><b>只给可见条件</b><p>目标、工位图、设备说明和剩余次数。样品参数与标准答案对模型隐藏。</p></div>
- <div><small>02　决策</small><b>模型调用工具</b><p>在秤键称重、按压、扫纹或搬运。模型给出参数和可核验的操作依据。</p></div>
- <div><small>03　反馈</small><b>读取设备回执</b><p>控制器返回载荷、位移、峰位等。读数不足时，模型可用剩余次数继续检测。</p></div>
- <div><small>04　验收</small><b>独立检查提交</b><p>按每题规则核对答案、必需证据与操作限制。越界、缺证、停机均可否决。</p></div>
+ <div><small>01</small><b>初始观测</b><p>模型收到任务目标、工位图、设备说明和可用次数。样品参数和标准答案对模型隐藏。</p></div>
+ <div><small>02</small><b>动作决策</b><p>模型调用当前工位的工具，指定检测方法、操作对象和动作参数。</p></div>
+ <div><small>03</small><b>测量反馈</b><p>控制器返回接触力、压入深度、峰值位置或质量等读数。模型决定继续测量或提交结果。</p></div>
+ <div><small>04</small><b>独立验收</b><p>评分程序分别检查任务结果、所需测量依据和操作限制。三项都满足才计为通过。</p></div>
 </div>
-<p class="note">四种配置为 GPT-6.3 Astra High、Kimi K3.1 Pro High、DeepSeek V4.1 Flash 1214 Max 和 Qwen4-Max XHigh。前三款取封存结果，Qwen 按同协议补测。补测核查了 350 次有效尝试，未发现与既有会话重复的标识。<a class="inline" target="_blank" rel="noopener" href="https://github.com/aftersyy/embodied-agent-lab/blob/main/materialsense/data/qwen-audit.json">补测核查记录 ↗</a></p>
+<p class="note">模型配置为 GPT-6.3 Astra High、Kimi K3.1 Pro High、DeepSeek V4.1 Flash 1214 Max 和 Qwen4-Max XHigh。Qwen 按前三款模型的协议补测，350 次有效尝试的会话标识均通过独立性核查。<a class="inline" target="_blank" rel="noopener" href="https://github.com/aftersyy/embodied-agent-lab/blob/main/materialsense/data/qwen-audit.json">补测记录 ↗</a></p>
 </section>
-<section class="sect">
-<div class="sec-title"><b class="count">03</b><div><h2>把选动作和执行动作分开测</h2><p>同样是按压，控制器代劳多少会影响结果。我让相同题目分别通过三种接口执行。下面取 GPT 对同一件来料的首测，展示模型实际下达的指令。</p></div></div>
+<section class="sect" id="controls">
+<div class="sec-title"><b class="count">03</b><div><h2>三种机器人控制接口</h2><p>为了区分动作选择和运动执行的影响，我在三种控制条件下重复相同题目。以下是 GPT 对 G03 的首次按压指令及实际读数。</p></div></div>
 <div class="cols3 levels">
- <article><span>L1　调用技能</span><h3>选按压档位</h3><p>模型选深压，控制器自动定位和施力。</p><code>skill = deep</code><p><b>2.400 N</b>　压深 1.441 mm</p><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/168">L1 首测 ↗</a></article>
- <article><span>L2　设置参数</span><h3>给出目标力</h3><p>模型指定位置、力度和停留时间，控制器负责调力。</p><code>force_N = 2　hold_ms = 650</code><p><b>2.000 N</b>　压深 1.360 mm</p><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/400">L2 首测 ↗</a></article>
- <article><span>L3　编排运动</span><h3>控制接近与下压</h3><p>模型先定位，再下发两段位移和一段停留，接触力由运动产生。</p><code>Δz = −7, −2.6, 0 mm</code><p><b>1.691 N</b>　压深 1.299 mm</p><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/632">L3 首测 ↗</a></article>
+ <article><span>L1</span><h3>调用技能</h3><p>模型选择深压档。控制器自动定位并按预设档位施力。</p><code>skill = deep</code><p><b>2.400 N</b>　压入 1.441 mm</p><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/168">L1 首测 ↗</a></article>
+ <article><span>L2</span><h3>设置参数</h3><p>模型指定位置、目标力和停留时间。控制器自动调节接触力。</p><code>force_N = 2　hold_ms = 650</code><p><b>2.000 N</b>　压入 1.360 mm</p><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/400">L2 首测 ↗</a></article>
+ <article><span>L3</span><h3>编排运动</h3><p>模型定位后下发两段位移和一段停留。控制器执行指令，接触力由运动产生。</p><code>Δz = −7, −2.6, 0 mm</code><p><b>1.691 N</b>　压入 1.299 mm</p><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html#logs/632">L3 首测 ↗</a></article>
 </div>
-<p class="note">L3 每次最多下发 7 段指令。模型在两次调用之间接收反馈，连续伺服由控制器执行。装配工位和皮革回放另用各自的检测接口。</p>
+<p class="note">L3 每次可下发 1 至 7 段运动指令。模型在两次调用之间接收反馈，控制器负责连续伺服。D9、D10 单独设置检测和查询接口。</p>
 </section>
-<section class="sect">
-<div class="sec-title"><b class="count">04</b><div><h2>每款模型的 330 组是怎么来的</h2></div></div>
+<section class="sect" id="dimensions">
+<div class="sec-title"><b class="count">04</b><div><h2>主动触觉探索的五项评测维度</h2><p>前四项根据 D5 专项的动作指令和测量记录判定。第五项统计全部常规任务的首轮通过率，执行成本另行比较。各行均可进入对应的同题结果。</p></div></div>
+<div class="behavior"><a href="results.html?axis=0#radar"><h3>信息需求判断</h3><p>首测后，无论读数落在哪一类，剩余一次测量都能区分候选。</p><span>36 组两步题 <svg aria-hidden="true"><use href="#arrow"/></svg></span></a><a href="results.html?axis=1#radar"><h3>探索动作选择</h3><p>针对给定的检测目标，首次动作能够测量相应的物理属性。</p><span>18 组单步题 <svg aria-hidden="true"><use href="#arrow"/></svg></span></a><a href="results.html?axis=2#radar"><h3>探索动作执行</h3><p>在四款模型都选对首测方法的条件下，实际取得有效读数。</p><span>共同的 45 组 <svg aria-hidden="true"><use href="#arrow"/></svg></span></a><a href="results.html?axis=3#radar"><h3>根据反馈调整</h3><p>四款模型首测均正确且有效时，第二次动作能区分剩余候选。</p><span>共同的 17 组 <svg aria-hidden="true"><use href="#arrow"/></svg></span></a><a href="results.html?axis=4#radar"><h3>约束下的决策</h3><p>在测量次数和安全限制内完成任务，并取得规定的测量依据。</p><span>270 组常规任务 <svg aria-hidden="true"><use href="#arrow"/></svg></span></a></div>
+</section>
+<section class="sect" id="samples">
+<div class="sec-title"><b class="count">05</b><div><h2>任务构成与对照条件</h2><p>四款模型各完成 330 组测试，合计 1,320 组。每款模型的 270 组常规任务等权计入首轮通过率，另设 60 组干扰对照。</p></div></div>
 <div class="rollup"><span>120 基础</span><span>54 专项</span><span>24 装配</span><span>72 皮革</span><span>60 对照</span></div>
 <div class="columns">
- <div><h3>270 组常规任务决定排名</h3><p>基础 40 题和无提示 D5 的 18 题各执行三种控制层级。另有 12 张装配工单和 36 组皮革匹配，分别比较直接给读数与自行查询。每组只取首次尝试，等权计入。</p></div>
- <div><h3>60 组对照检查读数的作用</h3><p>装配任务分别增加 12 组单次偏移和 12 组屏蔽读数。皮革任务另有 36 组不提供签样的强制选择。观察失去可靠信息后的行为，单独报告对照成绩。</p></div>
+ <div><h3>基础任务与主动探索专项</h3><p>D1–D7 的 40 道基础题和 D5 专项的 18 道题分别在 L1、L2、L3 下测试。专项含 6 道单步题和 12 道两步题，分别考察目标与动作的对应关系、测量顺序及反馈调整。</p></div>
+ <div><h3>固定读数与主动检测</h3><p>D9 使用 12 张装配工单。D10 使用 3 块皮革的实测记录，结合 2 轮采样与 6 种排列得到 36 组任务。两项都比较直接提供读数和模型自主获取读数的表现。</p></div>
 </div>
-<div class="insight"><strong>我的判断</strong>四款模型的 1,320 组记录里，最能拉开差距的是无提示探索。GPT 在这 54 组里比次名多通过 18 组，却在装配验收中比 Kimi 和 DeepSeek 少通过 8 组。要选模型，先看工位需要它负责哪一步。</div>
-<div class="endlinks"><a class="textlink" href="../reports/logs.html#design" target="_blank" rel="noopener">查看完整实验设计<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/materialsense" target="_blank" rel="noopener">仿真、题库与评分代码<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+<p class="note">D9 的检测读数来自预先完成的仿真，提交装配力后再进行仿真验收。D10 回放真皮样片的滑动测量数据。干扰对照包括 12 组单次读数偏移、12 组屏蔽读数和 36 组无签样参考的强制选择。</p>
+<div class="endlinks"><a class="textlink" href="tasks.html">十项任务演示<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink" href="../reports/logs.html#design" target="_blank" rel="noopener">实验记录与题库<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/materialsense" target="_blank" rel="noopener">控制接口与评分代码<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+</section>
+<section class="sect film-overview" id="movie">
+ <div><div class="sec-title"><b class="count">06</b><div><h2>实验过程短片</h2><p>短片收录工位示意、同题动作重演和成绩对比。任务演示页逐项列出四款模型的首轮记录、仿真回放、测量读数和评分依据。</p></div></div><a class="button primary" href="tasks.html">任务演示<svg aria-hidden="true"><use href="#arrow"/></svg></a></div><figure><div class="film">
+   <video id="film" controls playsinline preload="none" poster="../media/evidence.jpg" aria-label="四款模型主动触觉探索实验短片" src="../media/evidence.mp4"></video>
+   <div class="film-row"><span>实验过程演示</span><span>04:00 · 中文字幕</span></div>
+   <div class="chapters" aria-label="短片章节"><button data-chapter="35"><svg><use href="#play"/></svg>同题回放</button><button data-chapter="97.5"><svg><use href="#play"/></svg>两次测量</button><button data-chapter="200"><svg><use href="#play"/></svg>排名与成本</button></div>
+  </div>
+</figure>
 </section>
 <div class="pager">
  <a href="../index.html" rel="prev"><span>←</span> 返回作品集</a>
- <a href="tasks.html" rel="next">逐项回放十个任务<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ <a href="tasks.html" rel="next">任务演示<svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
 <section id="files" class="project-files">
- <div><div class="eyebrow"><i></i>PROJECT FILES</div><h2>实验工作包</h2><p>题库、仿真和判分代码、四模型记录、逐步回放及复算脚本。</p></div>
- <div class="file-links"><a class="download" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v2.0.0/materialsense-bench.zip">下载离线版 ↓</a><a class="textlink" href="../reports/materialsense.pdf" target="_blank" rel="noopener">阅读报告<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/materialsense" target="_blank" rel="noopener">代码与数据<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="../reports/logs.html" target="_blank" rel="noopener">1,320 组记录<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+ <div><div class="eyebrow"><i></i>PROJECT FILES</div><h2>实验工作包</h2><p>任务题库、控制接口、评分代码、逐步回放与评测数据。</p></div>
+ <div class="file-links"><a class="download" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v3.0.0/materialsense-bench.zip">下载工作包 ↓</a><a class="textlink" href="../reports/materialsense.pdf" target="_blank" rel="noopener">阅读报告<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/materialsense" target="_blank" rel="noopener">代码与数据<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="../reports/logs.html" target="_blank" rel="noopener">实测附录<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
 </section>
 </div>
 </main>

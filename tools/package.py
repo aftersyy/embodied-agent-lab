@@ -12,14 +12,14 @@ COMMON = {"docs/index.html", "docs/app.js", "docs/styles.css", "docs/mark.svg",
           "docs/data/metrics.js", "docs/portfolio.css", "tools/verify.py", "tools/media_check.py"}
 EDITIONS = {
     "materialsense-bench": {
-        "id": "rua", "key": "agents", "dir": "materialsense", "title": "四款模型的主动触觉探索",
+        "id": "rua", "key": "agents", "dir": "materialsense", "title": "机器人主动触觉探索能力评测",
         "prefix": ("materialsense/", "docs/rua/", "docs/data/workbench.js", "docs/media/tasks/",
                    "tools/studies.py", "tools/demo_clips.py", "tools/instruments.cjs", "docs/motion/", "docs/media/g03-", "docs/media/evidence."),
         "reports": ("docs/reports/materialsense.pdf", "docs/reports/logs.html"),
         "note": "交互附录自带逐步仿真回放。若要直接按步骤表路径读取输入图像和视频，可另取 step-replays.zip。"
     },
     "video-generation": {
-        "id": "video", "key": "video", "dir": "video", "title": "代码渲染与 WAN 3 视频换景对照",
+        "id": "video", "key": "video", "dir": "video", "title": "代码生成与 WAN 3 视频生成对比",
         "prefix": ("video/", "docs/video/", "docs/media/comparisons/", "docs/media/frames/", "docs/media/warehouse.",
                    "docs/media/breakfast.", "docs/media/grip."),
         "reports": ("docs/reports/video.pdf",),
