@@ -1,8 +1,22 @@
 # 代码渲染与 WAN 3 · 真机示范换景
 
-[交互对照与实验分析](https://aftersyy.github.io/embodied-agent-lab/#video) · [报告](../docs/reports/video.pdf) · [输入指令](prompts/) · [逐帧统计](data/)
+[交互对照与实验分析](https://aftersyy.github.io/embodied-agent-lab/video/) · [报告](../docs/reports/video.pdf) · [输入指令](prompts/) · [逐帧统计](data/)
 
 演示数据换景以后，能否沿用采集时的动作标签？我用两个场景分别检查空间关系和事件时序。视频模型按项目记录标记为 WAN 3，归档没有保留可独立核验的服务端小版本、随机种子和每次调用账单。结果描述这批输出。
+
+[实验设计](../docs/video/index.html) · [仓储抓瓶](../docs/video/warehouse.html) · [早餐制作](../docs/video/breakfast.html) · [生成方式的取舍](../docs/video/comparison.html)
+
+## 七段对照剪辑
+
+| 场景 | 对照 | 检查什么 |
+| --- | --- | --- |
+| 仓储 | [头部四画面](../docs/media/comparisons/head.mp4) | 真机、暖光室内重建、仓库重建和 WAN 3，共同的前 115 帧 |
+| 仓储 | [三个机位](../docs/media/warehouse.mp4) | 头部及双腕视野，保留额外 5 帧 |
+| 仓储 | [右腕前景](../docs/media/comparisons/wrist.mp4) | 对齐 F034–F056 的遮挡区，对比保留前景前后 |
+| 早餐 | [三路同步](../docs/media/breakfast.mp4) | 真机、面包店重建和 WAN 3，按时间戳播放 |
+| 早餐 | [两次渲染](../docs/media/comparisons/pair.mp4) | 同一组拟合运动，分别渲染原场景和面包店 |
+| 早餐 | [三条编辑指令](../docs/media/comparisons/variations.mp4) | 真机、木台面、石台面、仅暖光。真机结束后对应画面留黑 |
+| 早餐 | [抓壶半速回放](../docs/media/grip.mp4) | 旧版、修正版、真机画面与壶柄背面，按原帧号定位 |
 
 ## 仓储抓瓶
 

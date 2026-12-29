@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>短序列 · 仓储抓瓶的三机位对照 · aftersyy</title>
+<meta name="description" content="按帧追溯室内重建、仓库换景、WAN 3 与前景修正，比较三机位投影和遮挡区误差。">
+<meta property="og:title" content="短序列 · 仓储抓瓶的三机位对照 · aftersyy">
+<meta property="og:description" content="按帧追溯室内重建、仓库换景、WAN 3 与前景修正，比较三机位投影和遮挡区误差。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aftersyy.github.io/embodied-agent-lab/video/warehouse.html">
+<meta property="og:image" content="https://aftersyy.github.io/embodied-agent-lab/media/cover.png">
+<meta name="theme-color" content="#f6f7f5">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../portfolio.css">
+<script defer src="../app.js?v=2"></script>
+<script defer src="../data/metrics.js"></script>
+<script defer src="../video/player.js"></script>
+<script defer src="../video/warehouse.js"></script>
+</head>
+<body id="top" class="video">
+<a class="skip" href="#content">跳到正文</a>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6C5.5.6.3 5.9.3 12.4c0 5.2 3.3 9.6 8 11.1.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.3 11.3 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 8-5.9 8-11.1C23.7 5.9 18.5.6 12 .6Z"/></symbol>
+</svg>
+<header class="mast">
+ <div class="wrap header-in">
+  <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="33" height="33">Embodied Lab</a>
+  <nav aria-label="项目导航"><a href="../rua/index.html">触觉评测</a><a href="../video/index.html" aria-current="location" class="on">视频生成</a><a href="#files">工作包</a></nav>
+  <a class="github" href="https://github.com/aftersyy/embodied-agent-lab" target="_blank" rel="noopener" aria-label="在 GitHub 查看项目"><svg><use href="#gh"/></svg><span>GitHub</span><svg class="s"><use href="#ext"/></svg></a>
+ </div>
+<div class="subnav"><div class="wrap sub-in">
+   <a class="parent" href="../index.html">作品集 <span>/</span> 视频生成对比</a>
+   <nav aria-label="章节导航"><a href="index.html"><span>01</span>研究设计</a><a href="warehouse.html" aria-current="page"><span>02</span>仓储抓瓶</a><a href="breakfast.html"><span>03</span>早餐制作</a><a href="comparison.html"><span>04</span>方法取舍</a></nav>
+   <a class="report-link" href="../reports/video.pdf" target="_blank" rel="noopener">完整报告 <svg aria-hidden="true"><use href="#ext"/></svg></a>
+  </div></div>
+ <div id="progress"></div>
+</header>
+<main id="content">
+<div class="wrap page" data-section="warehouse">
+<div class="pagehead">
+ <div class="eyebrow"><i></i>02　/　短序列　·　WAREHOUSE</div><h1>三台相机，能对上同一排货架吗<span class="period"></span></h1>
+ <p>机器人从料箱里抓起瓶子。我要把工作台换成分拣仓库，同时让头部和双腕看到同一套货架，保留瓶子与夹爪原来的相对位置。</p><div class="quick"><a href="#process">如何重建</a><a href="#space">三机位投影</a><a href="#foreground">前景误差</a><a href="#timing">动作同步</a></div></div><div id="viewer">
+  <div class="viewer-bar">
+   <div id="videoTabs" class="models" role="group" aria-label="对照视频"><button data-clip="head" aria-pressed="true">重建与换景</button><button data-clip="warehouse" aria-pressed="false">三机位对照</button><button data-clip="wrist" aria-pressed="false">前景修正</button></div>
+   <div class="playback"><span id="clock" class="micro">F000 / 0.00 s</span>
+    <button id="speed" type="button" aria-pressed="false" aria-label="减半播放速度">慢放</button>
+    <button id="full" type="button">全屏</button></div>
+  </div>
+  <div class="movie" id="movie"><video controls playsinline muted id="demo" preload="metadata" src="../media/comparisons/head.mp4" poster="../media/comparisons/head.jpg" aria-label="对照视频"></video></div>
+  <div class="timeline"><button id="playVideo" type="button" aria-label="播放">▶ 播放</button><button id="prev" aria-label="上一帧">−1 帧</button><input type="range" min="0" max="114" step="1" value="0" id="seek" aria-label="逐帧定位"><button id="next" aria-label="下一帧">+1 帧</button><button id="inspect">放大当前帧</button></div>
+  <div class="jump" id="keyframes"></div>
+  <div class="frameNote" id="frameNote" aria-live="polite"></div>
+ </div>
+ <dialog id="inspectFrame" aria-labelledby="zoomTitle">
+  <div><b id="zoomTitle"></b><div><button id="zoomScale">适应窗口</button><button id="closeFrame" autofocus>关闭 ×</button></div></div>
+  <section aria-label="对照帧，可横向和纵向滚动" tabindex="0"><canvas></canvas></section>
+ </dialog><section class="sect" id="process">
+<div class="sec-title"><b class="count">01</b><div><h2>先查重建本身，再评价换景</h2><p>真机数据包含 3 路同步画面，每路 115 帧，30 fps。实验室场景先重建一遍，再替换成仓库。这样即使最终画面出错，也可以回到中间版本追查。</p></div></div>
+<div class="loop"><div><small>01　输入</small><b>对齐 3.83 秒</b><p>取头部、左腕、右腕视频和对应时刻的实测关节状态。把控制命令留作对照。</p></div><div><small>02　重建</small><b>回放真机动作</b><p>导入机器人结构，拟合相机，搭建料箱和瓶子。用同一时间轴重放机械臂与夹爪。</p></div><div><small>03　换景</small><b>替换成分拣仓库</b><p>在三维场景中加入货架、层牌与纸箱。保留原有动作，按三个机位渲染 345 张画面。</p></div><div><small>04　对照</small><b>按机位编辑视频</b><p>WAN 3 每次接收一个机位的原片。约束瓶子、料箱和光照，生成三条仓库视频。</p></div></div>
+<div class="insight"><strong>对照条件</strong>代码版沿用室内工程的暖光，WAN 3 指令要求保留原光照。我同时比较“室内重建 → 仓库重建”和“真机 → 仓库重建”，避免把重建、色温和背景的影响混为一谈。</div>
+<details class="expand"><summary>查看右腕换景要求、代码和输入指令</summary>
+ <blockquote>背景替换为仓库分拣场景，可见金属货架与整齐堆放的纸箱。光照维持原视频状态，色温、方向、阴影与原片一致，不套用仓库常见的顶部冷白灯光。物料框形状颜色不变，物体形状颜色不变，仅背景环境改变。<cite>WAN 3 · 右腕机位</cite></blockquote>
+ <div class="links"><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video/prompts" target="_blank" rel="noopener">全部换景指令<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video/warehouse/scripts" target="_blank" rel="noopener">重建与渲染脚本<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+</details>
+</section>
+<section class="sect" id="space">
+<div class="sec-title"><b class="count">02</b><div><h2>从“像仓库”追问到“是不是同一个仓库”</h2><p>我选了货架上的 A2-03 层牌。若三个机位共享一个场景，它就有固定的三维位置。机械臂抬起时，腕部视野里的投影应随相机移动。切换两帧，点图可放大。</p></div></div>
+<div class="compare-box">
+ <div class="choices" id="shelf-tabs" role="group" aria-label="选择货架帧"><button data-start="4" aria-pressed="true">F000 · 初始</button><button data-start="13" aria-pressed="false">F085 · 抬起</button></div>
+ <div class="nine" id="shelf"></div><div id="position" aria-live="polite"></div>
+ <p class="note">坐标由重建工程投影得到，单位为像素。该层牌中心超出头部视野。黄色标记是工程中的投影参考，位置落在画幅内仍可能被遮挡。相机参数由图像估计。</p>
+</div>
+<div class="columns rule">
+ <div><h3>代码可追踪同一块层牌</h3><p>右腕抬起时，A2-03 从近画面上缘移向内部，左腕变化很小。三个视角都由同一套货架生成，可以用三维坐标回查投影，继续核验标定和遮挡。</p><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/blob/main/video/data/仓储-层牌投影.csv" target="_blank" rel="noopener">看 18 条投影记录<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+ <div><h3>WAN 3 缺少共同参照物</h3><p>三路都出现了仓库元素，但没有找到能跨视角稳定匹配的层牌。仅凭这批画面，我无法确认三机位的几何一致性，因此暂不把它们当作同步多视角训练样本。</p><a class="textlink focus-time" href="#warehouse-f85" data-jump="warehouse-f85">定位三机位抬起帧<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div>
+</section>
+<section class="sect" id="foreground">
+<div class="sec-title"><b class="count">03</b><div><h2>背景完全被挡住，前景为什么变了</h2><p>右腕第 34 至 56 帧只拍到料箱和瓶子。这里没有可替换的背景，正好可以检验换景过程中改动了多少原本应该保留的内容。</p></div></div>
+<div class="stills front"><figure><button type="button" class="zoom" data-image="../media/frames/front0.jpeg" aria-label="放大真机 · 右腕 F046"><img src="../media/frames/front0.jpeg" alt="真机 · 右腕 F046" loading="lazy"></button><figcaption>真机<b>基准</b></figcaption></figure><figure><button type="button" class="zoom" data-image="../media/frames/front1.jpeg" aria-label="放大室内重建 · 右腕 F046"><img src="../media/frames/front1.jpeg" alt="室内重建 · 右腕 F046" loading="lazy"></button><figcaption>室内重建<b>63.81</b></figcaption></figure><figure><button type="button" class="zoom" data-image="../media/frames/front2.jpeg" aria-label="放大仓库重建 · 右腕 F046"><img src="../media/frames/front2.jpeg" alt="仓库重建 · 右腕 F046" loading="lazy"></button><figcaption>仓库重建<b>64.48</b></figcaption></figure><figure><button type="button" class="zoom" data-image="../media/frames/front3.jpeg" aria-label="放大WAN 3 · 右腕 F046"><img src="../media/frames/front3.jpeg" alt="WAN 3 · 右腕 F046" loading="lazy"></button><figcaption>WAN 3<b>10.94</b></figcaption></figure><figure><button type="button" class="zoom" data-image="../media/frames/front4.jpeg" aria-label="放大保留前景 · 右腕 F046"><img src="../media/frames/front4.jpeg" alt="保留前景 · 右腕 F046" loading="lazy"></button><figcaption>保留前景<b>1.82</b></figcaption></figure></div>
+<p class="note">截图取自右腕 F046。下方数值为整个 23 帧区间相对真机的 RGB 平均绝对差（MAE，0–255），逐像素、逐通道、逐帧计算。WAN 3 缩放到 640 × 480 后比较。<a class="inline" target="_blank" rel="noopener" href="https://github.com/aftersyy/embodied-agent-lab/blob/main/video/data/右腕23帧差异.csv">逐帧数据 ↗</a></p>
+<div class="finding"><strong>64.48 <em>→</em> 1.82</strong><p>把这段完全遮挡的前景直接保留下来，误差就降到 1.82。室内和仓库两次全画面渲染之间只差 <b>2.95</b>。回看室内版，瓶盖位置、瓶身倾角和反光已经偏离真机。主要偏差在换景前就出现了。</p></div>
+<div class="columns rule">
+ <div><h3>接下来按可见区域处理</h3><p>背景完全不可见时保留真机帧。部分可见时，锁定夹爪、瓶子和料箱，只合成剩余区域。透明和反光边缘需要单独复查。</p></div>
+ <div><h3>这项指标还缺什么</h3><p>保留所有像素也能拿到低误差。还要在背景可见时测量实际替换率、边界泄漏和跨机位一致性，才能评价换景是否成功。</p></div>
+</div>
+<div class="links rule"><a class="textlink focus-time" href="#wrist-f46" data-jump="wrist-f46">回看 F046 的四路前景<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="textlink focus-time" href="#head-f46" data-jump="head-f46">对照室内和仓库重建<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</section>
+<section class="sect" id="timing">
+<div class="sec-title"><b class="count">04</b><div><h2>闭合命令和夹爪状态差一帧</h2><p>同一帧发出控制命令时，摄像头拍到的仍是执行前的状态。若按命令值直接渲染，夹爪会提前闭合。</p></div></div>
+<div class="cols3 levels">
+ <article><span>F043 · 当前观测</span><h3>开度 1.000</h3><p>夹爪仍处于张开状态。用它复现这一帧的画面。</p></article>
+ <article><span>F043 · 发出命令</span><h3>目标 0.870</h3><p>控制器收到新的闭合指令。它描述的是接下来要执行的动作。</p></article>
+ <article><span>F044 · 下一观测</span><h3>开度 0.870</h3><p>夹爪已经执行命令，画面与新的状态相配。</p></article>
+</div>
+<div class="insight"><strong>还有 5 帧没有标签</strong>WAN 3 每路输出 120 帧。F115 至 F119 没有对应的真机状态。即使删掉尾部，也要核对共同的 115 帧里闭合和提起是否同步。<a class="textlink focus-time" href="#warehouse-f115" data-jump="warehouse-f115">看多出的画面<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</section>
+<div class="pager">
+ <a href="index.html" rel="prev"><span>←</span> 研究设计</a>
+ <a href="breakfast.html" rel="next">长序列的时序与接触<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+<section id="files" class="project-files">
+ <div><div class="eyebrow"><i></i>PROJECT FILES</div><h2>实验工作包</h2><p>重建脚本、提示词、对照剪辑与派生测量。真机原片、机器人模型和原始轨迹仅在本地留存。</p></div>
+ <div class="file-links"><a class="download" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v2.0.0/video-generation.zip">下载离线版 ↓</a><a class="textlink" href="../reports/video.pdf" target="_blank" rel="noopener">阅读报告<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video" target="_blank" rel="noopener">代码与数据<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/video/prompts" target="_blank" rel="noopener">实验提示词<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><a href="https://github.com/aftersyy" target="_blank" rel="noopener">@aftersyy ↗</a><a href="#top">回到顶部 ↑</a></div></footer>
+<dialog id="lightbox"><div><p></p><button aria-label="关闭大图">关闭 ×</button></div><img alt=""></dialog>
+<noscript>交互演示需要启用 JavaScript。可直接阅读本页的报告或下载工作包。</noscript>
+</body></html>

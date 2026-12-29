@@ -184,14 +184,20 @@ if __name__=="__main__":
     args=p.parse_args()
     if not __debug__:
         raise SystemExit("Run Python without -O to enable checks.")
+    if args.write and not (M.is_dir() and V.is_dir()):
+        p.error("Rebuilding requires the complete repository.")
     # Downloads of individual studies carry only that study's metrics and inputs.
     result={}
     if M.is_dir():
+        from studies import verify_studies
         result["agents"]=verify_tactile(args.replays)
+        verify_studies(args.write)
     elif args.replays:
         p.error("--replays requires the MaterialSense package")
     if V.is_dir():
+        from media_check import check_comparisons
         result["video"]=verify_video()
+        check_comparisons()
     if not result or (args.write and len(result)!=2):
         p.error("Missing project data. Rebuilding requires the complete repository.")
     code="window.metrics = "+json.dumps(result,ensure_ascii=False,indent=2)+";\n"

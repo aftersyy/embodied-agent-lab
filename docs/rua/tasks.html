@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>十项任务与四模型同题回放 · aftersyy</title>
+<meta name="description" content="逐项查看十项任务的目标、工位、四款模型的仿真或读数回放、判分和诊断。">
+<meta property="og:title" content="十项任务与四模型同题回放 · aftersyy">
+<meta property="og:description" content="逐项查看十项任务的目标、工位、四款模型的仿真或读数回放、判分和诊断。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aftersyy.github.io/embodied-agent-lab/rua/tasks.html">
+<meta property="og:image" content="https://aftersyy.github.io/embodied-agent-lab/media/cover.png">
+<meta name="theme-color" content="#f6f7f5">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../portfolio.css">
+<script defer src="../app.js?v=2"></script>
+<script defer src="../data/metrics.js"></script>
+<script defer src="../data/workbench.js"></script>
+<script defer src="../rua/tasks.js"></script>
+</head>
+<body id="top" class="rua">
+<a class="skip" href="#content">跳到正文</a>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6C5.5.6.3 5.9.3 12.4c0 5.2 3.3 9.6 8 11.1.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.3 11.3 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 8-5.9 8-11.1C23.7 5.9 18.5.6 12 .6Z"/></symbol>
+</svg>
+<header class="mast">
+ <div class="wrap header-in">
+  <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="33" height="33">Embodied Lab</a>
+  <nav aria-label="项目导航"><a href="../rua/index.html" aria-current="location" class="on">触觉评测</a><a href="../video/index.html">视频生成</a><a href="#files">工作包</a></nav>
+  <a class="github" href="https://github.com/aftersyy/embodied-agent-lab" target="_blank" rel="noopener" aria-label="在 GitHub 查看项目"><svg><use href="#gh"/></svg><span>GitHub</span><svg class="s"><use href="#ext"/></svg></a>
+ </div>
+<div class="subnav"><div class="wrap sub-in">
+   <a class="parent" href="../index.html">作品集 <span>/</span> RUA 触觉评测</a>
+   <nav aria-label="章节导航"><a href="index.html"><span>01</span>研究设计</a><a href="tasks.html" aria-current="page"><span>02</span>任务演示</a><a href="results.html"><span>03</span>能力对比</a><a href="analysis.html"><span>04</span>案例诊断</a></nav>
+   <a class="report-link" href="../reports/materialsense.pdf" target="_blank" rel="noopener">完整报告 <svg aria-hidden="true"><use href="#ext"/></svg></a>
+  </div></div>
+ <div id="progress"></div>
+</header>
+<main id="content">
+<div class="wrap page" data-section="tasks">
+<div class="pagehead">
+ <div class="eyebrow"><i></i>01　/　TASK REPLAYS</div><h1>十项任务逐一回放<span class="period"></span></h1>
+ <p>从 D1–D7、D5 无提示专项、D9 和 D10 各选一张工单。切换四款模型查看同题首轮动作，点击步骤可定位回放。</p></div>
+<div class="task-app" id="lab">
+ <aside class="task-nav">
+ <div class="rail-head">任务目录 <span>组数 / 模型</span></div>
+ <div class="rail-links"><a id="pick-d1" href="#d1" data-item="0"><span>D1</span>轻重与软硬<small>12</small></a><a id="pick-d2" href="#d2" data-item="1"><span>D2</span>跨形态比对<small>12</small></a><a id="pick-d3" href="#d3" data-item="2"><span>D3</span>视触觉纠偏<small>24</small></a><a id="pick-d4" href="#d4" data-item="3"><span>D4</span>复合底垫<small>12</small></a><a id="pick-d5" href="#d5" data-item="4"><span>D5</span>有提示鉴别<small>36</small></a><a id="pick-d6" href="#d6" data-item="5"><span>D6</span>证据边界<small>12</small></a><a id="pick-d7" href="#d7" data-item="6"><span>D7</span>双指搬运<small>12</small></a><a id="pick-goals" href="#goals" data-item="7"><span>D5⁺</span>无提示探索<small>54</small></a><a id="pick-d9" href="#d9" data-item="8"><span>D9</span>装配验收<small>24</small></a><a id="pick-d10" href="#d10" data-item="9"><span>D10</span>皮革匹配<small>72</small></a></div>
+ <p class="note">D5⁺ 指另设的无策略提示专项。编号沿用实验记录，D8 试验未纳入排名。</p>
+ </aside>
+ <div class="task-mobile"><button id="priorTask" aria-label="上一项">←</button><select id="chooseTask" aria-label="选择任务"><option value="0">1 / 10　D1　轻重与软硬</option><option value="1">2 / 10　D2　跨形态比对</option><option value="2">3 / 10　D3　视触觉纠偏</option><option value="3">4 / 10　D4　复合底垫</option><option value="4">5 / 10　D5　有提示鉴别</option><option value="5">6 / 10　D6　证据边界</option><option value="6">7 / 10　D7　双指搬运</option><option value="7">8 / 10　D5⁺　无提示探索</option><option value="8">9 / 10　D9　装配验收</option><option value="9">10 / 10　D10　皮革匹配</option></select><button id="nextTask" aria-label="下一项">→</button></div>
+ <article class="task-detail">
+  <div class="rowtitle"><span class="micro" id="taskId"></span><a class="inline" target="_blank" rel="noopener" href="../reports/logs.html" id="sourceRun">查看完整工单 ↗</a></div>
+  <h2 id="taskName"></h2><p id="taskAim"></p>
+  <div id="runs" class="models" role="group" aria-label="选择模型"></div>
+  <div class="display-grid">
+   <div class="display-screen"><video controls muted playsinline preload="none" id="demoTask" aria-label="任务首轮回放"></video>
+    <div class="smallrow"><span id="nature"></span><button type="button" id="tempo" aria-pressed="false">0.5× 慢放</button></div></div>
+   <div class="receipts"><div class="rail-head">操作与回执 <span>单步分</span></div><div id="receipts"></div><p id="loss" class="note"></p></div>
+  </div>
+  <div class="judgment"><b id="verdict"></b><p id="verdictText"></p></div>
+  <div class="task-descr"><div><h3>我想测什么</h3><p id="design"></p></div><div><h3>这一单怎么看</h3><p id="lesson"></p></div></div>
+  <details class="expand" id="inputDetails"><summary>模型收到的题面与工位信息</summary><div class="rawinput" id="shownInput"></div></details>
+  <div class="task-controls"><button id="prevItem">← 上一项</button><span id="counter" class="micro"></span><button id="nextItem">下一项 →</button></div>
+ </article>
+</div>
+<noscript><ol><li><a href="../media/tasks/d1-0.mp4">轻重与软硬 ↗</a></li><li><a href="../media/tasks/d2-0.mp4">跨形态比对 ↗</a></li><li><a href="../media/tasks/d3-2.mp4">视触觉纠偏 ↗</a></li><li><a href="../media/tasks/d4-0.mp4">复合底垫 ↗</a></li><li><a href="../media/tasks/d5-0.mp4">有提示鉴别 ↗</a></li><li><a href="../media/tasks/d6-0.mp4">证据边界 ↗</a></li><li><a href="../media/tasks/d7-2.mp4">双指搬运 ↗</a></li><li><a href="../media/tasks/goals-0.mp4">无提示探索 ↗</a></li><li><a href="../media/tasks/d9-2.mp4">装配验收 ↗</a></li><li><a href="../media/tasks/d10-3.mp4">皮革匹配 ↗</a></li></ol></noscript>
+<div class="labnotes">
+ <p class="note">D1–D7 与 D5⁺（无策略提示专项）使用仿真运动片段，按操作顺序拼接，省略模型等待和空查。D9 将仿真工位的检测数值画成动态曲线，D10 逐次显示三块实物皮革的滑动测量。后两项没有真机运动录像。</p>
+ <p class="note">单步分辅助定位动作失误，横线表示该步骤没有单独评分。工单按原裁判独立验收。完整记录包含未剪辑的步骤顺序、参数与扣分依据。</p>
+</div>
+<div class="pager">
+ <a href="index.html" rel="prev"><span>←</span> 研究设计</a>
+ <a href="results.html" rel="next">查看五维雷达与成绩<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+<section id="files" class="project-files">
+ <div><div class="eyebrow"><i></i>PROJECT FILES</div><h2>实验工作包</h2><p>题库、仿真和判分代码、四模型记录、逐步回放及复算脚本。</p></div>
+ <div class="file-links"><a class="download" href="https://github.com/aftersyy/embodied-agent-lab/releases/download/v2.0.0/materialsense-bench.zip">下载离线版 ↓</a><a class="textlink" href="../reports/materialsense.pdf" target="_blank" rel="noopener">阅读报告<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="https://github.com/aftersyy/embodied-agent-lab/tree/main/materialsense" target="_blank" rel="noopener">代码与数据<svg aria-hidden="true"><use href="#ext"/></svg></a><a class="textlink" href="../reports/logs.html" target="_blank" rel="noopener">1,320 组记录<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><a href="https://github.com/aftersyy" target="_blank" rel="noopener">@aftersyy ↗</a><a href="#top">回到顶部 ↑</a></div></footer>
+<dialog id="lightbox"><div><p></p><button aria-label="关闭大图">关闭 ×</button></div><img alt=""></dialog>
+<noscript>交互演示需要启用 JavaScript。可直接阅读本页的报告或下载工作包。</noscript>
+</body></html>

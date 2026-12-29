@@ -4,6 +4,14 @@
 
 两件产品看起来一样，装配前需要判断底垫的软硬。把压深直接交给模型，只能看它会不会读数据。为了观察它是否主动寻找证据，我把来料质检拆成一组有动作预算的实验，让模型自己决定先测什么、怎样接触、什么时候停止。
 
+[研究设计](../docs/rua/index.html) · [十项任务](../docs/rua/tasks.html) · [能力对比](../docs/rua/results.html) · [案例诊断](../docs/rua/analysis.html)
+
+## 从样例追到原始判分
+
+- 每项选一张工单，提供四款模型的首轮回放。D1–D7 和 D5 无提示专项按原顺序拼接有动作的仿真片段。D9、D10 用仪表动画呈现工位和皮革查询读数。点击单步可查评分与扣分原因，点击完整工单可查未剪辑的调用顺序。每项的演示只用于解释机制，逐项通过数来自全部常规工单。
+- 五维雷达的同题口径按两步题首测顺序、单步题选动作、共同选对后的执行、共同首测有效后的反馈调整、常规整单通过计数，分母为 36、18、45、17、270。全流程视图按各自的 D5 经历计算。各轴分母不同，不能用多边形面积判定综合能力。
+- [演示数据生成](../tools/studies.py)从逐组结果和交互附录重建 40 段回放的步骤索引、各项成绩和 6 对模型的分歧工单。若要重做视频，可在仓库根目录执行 python3 tools/demo_clips.py，需要 FFmpeg、Node.js、Playwright、Chromium 和可用的中文字体。仅浏览与复算不需要这些工具。
+
 ## 我搭建了什么
 
 1. 用 MuJoCo、Panda 机械臂和 Shadow Hand 建立触觉实验台。操作分为 L1 调用技能、L2 设置参数和 L3 编排短运动序列。模型在工具调用之间接收反馈，连续控制由仿真器完成。
@@ -32,7 +40,7 @@
 python3 tools/verify.py
 ```
 
-[数据目录](data/)中的逐组表记录首次与最终判定。步骤表保存模型可见信息、动作、公开依据、回执和评分。整局用量会在每一步重复，应从逐组表汇总。帧与短片按内容去重。[下载 step-replays.zip](https://github.com/aftersyy/embodied-agent-lab/releases/download/v1.0.0/step-replays.zip) 后可用以下命令核对每个文件，并将它解压到步骤表所在目录。
+[数据目录](data/)中的逐组表记录首次与最终判定。步骤表保存模型可见信息、动作、公开依据、回执和评分。整局用量会在每一步重复，应从逐组表汇总。帧与短片按内容去重。[下载 step-replays.zip](https://github.com/aftersyy/embodied-agent-lab/releases/download/v2.0.0/step-replays.zip) 后可用以下命令核对每个文件，并将它解压到步骤表所在目录。
 
 ```bash
 python3 tools/verify.py --replays step-replays.zip
