@@ -1,0 +1,98 @@
+{
+  "raw": {
+    "frames": 1143,
+    "time_base": "1/15360",
+    "first_pts_s": 0.0,
+    "last_pts_s": 38.06666666666667,
+    "video_end_s": 38.1,
+    "span_from_first_to_end_s": 38.1,
+    "nonstandard_steps": []
+  },
+  "test1": {
+    "frames": 1170,
+    "time_base": "1/15360",
+    "first_pts_s": 0.022981770833333335,
+    "last_pts_s": 39.041666666666664,
+    "video_end_s": 39.075,
+    "span_from_first_to_end_s": 39.05201822916667,
+    "nonstandard_steps": [
+      {
+        "arriving_index": 390,
+        "delta_ticks": 911,
+        "extra_ms": 25.9765625
+      },
+      {
+        "arriving_index": 780,
+        "delta_ticks": 912,
+        "extra_ms": 26.041666666666668
+      }
+    ]
+  },
+  "test1_audio_end_s": 39.10124716553288,
+  "event_pts_delta_s_F1093_vs_F1076": 0.6416666666666667,
+  "fps": 30,
+  "assumption": "Code frames have raw times and count. Labels and event metrics refer to original source video PTS.",
+  "container": {
+    "csv": "mapping.csv",
+    "output_frames": 1173,
+    "output_s": 39.1,
+    "raw_tail_hold_start": 1143,
+    "raw_counts": {
+      "source": 1143,
+      "tail_hold": 30
+    },
+    "model_counts": {
+      "pre_first": 1,
+      "source": 1170,
+      "pts_hold": 2
+    },
+    "non_source_model": [
+      {
+        "output_frame": 0,
+        "time_s": "0.000000000",
+        "model_index": 0,
+        "model_state": "pre_first"
+      },
+      {
+        "output_frame": 391,
+        "time_s": "13.033333333",
+        "model_index": 389,
+        "model_state": "pts_hold"
+      },
+      {
+        "output_frame": 782,
+        "time_s": "26.066666667",
+        "model_index": 779,
+        "model_state": "pts_hold"
+      }
+    ]
+  },
+  "first_picture": {
+    "csv": "mapping_first_picture.csv",
+    "output_frames": 1172,
+    "output_s": 39.06666666666667,
+    "raw_tail_hold_start": 1143,
+    "raw_counts": {
+      "source": 1143,
+      "tail_hold": 29
+    },
+    "model_counts": {
+      "source": 1170,
+      "pts_hold": 2
+    },
+    "non_source_model": [
+      {
+        "output_frame": 390,
+        "time_s": "13.000000000",
+        "model_index": 389,
+        "model_state": "pts_hold"
+      },
+      {
+        "output_frame": 781,
+        "time_s": "26.033333333",
+        "model_index": 779,
+        "model_state": "pts_hold"
+      }
+    ]
+  }
+}

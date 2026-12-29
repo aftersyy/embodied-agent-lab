@@ -1,0 +1,3 @@
+set -eu
+export EE="${EE:-6}" SCALE=100 SAVE="${SAVE:-1}"
+"$BL" -b --factory-startup --python-exit-code 1 -t 6 -P run.py > log"$TAG" 2>&1

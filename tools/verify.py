@@ -1,0 +1,171 @@
+"""Rebuild the published numbers offline using only Python 3.10+."""
+import argparse
+import csv
+import hashlib
+import json
+import math
+import zipfile
+from collections import defaultdict
+from pathlib import Path
+from statistics import mean, median
+
+ROOT = Path(__file__).resolve().parents[1]
+M = ROOT / "materialsense/data"
+V = ROOT / "video/data"
+OUT = ROOT / "docs/data/metrics.js"
+MODELS = ["GPT", "Kimi", "DeepSeek", "Qwen"]
+CONTROLS = {"单次偏移", "屏蔽读数", "缺失签样"}
+
+
+def rows(path):
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def grouped(records, key):
+    groups = defaultdict(list)
+    for row in records:
+        groups[row[key]].append(row)
+    return groups
+
+
+def passed(records, column="首次通过数"):
+    return sum(int(r[column]) for r in records)
+
+
+def verify_tactile(replay_path):
+    data = rows(M / "四模型逐组明细.csv")
+    steps = rows(M / "steps.csv")
+    bank = json.loads((M / "d5-bank.json").read_text(encoding="utf-8"))
+    refs = json.loads((M / "replay-manifest.json").read_text())
+    assert {r[c] for r in steps for c in ("输入图像路径","返回图像路径","回放视频路径") if r[c]} == set(refs)
+    if replay_path:
+        with zipfile.ZipFile(replay_path) as z:
+            assert set(refs) == set(z.namelist())
+            for name, sha in refs.items():
+                assert hashlib.sha256(z.read(name)).hexdigest() == sha, name
+    logs = (ROOT / "docs/reports/logs.html").read_text(encoding="utf-8")
+    cases = json.loads(logs.split('id="data">')[1].split("</script>")[0])[0]
+    assert len(cases) == len(data) == 1320 and len(steps) == sum(len(x["steps"]) for x in cases) == 4835
+    assert sum(int(x["有效尝试次数"]) for x in data) == 1369
+    models = list(grouped(data, "模型"))
+    assert len(models) == 4 and all(x.startswith(n) for x, n in zip(models, MODELS))
+    for row, case in zip(data, cases):
+        assert (row["工单"],row["模型"],int(row["首次通过数"]),int(row["最终通过数"])) == (
+            case["code"],models[case["m"]],case["first"],case["last"])
+    assert all(len(g)==4 and len({x["模型"] for x in g})==4 for g in grouped(data, "工单").values())
+    d5 = [x for x in data if x["任务"]=="D5新版"]
+    m1 = "D5首轮·首测方法正确"
+    v1 = "D5首轮·首测读数有效"
+    m2 = "D5首轮·条件次测正确"
+    common = {k for k, g in grouped(d5, "工单").items() if passed(g, m1)==4}
+    feedback = {k for k, g in grouped(d5, "工单").items()
+                if k in common and g[0]["条件"]=="双步签样" and passed(g, v1)==4}
+    assert (len(common),len(feedback)) == (45,17)
+    results = []
+    for idx, (model, group) in enumerate(grouped(data, "模型").items()):
+        regular = [x for x in group if x["条件"] not in CONTROLS]
+        assert len(group)==len({x["工单"] for x in group})==330 and len(regular)==270
+        def pick(task):
+            return [r for r in regular if r["任务"]==task]
+        active = pick("D5新版")
+        double = [x for x in active if x["条件"]=="双步签样"]
+        single = [x for x in active if x["条件"]=="单步目标"]
+        assert (len(double),len(single))==(36,18)
+        actual = [x for x in active if bank[x["配对题号"]]["expected"] == x["首轮提交"]]
+        assert all(r in actual for r in active if int(r["首次通过数"]))
+        g03 = next(i for i,x in enumerate(cases) if x["m"]==idx and x["code"]=="L3/G03")
+        cases_all = []
+        for x in steps:
+            if x["题号"]!="G03" or x["层级或条件"]!="L3" or x["模型"]!=model:
+                continue
+            receipt=json.loads(x["设备回执"])
+            if receipt["status"] in ("measured","miss","sealed"):
+                cases_all.append(dict(step=int(x["步骤"]),score=int(x["单步分"]),why=x["扣分原因"],
+                                      receipt={k:v for k,v in receipt.items() if k in
+                                      ("mode","hold_N","depth_mm","mass_g","interval_mm","answer","reason")}))
+        assert len(cases_all)==3
+        stats = {
+            "name":MODELS[idx],"model":model, "first":passed(regular), "retry":passed(regular,"最终通过数"),
+            "all":passed(group), "control":passed(group)-passed(regular),
+            "d5":passed(active), "d9":passed(pick("D9")), "d10":passed(pick("D10")),
+            "basic":passed([r for r in regular if r["实验批次"]=="基础测评"]),
+            "ability":[passed(double,m1),passed(single,m1),passed([r for r in active if r["工单"] in common],v1),
+                       passed([r for r in active if r["工单"] in feedback],m2),passed(regular)],
+            "correct":len(actual),"level":[passed([x for x in active if x["层级"]==l]) for l in ("L1","L2","L3")],
+            "tokens":passed(regular,"首轮Token"), "minutes":round(sum(float(r["首轮累计秒"]) for r in regular)/60,1),
+            "case":g03,"measure":cases_all
+        }
+        assert stats["first"] == sum(stats[t] for t in ("basic","d5","d9","d10"))
+        results.append(stats)
+    assert [x["first"] for x in results]==[247,226,224,221]
+    assert [x["retry"] for x in results]==[248,234,236,230]
+    assert sum(x["correct"]-x["d5"] for x in results)==29
+    print("RUA    330 matched tasks x 4 models / 1,369 attempts / 4,835 steps")
+    for x in results:
+        print(f"       {x['name']:9} {x['first']}/270   with retries {x['retry']}/270   D5 {x['d5']}/54")
+    return results
+
+
+def verify_video():
+    wrist = rows(V/"右腕23帧差异.csv")
+    totals = wrist.pop()
+    assert totals["帧号"]=="均值" and [int(x["帧号"]) for x in wrist]==list(range(34,57))
+    diff = []
+    for key in list(totals)[2:]:
+        value=mean(float(x[key]) for x in wrist)
+        assert abs(value-float(totals[key]))<1e-5
+        diff.append(round(value,2))
+    assert diff==[64.48,10.94,63.81,2.95,1.82]
+    census = grouped(rows(V/"视频参数.csv"),"组别")
+    assert all(len(census[g])==3 and all(int(r["解码画面帧数"])==n for r in census[g])
+               for g,n in [("A",115),("O",115),("B",120)])
+    frames = grouped(rows(V/"早餐-五路逐帧灰度差.csv"),"来源")
+    windows = grouped(rows(V/"早餐-四时窗统计.csv"),"来源")
+    assert [len(g) for g in frames.values()]==[1143,1143,1170,1170,1170]
+    curves = []
+    for name, seq in frames.items():
+        vals = [(float(x["原始显示时间戳_s"]),float(x["相邻像素平均灰度差"])) for x in seq]
+        def window(t):
+            return median(v for ts,v in vals if t-.5<=ts<t+.5)
+        points = [window(t) for t in (6,19,30,37)]
+        for sample,v in zip(windows[name],points):
+            assert abs(float(sample["相邻像素平均灰度差_中位数"])-v)<1e-6
+        curves.append({"key":[round(z,2) for z in points],"ratio":round(points[-1]/points[0],2),
+                       "trend":[round(window(i+.5),4) for i in range(38)]})
+    assert [x["ratio"] for x in curves]==[.95,.96,4.45,4.55,1.17]
+    times = []
+    for seq in grouped(rows(V/"三路台面与检测带.csv"),"source").values():
+        first = next(a for a,b in zip(seq,seq[1:]) if 35<=float(a["PTS_s"])<float(b["PTS_s"])<=37 and
+                     min(float(a["dark_fraction"]),float(b["dark_fraction"]))>.2)
+        times.append(float(first["PTS_s"]))
+    assert [round(x,2) for x in times]==[35.87,35.77,36.51]
+    pivots = rows(V/"转轴中心-15帧像素偏差.csv")
+    def errors(mode):
+        for p in pivots:
+            a,b = [[float(p[prefix+"_"+k]) for k in ("x","y")] for prefix in ("ref",mode)]
+            assert abs(math.dist(a,b)-float(p[mode+"_px"])) < .02
+        return [float(r[mode+"_px"]) for r in pivots]
+    before, after = errors("before"), errors("after")
+    improved = sum(a>b for a,b in zip(before,after))
+    assert (len(before),round(mean(before),1),round(mean(after),1),improved)==(15,44.8,12.4,13)
+    print(f"VIDEO  wrist MAE {diff} / texture ratios {[x['ratio'] for x in curves]}")
+    print(f"       crossing times {times} / pivot {mean(before):.1f} to {mean(after):.1f} px ({improved}/15)")
+    return {"wrist":diff,"curves":curves,"times":times,
+            "pivot":[[int(float(r["frame"])),a,b] for r,a,b in zip(pivots,before,after)]}
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--write",action="store_true",help="regenerate the website data")
+    p.add_argument("--replays",type=Path,help="also verify the optional step-replays.zip")
+    args=p.parse_args()
+    if not __debug__:
+        raise SystemExit("Run Python without -O to enable checks.")
+    result={"agents":verify_tactile(args.replays),"video":verify_video()}
+    code="window.metrics = "+json.dumps(result,ensure_ascii=False,indent=2)+";\n"
+    if args.write:
+        OUT.parent.mkdir(exist_ok=True,parents=True)
+        OUT.write_text(code,encoding="utf-8")
+    assert OUT.read_text(encoding="utf-8")==code, "web data differs, run with --write to rebuild"
+    print("OK     archived observations match the website data")

@@ -1,0 +1,21 @@
+{
+  "scene": "real",
+  "source_frames": [
+    0,
+    1142
+  ],
+  "fps": 30,
+  "resolution": [
+    960,
+    768
+  ],
+  "model_visuals": 32,
+  "lock_range": [
+    524,
+    784
+  ],
+  "max_fk_vs_baked_joint_rad": 1.1866648108593836e-07,
+  "max_handle_centre_vs_tool_mm": 0.0002751676039788036,
+  "max_support_origin_drift_in_handle_frame_mm": 0.0003056981659028679,
+  "max_rotation_element_change": 6.11037023645622e-07
+}
